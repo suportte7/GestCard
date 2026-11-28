@@ -254,6 +254,12 @@
         .sub-tree-body .t-desc span { font-size: 0.66rem; line-height: 1.1; }
         .dock { justify-content: space-around; }
         .tree-card.quitado { opacity: 0.78; }
+        /* Indicadores visuais de pagamento nas visões por pessoa e por cartão */
+        .gc-status-dot { display:inline-block; width:10px; height:10px; min-width:10px; border-radius:50%; vertical-align:middle; margin-right:7px; box-shadow:0 0 0 2px color-mix(in srgb, currentColor 16%, transparent); }
+        .gc-status-dot.pago { background:var(--success); color:var(--success); }
+        .gc-status-dot.parcial, .gc-status-dot.atencao { background:#f5b324; color:#f5b324; }
+        .gc-status-dot.sem-pagamento { background:#ef4444; color:#ef4444; }
+        .tree-person-info .gc-status-dot { flex:none; margin-right:0; }
         @keyframes girar { to { transform: rotate(360deg); } }
         /* gráfico discreto de categorias */
         #grafico-categorias { margin: 8px 6px 0; }
@@ -2203,7 +2209,9 @@
                 }).join('');
                 subHtml += `<div class="sub-tree-card" id="${idP}_pags" style="border-color: var(--success);"><div class="sub-tree-header" style="color: var(--success);" onclick="document.getElementById('${idP}_pags').classList.toggle('open')"><span>💰 Pagamentos / Abatimentos</span><span>- ${brl(sumP)}</span></div><div class="sub-tree-body">${pagHtml}</div></div>`;
             }
-            html += `<div class="tree-card${quitado ? ' quitado' : ''}" id="${idP}"><div class="tree-header" onclick="document.getElementById('${idP}').classList.toggle('open')"><div class="tree-person-info">👤&nbsp;<span>${p}</span></div><span style="color: ${quitado ? 'var(--success)' : 'var(--danger)'}">${textoSaldo(saldo, sumD)}</span></div><div class="tree-body">${subHtml}</div></div>`;
+            const statusPessoa = quitado ? 'pago' : (sumP > 0.01 ? 'parcial' : 'sem-pagamento');
+            const rotuloStatusPessoa = statusPessoa === 'pago' ? 'Pagamento completo' : (statusPessoa === 'parcial' ? 'Pagamento parcial' : 'Sem pagamento');
+            html += `<div class="tree-card${quitado ? ' quitado' : ''}" id="${idP}"><div class="tree-header" onclick="document.getElementById('${idP}').classList.toggle('open')"><div class="tree-person-info"><span class="gc-status-dot ${statusPessoa}" role="img" aria-label="${rotuloStatusPessoa}" title="${rotuloStatusPessoa}"></span>👤&nbsp;<span>${p}</span></div><span style="color: ${quitado ? 'var(--success)' : 'var(--danger)'}">${textoSaldo(saldo, sumD)}</span></div><div class="tree-body">${subHtml}</div></div>`;
         });
         return html;
     }
@@ -2269,7 +2277,9 @@
                 ? `Fecha dia ${diaValido(c.fechamento)} · Melhor dia ${cartaoMelhorDia(c)} · Vence dia ${diaValido(c.vencimento)}`
                 : 'Configure fechamento e vencimento em Ajuste';
             const badgeVenc = temVencida ? '<span class="fat-badge-vencida">⚠ VENCIDA</span>' : '';
-            const corTotal = todasPagas ? 'var(--success)' : 'var(--danger)';
+            const corTotal = todasPagas ? 'var(--success)' : (temVencida ? 'var(--danger)' : '#f5b324');
+            const statusCartao = todasPagas ? 'pago' : (temVencida ? 'sem-pagamento' : 'atencao');
+            const rotuloStatusCartao = todasPagas ? 'Faturas pagas' : (temVencida ? 'Atenção: fatura vencida sem pagamento' : 'Atenção: fatura em aberto');
 
             const corpo = faturas.map(f => {
                 const porPessoa = [...new Set(f.itens.map(d => d.pessoa))].filter(Boolean).map(p => {
@@ -2287,7 +2297,7 @@
                     : 'Fechamento e vencimento não configurados neste cartão';
                 const status = f.paga
                     ? '<span style="color:var(--success);">· PAGA</span>'
-                    : (f.vencida ? '<span style="color:var(--danger);">· VENCIDA</span>' : '<span style="color:var(--primary);">· EM ABERTO</span>');
+                    : (f.vencida ? '<span style="color:var(--danger);">· VENCIDA</span>' : '<span style="color:#f5b324;">· EM ABERTO</span>');
                 const acao = f.paga
                     ? `<button type="button" class="fat-btn-status" data-n="${escHtml(nome)}" data-r="${f.ref}" onclick="desfazerFaturaPaga(this.dataset.n, this.dataset.r)">↩ desfazer</button>`
                     : `<button type="button" class="fat-btn-status marcar" data-n="${escHtml(nome)}" data-r="${f.ref}" onclick="marcarFaturaPaga(this.dataset.n, this.dataset.r)">✔ marcar paga</button>`;
@@ -2305,6 +2315,7 @@
             html += `<div class="tree-card${todasPagas ? ' quitado' : ''}" id="${id}">
                 <div class="tree-header" onclick="document.getElementById('${id}').classList.toggle('open')">
                     <div class="tree-person-info">
+                        <div class="gc-status-dot ${statusCartao}" role="img" aria-label="${rotuloStatusCartao}" title="${rotuloStatusCartao}"></div>
                         <div class="avatar">💳</div>
                         <div style="min-width:0;">
                             <span>${escHtml(nome)}${badgeVenc}</span>
