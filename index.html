@@ -482,6 +482,53 @@
         /* Fim dos ajustes compactos 2.0.4. */
 
 
+
+        /* ===== GestCard 2.0.5 — linhas mais compactas, números destacados e marca bicolor ===== */
+        /* As cores usam variáveis do tema ativo; nenhum tema ou estrutura de dados é alterado. */
+        .brand-name { gap: 0 !important; }
+        .brand-gest { color: var(--text-light); }
+        .brand-card { color: var(--primary); }
+        .header-profile {
+            margin-left: 34px;
+            margin-bottom: 6px;
+            font-size: .65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .035em;
+        }
+        /* Inversão visual em relação à marca: PERFIL usa a cor de destaque e o usuário a cor neutra. */
+        .header-profile-label { color: var(--primary); }
+        .header-profile-name { color: var(--text-light); }
+
+        /* Linhas mais enxutas para exibir mais lançamentos sem alongar as telas. */
+        .t-row { padding: 1px 3px !important; min-height: 0; }
+        .t-desc strong { line-height: 1.08 !important; }
+        .t-desc span { line-height: 1.05 !important; }
+        #lista-transacoes-container .check-item {
+            padding: 4px 6px !important;
+            margin-bottom: 2px !important;
+            gap: 7px;
+        }
+        #lista-transacoes-container .t-desc strong { line-height: 1.08 !important; }
+        .ext-grupo { padding: 4px 4px 3px !important; }
+        .tree-header { min-height: 28px !important; padding: 2px 7px !important; }
+        .sub-tree-header { min-height: 24px !important; padding: 1px 6px !important; }
+        .sub-tree-body .t-row { padding-top: 1px !important; padding-bottom: 1px !important; }
+
+        /* Valores dos cartões com maior destaque, mantendo adaptação a telas estreitas. */
+        .metric { min-height: 42px; padding: 4px 4px 5px; }
+        .metric strong {
+            font-size: clamp(1.02rem, 4.4vw, 1.22rem) !important;
+            line-height: 1.08;
+            letter-spacing: -.035em;
+        }
+        @media (max-width: 360px) {
+            .metric strong { font-size: .96rem !important; }
+            #lista-transacoes-container .check-item { padding: 3px 5px !important; }
+            .header-profile { font-size: .61rem; }
+        }
+        /* Fim dos ajustes 2.0.5. */
+
     </style>
 </head>
 <body>
@@ -756,11 +803,11 @@
         <div class="page-header">
             <div class="brand-line" style="margin-bottom: 0;">
                 <div class="brand-mark">GC</div>
-                <span class="brand-name">GestCard <span class="v-badge" id="v-badge"></span>
+                <span class="brand-name"><span class="brand-gest">Gest</span><span class="brand-card">Card</span> <span class="v-badge" id="v-badge"></span>
                     <span id="cloud-status-icon" class="material-icons-outlined cloud-status sem-nuvem" title="Nuvem não configurada" onclick="sincronizarManual(false, true)">cloud_off</span>
                 </span>
             </div>
-            <div style="font-size: 0.65rem; color: var(--text-light); margin-left: 34px; margin-bottom: 8px; font-weight: 800; text-transform: uppercase;">PERFIL: <span id="header-user-name" style="color:var(--primary);">...</span></div>
+            <div class="header-profile"><span class="header-profile-label">PERFIL:</span> <span id="header-user-name" class="header-profile-name">...</span></div>
             <h2 id="page-title">Visão Geral</h2>
             <p id="page-subtitle">Acompanhe quem deve e faturas abertas</p>
         </div>
