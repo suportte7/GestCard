@@ -23,7 +23,7 @@
         }
         [data-theme="nubank"] { --bg: #f5f6f8; --surface: #ffffff; --text: #1f1f1f; --text-light: #6b7280; --primary: #820ad1; --danger: #e11d48; --success: #16a34a; --border: #e5e7eb; }
         [data-theme="dracula"] { --bg: #282a36; --surface: #44475a; --text: #f8f8f2; --text-light: #bd93f9; --primary: #50fa7b; --danger: #ff5555; --success: #50fa7b; --border: #6272a4; }
-        [data-theme="ocean"] { --bg: #f0f8ff; --surface: #ffffff; --text: #0f172a; --text-light: #64748b; --primary: #0284c7; --danger: #ef4444; --success: #059669; --border: #cbd5e1; }
+        [data-theme="ocean"] { --bg: #eff6ff; --surface: #ffffff; --text: #172554; --text-light: #64748b; --primary: #2563eb; --danger: #ef4444; --success: #059669; --border: #bfdbfe; }
         [data-theme="midnight"] { --bg: #0f172a; --surface: #1e293b; --text: #f8fafc; --text-light: #94a3b8; --primary: #c084fc; --danger: #f43f5e; --success: #10b981; --border: #334155; }
         /* + 11 temas escuros e claros */
         [data-theme="ambar"] { --bg: #0f0f0f; --surface: #1a1a1a; --text: #e5e5e5; --text-light: #888888; --primary: #f59e0b; --danger: #ef4444; --success: #10b981; --border: #2a2a2a; }
@@ -33,15 +33,15 @@
         [data-theme="neon"] { --bg: #0a0a1a; --surface: #14143a; --text: #e0e7ff; --text-light: #8b8bd9; --primary: #22d3ee; --danger: #ff4d8d; --success: #4ade80; --border: #2a2a6a; }
         [data-theme="lagoa"] { --bg: #06191d; --surface: #0d2a31; --text: #e6fbff; --text-light: #7fb7c2; --primary: #2dd4bf; --danger: #fb7185; --success: #4ade80; --border: #164650; }
         [data-theme="menta"] { --bg: #f0fdf6; --surface: #ffffff; --text: #0f2a1d; --text-light: #5b7a6a; --primary: #059669; --danger: #dc2626; --success: #16a34a; --border: #c9e8d6; }
-        [data-theme="algodao"] { --bg: #fff1f5; --surface: #ffffff; --text: #3b0a1e; --text-light: #8a5a6e; --primary: #db2777; --danger: #dc2626; --success: #16a34a; --border: #f5cfdc; }
+        [data-theme="algodao"] { --bg: #fff7ed; --surface: #fffdf9; --text: #422006; --text-light: #9a6b43; --primary: #ea580c; --danger: #dc2626; --success: #15803d; --border: #fed7aa; }
         [data-theme="areia"] { --bg: #faf5eb; --surface: #fffdf8; --text: #2b2113; --text-light: #7a6a52; --primary: #b45309; --danger: #dc2626; --success: #15803d; --border: #e8dcc3; }
         [data-theme="lavanda"] { --bg: #f5f3ff; --surface: #ffffff; --text: #1e1b3a; --text-light: #6b6890; --primary: #6d28d9; --danger: #e11d48; --success: #16a34a; --border: #ddd6fe; }
         [data-theme="papel"] { --bg: #ffffff; --surface: #f4f4f5; --text: #09090b; --text-light: #52525b; --primary: #1d4ed8; --danger: #dc2626; --success: #15803d; --border: #d4d4d8; }
         [data-theme="grafite"] { --bg: #121212; --surface: #1e1e1e; --text: #eaeaea; --text-light: #9a9a9a; --primary: #38bdf8; --danger: #fb7185; --success: #34d399; --border: #2c2c2c; }
         [data-theme="vinho"] { --bg: #1b0a10; --surface: #2b1119; --text: #fde8ec; --text-light: #c99aa6; --primary: #f9a8d4; --danger: #ef4444; --success: #4ade80; --border: #4a1d2b; }
         [data-theme="petroleo"] { --bg: #08171c; --surface: #0f2a33; --text: #e6fbff; --text-light: #7fb3c2; --primary: #22d3ee; --danger: #fb7185; --success: #4ade80; --border: #19404d; }
-        [data-theme="solar"] { --bg: #fffbeb; --surface: #ffffff; --text: #292524; --text-light: #78716c; --primary: #d97706; --danger: #dc2626; --success: #15803d; --border: #fde68a; }
-        [data-theme="sakura"] { --bg: #fff1f5; --surface: #ffffff; --text: #3f2a33; --text-light: #8b6b78; --primary: #db2777; --danger: #e11d48; --success: #16a34a; --border: #fbcfe8; }
+        [data-theme="solar"] { --bg: #fefce8; --surface: #fffef5; --text: #422006; --text-light: #854d0e; --primary: #ca8a04; --danger: #dc2626; --success: #15803d; --border: #eab308; }
+        [data-theme="sakura"] { --bg: #fff0f7; --surface: #fffafd; --text: #4a1734; --text-light: #a45d82; --primary: #be185d; --danger: #e11d48; --success: #15803d; --border: #f9a8d4; }
         /* temas claros: textos sobre a cor principal e barra de baixo clara */
         [data-tone="claro"] .parc-badge, [data-tone="claro"] .btn-primary, [data-tone="claro"] .dock-main { color: #fff; }
         [data-tone="claro"] .dock { background: rgba(255, 255, 255, 0.95); border: 1px solid var(--border); }
@@ -705,7 +705,13 @@
         }
         /* Fim dos ajustes visuais 2.0.7. */
 
-    </style>
+    
+        #gc209-analise-content .gc209bar{height:8px;border-radius:6px;background:var(--border);overflow:hidden;margin:4px 0 10px} #gc209-analise-content .gc209bar i{display:block;height:100%;background:var(--primary);border-radius:6px} .gc209insight{padding:8px 9px;margin:6px 0;background:var(--bg);border:1px solid var(--border);border-radius:9px;font-size:.78rem;color:var(--text)}
+
+
+        #gc209-analise-content .gc209bar{height:8px;border-radius:6px;background:var(--border);overflow:hidden;margin:4px 0 10px} #gc209-analise-content .gc209bar i{display:block;height:100%;background:var(--primary);border-radius:6px} .gc209insight{padding:8px 9px;margin:6px 0;background:var(--bg);border:1px solid var(--border);border-radius:9px;font-size:.78rem;color:var(--text)}
+
+</style>
 </head>
 <body>
 
@@ -1258,7 +1264,12 @@
                 <div id="ver-notas" class="helper" style="margin-top:6px;"></div>
                 <button class="btn btn-outline" style="padding:8px; margin-top:6px;" onclick="verificarAtualizacao(true)">VERIFICAR ATUALIZAÇÃO AGORA</button></div>
 </div>
-            <!-- ADMINISTRAÇÃO: só o que mexe com os usuários do sistema -->
+            <div class="card acc-card" id="gc209-analise-card" style="border-color:var(--border);">
+              <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">query_stats</span><span class="acc-title">Análise e estratégias financeiras</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
+              <div class="acc-body"><p class="helper">Visão consolidada para identificar concentração de gastos e tendências. Os insights são calculados somente a partir dos registros existentes.</p>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><label style="font-size:.75rem">Período:</label><select id="gc209-analise-periodo" class="form-input" style="flex:1" onchange="gc209RenderAnalise()"><option value="3">3 meses</option><option value="6" selected>6 meses</option><option value="12">12 meses</option></select><button class="btn-outline" style="padding:8px" onclick="gc209RenderAnalise()">ATUALIZAR</button></div>
+                <div id="gc209-analise-content"></div></div></div>
+                        <!-- ADMINISTRAÇÃO: só o que mexe com os usuários do sistema -->
             <div id="admin-panel" style="display: none;">
                 <div class="section-label" style="color: var(--danger);">🔑 Administração</div>
                 <div class="card acc-card">
@@ -1317,7 +1328,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '2.0.8'; // versão do aplicativo
+    const APP_VERSION = '2.0.9'; // versão do aplicativo
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -4237,6 +4248,24 @@ function gc20Diagnosticar(){const el=document.getElementById('gc20-diagnostico')
 // Atualiza os módulos quando o usuário abre Ajustes e depois do login.
 const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20MudarTelaOriginal.apply(this,arguments);if(id==='config')setTimeout(gc20Init,0);return r;};
 
-</script>
+
+    function gc209RenderAnalise(){
+      const el=document.getElementById('gc209-analise-content'); if(!el||!db||!Array.isArray(db.despesas))return;
+      const n=Math.max(3,Math.min(12,parseInt(document.getElementById('gc209-analise-periodo')?.value||6)));
+      const now=new Date(), meses=[]; for(let i=n-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);meses.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`)}
+      const despesas=(db.despesas||[]).filter(d=>meses.includes(d.dataRef)&&getValorAjustadoEmprestimo(d)>0);
+      if(!despesas.length){el.innerHTML='<p class="helper">Ainda não há compras registradas nesse período para analisar.</p>';return;}
+      const soma=arr=>arr.reduce((a,d)=>a+getValorAjustadoEmprestimo(d),0); const total=soma(despesas);
+      const cats={}; despesas.forEach(d=>{const c=d.categoria||'Sem categoria';cats[c]=(cats[c]||0)+getValorAjustadoEmprestimo(d)});
+      const ranking=Object.entries(cats).sort((a,b)=>b[1]-a[1]); const top=ranking.slice(0,5);
+      const hist=meses.map(m=>({m,v:soma(despesas.filter(d=>d.dataRef===m))})); const maior=Math.max(1,...hist.map(x=>x.v));
+      const short=m=>{const [y,mo]=m.split('-');return ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][+mo-1]+'/'+y.slice(-2)};
+      let insights=[]; if(ranking.length){const share=ranking[0][1]/total*100;insights.push(`Sua categoria de maior gasto é <b>${escHtml(ranking[0][0])}</b> (${brl(ranking[0][1])}), ${share.toFixed(0)}% do total analisado.`); if(share>=35)insights.push('Há concentração significativa na categoria principal. Revise os itens recorrentes e separe gastos essenciais de opcionais.');}
+      const prev=hist.length>1?hist[hist.length-2].v:0, cur=hist[hist.length-1].v; if(prev>0&&cur>prev*1.15)insights.push(`O mês atual está ${((cur/prev-1)*100).toFixed(0)}% acima do mês anterior. Confira se houve gasto excepcional ou aumento recorrente.`);else if(prev>0&&cur<prev*.85)insights.push('Os gastos do mês atual estão abaixo do mês anterior; identifique quais mudanças contribuíram para isso.');
+      el.innerHTML=`<div class="metric-grid"><div class="metric-card"><span class="metric-label">TOTAL NO PERÍODO</span><strong>${brl(total)}</strong></div><div class="metric-card"><span class="metric-label">LANÇAMENTOS</span><strong>${despesas.length}</strong></div></div><h4 style="margin:12px 0 6px">Evolução mensal</h4><div style="display:flex;gap:6px;align-items:flex-end;height:120px">${hist.map(x=>`<div style="flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:flex-end"><small style="font-size:.6rem">${x.v?brl(x.v):'—'}</small><div style="height:${Math.max(4,x.v/maior*70)}%;background:var(--primary);opacity:.75;border-radius:5px 5px 2px 2px"></div><small style="font-size:.6rem;margin-top:4px">${short(x.m)}</small></div>`).join('')}</div><h4 style="margin:12px 0 6px">Onde mais gastou</h4>${top.map(([c,v])=>`<div><div style="display:flex;justify-content:space-between;font-size:.76rem"><span>${escHtml(c)}</span><b>${brl(v)} · ${(v/total*100).toFixed(1)}%</b></div><div class="gc209bar"><i style="width:${v/Math.max(1,top[0][1])*100}%"></i></div></div>`).join('')}<h4 style="margin:12px 0 6px">Pontos para avaliar</h4>${insights.map(x=>`<div class="gc209insight">${x}</div>`).join('')||'<div class="gc209insight">Registre mais meses para gerar comparações e recomendações.</div>'}<p class="helper">As sugestões são indicativas e não alteram lançamentos nem preveem despesas futuras.</p>`;
+    }
+    
+
+    </script>
 </body>
 </html>
