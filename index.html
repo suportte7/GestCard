@@ -339,6 +339,108 @@
     
 
 
+    
+
+        /* ===== GestCard 2.0.3 — refinamento visual adaptável aos 20 temas ===== */
+        /* Não altera dimensões/ordem da navegação nem a estrutura dos dados. */
+        .page-header { padding-bottom: 12px; }
+        .page-header h2 { letter-spacing: -.035em; }
+        .brand-mark { box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 24%, transparent); }
+        .v-badge { border-radius: 999px; padding: 3px 7px; }
+
+        .card {
+            border-radius: 15px;
+            border-color: color-mix(in srgb, var(--border) 82%, var(--primary));
+            box-shadow: 0 5px 16px color-mix(in srgb, var(--text) 5%, transparent),
+                        0 1px 2px color-mix(in srgb, var(--text) 4%, transparent);
+        }
+        .metric-grid { gap: 8px; }
+        .metric {
+            position: relative;
+            min-width: 0;
+            min-height: 54px;
+            padding: 9px 7px 8px;
+            border-radius: 13px;
+            background: linear-gradient(155deg, color-mix(in srgb, var(--surface) 90%, var(--primary) 10%), var(--surface) 72%);
+            box-shadow: 0 3px 9px color-mix(in srgb, var(--text) 5%, transparent);
+            transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+        }
+        .metric:active { transform: scale(.985); }
+        .metric small { font-size: .59rem; letter-spacing: .045em; }
+        .metric strong { font-size: clamp(.78rem, 3.3vw, .98rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+        .metric:first-child { border-top: 0; border-left: 3px solid var(--primary); }
+        .metric:nth-child(2) { border-top: 0; border-left: 3px solid var(--success); }
+        .metric:nth-child(3) { border-top: 0; border-left: 3px solid var(--danger); }
+
+        .dash-tabs { border-radius: 11px; padding: 5px; gap: 5px; background: color-mix(in srgb, var(--bg) 76%, var(--surface)); }
+        .dash-tab-btn { min-height: 34px; border-radius: 8px; transition: background .18s ease, color .18s ease, box-shadow .18s ease; }
+        .dash-tab-btn.active { color: #fff; background: var(--primary); box-shadow: 0 3px 9px color-mix(in srgb, var(--primary) 28%, transparent); }
+        [data-tone="claro"] .dash-tab-btn.active { color: #fff; }
+
+        .tree-card { border-radius: 11px; border-color: color-mix(in srgb, var(--border) 84%, var(--primary)); }
+        .tree-header { min-height: 34px; padding: 5px 9px; gap: 8px; }
+        .tree-card.open > .tree-header { background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+        .tree-card.quitado .tree-header { background: color-mix(in srgb, var(--success) 6%, var(--surface)); }
+        .sub-tree-card { border-radius: 9px; }
+        .sub-tree-header { min-height: 29px; }
+        .t-row { border-bottom-color: color-mix(in srgb, var(--border) 75%, transparent); border-radius: 5px; }
+        .t-row:active, .check-item:active { background: color-mix(in srgb, var(--primary) 9%, var(--bg)); }
+        .t-val, .gc-status-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .gc-status-dot { width: 9px; height: 9px; min-width: 9px; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 13%, transparent); }
+
+        #tela-calendario .calendar-header { border-radius: 12px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 4%, transparent); }
+        .cal-day { border-radius: 9px; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+        .cal-day.has-data { background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+        .cal-day.selected { background: color-mix(in srgb, var(--success) 13%, var(--surface)); border-width: 2px; }
+        .cal-day:active { transform: scale(.96); }
+        .cal-day-header { letter-spacing: .04em; }
+
+        #tela-extrato > .card:first-child { border-top: 3px solid var(--primary); }
+        #lista-transacoes-container .check-item {
+            border-radius: 11px;
+            padding: 9px 10px;
+            margin-bottom: 6px;
+            background: var(--surface);
+            box-shadow: 0 2px 7px color-mix(in srgb, var(--text) 4%, transparent);
+            transition: border-color .16s ease, background .16s ease, transform .16s ease;
+        }
+        #lista-transacoes-container .check-item.selected {
+            border-color: var(--primary);
+            background: color-mix(in srgb, var(--primary) 10%, var(--surface));
+            box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 18%, transparent);
+        }
+        #lista-transacoes-container .t-desc strong { line-height: 1.25; }
+        #lista-transacoes-container .t-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .ext-grupo { padding: 9px 6px 7px; border-bottom-color: color-mix(in srgb, var(--primary) 25%, var(--border)); }
+        .ext-grupo .avatar { width: 27px; height: 27px; border-radius: 8px; font-size: .68rem; }
+
+        #tela-config .section-label { margin-top: 16px; margin-bottom: 7px; font-size: .68rem; }
+        #tela-config .acc-card { border-radius: 13px; overflow: hidden; }
+        #tela-config .acc-head { min-height: 42px; padding: 10px 12px; gap: 10px; }
+        #tela-config .acc-head:active { background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+        #tela-config .acc-title { letter-spacing: -.01em; }
+        #tela-config .acc-card.open .acc-head { background: color-mix(in srgb, var(--primary) 7%, var(--surface)); }
+        #tela-config .acc-body { padding: 11px 12px 13px; }
+        #tela-config .card:not(.acc-card) { border-radius: 13px; }
+
+        .form-input { border-radius: 11px; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+        .form-input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent); }
+        .btn, .btn-small, .btn-outline { transition: transform .15s ease, filter .15s ease, box-shadow .15s ease; }
+        .btn:active, .btn-small:active, .btn-outline:active { transform: translateY(1px) scale(.99); }
+        .section-label { letter-spacing: .1em; }
+        @media (max-width: 360px) {
+            .metric-grid { gap: 5px; }
+            .metric { padding-left: 5px; padding-right: 5px; }
+            .metric small { font-size: .53rem; }
+            .metric strong { font-size: .76rem; }
+            #lista-transacoes-container .t-val { font-size: .72rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .metric, .dash-tab-btn, .cal-day, #lista-transacoes-container .check-item,
+            .form-input, .btn, .btn-small, .btn-outline { transition: none !important; }
+        }
+        /* Fim do refinamento 2.0.3 — dock/menu e sua posição permanecem intocados. */
+
     </style>
 </head>
 <body>
@@ -951,7 +1053,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '2.0.2'; // versão do aplicativo
+    const APP_VERSION = '2.0.3'; // versão do aplicativo
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
