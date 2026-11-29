@@ -618,6 +618,93 @@
         }
         /* Fim do refinamento 2.0.6. */
 
+
+
+        /* ===== GestCard 2.0.7 — compactacao efetiva das linhas ===== */
+        /* Seletores por tela + !important evitam que regras antigas da cascata desfaçam o ajuste. */
+        #tela-dashboard .t-row,
+        #tela-extrato .t-row,
+        #tela-calendario .t-row,
+        #tela-dashboard .sub-tree-body .t-row,
+        #tela-extrato .sub-tree-body .t-row {
+            padding: 1px 3px !important;
+            min-height: 0 !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            line-height: 1.08 !important;
+        }
+        #tela-dashboard .t-desc,
+        #tela-extrato .t-desc,
+        #tela-calendario .t-desc { line-height: 1.08 !important; }
+        #tela-dashboard .t-desc strong,
+        #tela-extrato .t-desc strong,
+        #tela-calendario .t-desc strong {
+            line-height: 1.08 !important;
+            margin: 0 !important;
+        }
+        #tela-dashboard .t-desc span,
+        #tela-extrato .t-desc span,
+        #tela-calendario .t-desc span {
+            line-height: 1.05 !important;
+            margin-top: 0 !important;
+        }
+        #tela-dashboard .tree-header,
+        #tela-extrato .tree-header {
+            min-height: 26px !important;
+            padding: 1px 7px !important;
+        }
+        #tela-dashboard .sub-tree-header,
+        #tela-extrato .sub-tree-header {
+            min-height: 22px !important;
+            padding: 1px 6px !important;
+        }
+        #tela-dashboard .tree-body,
+        #tela-extrato .tree-body { padding-top: 0 !important; padding-bottom: 3px !important; }
+        #tela-dashboard .sub-tree-body,
+        #tela-extrato .sub-tree-body { padding-top: 0 !important; padding-bottom: 1px !important; }
+        #lista-transacoes-container .check-item {
+            min-height: 0 !important;
+            padding: 3px 5px !important;
+            margin-bottom: 1px !important;
+            gap: 6px !important;
+            line-height: 1.08 !important;
+        }
+        #lista-transacoes-container .check-item .t-desc strong { line-height: 1.08 !important; }
+        #lista-transacoes-container .check-item .t-desc span { line-height: 1.05 !important; }
+        #tela-extrato .ext-grupo { padding: 3px 4px 2px !important; }
+        #tela-calendario .cal-lista-dia { margin-top: 3px !important; margin-bottom: 0 !important; }
+
+        /* Ajustes: diminuir a altura acumulada dos 27 grupos sem reduzir a area util dos botoes. */
+        #tela-config .acc-card { margin-bottom: 3px !important; }
+        #tela-config .acc-head {
+            min-height: 29px !important;
+            padding: 4px 8px !important;
+            gap: 6px !important;
+            line-height: 1.12 !important;
+        }
+        #tela-config .acc-head .material-icons-outlined { font-size: 1.05rem !important; }
+        #tela-config .acc-body { padding: 4px 7px 6px !important; }
+        #tela-config .acc-body .card { padding: 4px 6px !important; margin-bottom: 3px !important; }
+        #tela-config .acc-body .helper { margin: 0 0 4px !important; line-height: 1.16 !important; }
+        #tela-config .acc-body .form-group { margin-bottom: 5px !important; }
+        #tela-config .acc-body .form-input { min-height: 32px !important; padding: 6px 8px !important; }
+        #tela-config .aj-linha { padding: 3px 0 !important; gap: 6px !important; line-height: 1.12 !important; }
+        #tela-config .aj-linha input[type=checkbox] { width: 17px !important; height: 17px !important; }
+        #tela-config .acc-body .btn { min-height: 34px !important; padding: 6px 8px !important; }
+        #tela-config .acc-body .btn-small { min-height: 27px !important; padding: 4px 7px !important; }
+
+        /* Espacamentos gerais; preserva tamanho de valores e controles principais. */
+        .section-label { margin-top: 7px !important; margin-bottom: 3px !important; }
+        .helper { margin-bottom: 5px !important; }
+        .form-group { margin-bottom: 6px !important; }
+        .card { margin-bottom: 4px !important; }
+        .metric strong { line-height: 1.08 !important; }
+        @media (max-width: 360px) {
+            #lista-transacoes-container .check-item { padding: 3px 4px !important; }
+            #tela-config .acc-head { min-height: 28px !important; padding: 4px 7px !important; }
+        }
+        /* Fim dos ajustes visuais 2.0.7. */
+
     </style>
 </head>
 <body>
