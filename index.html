@@ -2952,7 +2952,7 @@
         let y=24; linhas.forEach(x=>{ctx.font=(x.bold?'bold ':'')+(x.size||18)+'px monospace'; if(x.center){ctx.textAlign='center';ctx.fillText(x.t,largura/2,y);}else if(x.right){ctx.textAlign='right';ctx.fillText(x.t,largura-margem,y);}else{ctx.textAlign='left';ctx.fillText(x.t,margem,y);} y+=(x.size||18)+10;});
         const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png')); if(!blob)return alert('Não foi possível gerar a imagem.');
         const arquivo=new File([blob],'GestCard-ticket.png',{type:'image/png'});
-        if(navigator.share && navigator.canShare && navigator.canShare({files:[arquivo]})){try{await navigator.share({files:[arquivo],title:'Extrato GestCard',text:'Extrato em formato de ticket'});return;}catch(e){if(e.name==='AbortError')return;}}
+        if(navigator.share && navigator.canShare && navigator.canShare({files:[arquivo]})){try{await navigator.share({files:[arquivo],title:'Extrato GestCard',text:'Extrato de cobranças segue chave Pix'});return;}catch(e){if(e.name==='AbortError')return;}}
         const url=URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download='GestCard-ticket.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Ticket gerado. Imagem salva para compartilhar.');
     }
 
