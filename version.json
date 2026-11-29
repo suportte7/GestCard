@@ -1,7 +1,8 @@
 {
-  "versao": "2.0.4",
-  "data": "2026-11-29",
+  "versao": "2.0.5",
+  "data": "2026-11-28",
   "notas": [
+    "GestCard 2.0.5: compactação adicional das linhas e espaçamentos; números dos cartões maiores; marca Gest/Card em duas cores com cores invertidas na identificação PERFIL/nome; preserva os 20 temas, navegação e dados.",
     "GestCard 2.0.4: reduz altura dos cartões e espaçamento das linhas, com números financeiros maiores e mais legíveis; preserva os 20 temas, dados e posição da navegação.",
     "GestCard 2.0.3: refinamento visual adaptável aos 20 temas em cartões, indicadores, listas, calendário, filtros e seções de Ajustes.",
     "Mantida a posição e a ordem dos menus existentes, inclusive o acesso a Ajustes; nenhuma reorganização de navegação.",
