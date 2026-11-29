@@ -260,6 +260,8 @@
         .gc-status-dot.parcial, .gc-status-dot.atencao { background:#f5b324; color:#f5b324; }
         .gc-status-dot.sem-pagamento { background:#ef4444; color:#ef4444; }
         .tree-person-info .gc-status-dot { flex:none; margin-right:0; }
+        .gc-status-value { display:inline-flex; align-items:center; justify-content:flex-end; gap:0; flex:none; }
+        .gc-status-dot.gc-status-after-value { flex:none; margin:0 0 0 9px; }
         @keyframes girar { to { transform: rotate(360deg); } }
         /* gráfico discreto de categorias */
         #grafico-categorias { margin: 8px 6px 0; }
@@ -2211,7 +2213,7 @@
             }
             const statusPessoa = quitado ? 'pago' : (sumP > 0.01 ? 'parcial' : 'sem-pagamento');
             const rotuloStatusPessoa = statusPessoa === 'pago' ? 'Pagamento completo' : (statusPessoa === 'parcial' ? 'Pagamento parcial' : 'Sem pagamento');
-            html += `<div class="tree-card${quitado ? ' quitado' : ''}" id="${idP}"><div class="tree-header" onclick="document.getElementById('${idP}').classList.toggle('open')"><div class="tree-person-info"><span class="gc-status-dot ${statusPessoa}" role="img" aria-label="${rotuloStatusPessoa}" title="${rotuloStatusPessoa}"></span>👤&nbsp;<span>${p}</span></div><span style="color: ${quitado ? 'var(--success)' : 'var(--danger)'}">${textoSaldo(saldo, sumD)}</span></div><div class="tree-body">${subHtml}</div></div>`;
+            html += `<div class="tree-card${quitado ? ' quitado' : ''}" id="${idP}"><div class="tree-header" onclick="document.getElementById('${idP}').classList.toggle('open')"><div class="tree-person-info">👤&nbsp;<span>${p}</span></div><span class="gc-status-value" style="color: ${quitado ? 'var(--success)' : 'var(--danger)'}">${textoSaldo(saldo, sumD)}<span class="gc-status-dot gc-status-after-value ${statusPessoa}" role="img" aria-label="${rotuloStatusPessoa}" title="${rotuloStatusPessoa}"></span></span></div><div class="tree-body">${subHtml}</div></div>`;
         });
         return html;
     }
@@ -2315,14 +2317,13 @@
             html += `<div class="tree-card${todasPagas ? ' quitado' : ''}" id="${id}">
                 <div class="tree-header" onclick="document.getElementById('${id}').classList.toggle('open')">
                     <div class="tree-person-info">
-                        <div class="gc-status-dot ${statusCartao}" role="img" aria-label="${rotuloStatusCartao}" title="${rotuloStatusCartao}"></div>
                         <div class="avatar">💳</div>
                         <div style="min-width:0;">
                             <span>${escHtml(nome)}${badgeVenc}</span>
                             <div class="fat-sub">${cfgDias}</div>
                         </div>
                     </div>
-                    <span style="color:${corTotal}; white-space:nowrap;">${todasPagas ? '✔ ' : ''}${brl(total)}</span>
+                    <span class="gc-status-value" style="color:${corTotal}; white-space:nowrap;">${todasPagas ? '✔ ' : ''}${brl(total)}<span class="gc-status-dot gc-status-after-value ${statusCartao}" role="img" aria-label="${rotuloStatusCartao}" title="${rotuloStatusCartao}"></span></span>
                 </div>
                 <div class="tree-body">${corpo}</div>
             </div>`;
