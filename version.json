@@ -1,7 +1,8 @@
 {
-  "versao": "2.0.7",
+  "versao": "2.0.8",
   "data": "2026-11-29",
   "notas": [
+    "GestCard 2.0.8: corrigida divergência entre versão exibida no aplicativo (APP_VERSION estava 2.0.3) e version.json; verificação de atualização alinhada. Novo compartilhamento de cobranças selecionadas como imagem de ticket estreito, com cobranças, recebimentos e saldo.",
     "GestCard 2.0.7: compactação efetiva das linhas no Dashboard, Extrato e Calendário e redução da altura dos grupos de Ajustes. Correção da cascata CSS com seletores específicos por tela. Mantidos dados, cálculos, funções, 20 temas e navegação.",
     "GestCard 2.0.6: tipografia mais legível em caixa normal para a marca GestCard e Perfil; compactação equilibrada em todo o app, com Ajustes mais enxuto e linhas de lançamentos ligeiramente mais confortáveis; números dos cartões maiores. Sem alterações em dados, funções ou navegação.",
     "GestCard 2.0.5: compactação adicional das linhas e espaçamentos; números dos cartões maiores; marca Gest/Card em duas cores com cores invertidas na identificação PERFIL/nome; preserva os 20 temas, navegação e dados.",
