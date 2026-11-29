@@ -1,7 +1,8 @@
 {
-  "versao": "2.0.1",
+  "versao": "2.0.2",
   "data": "2026-11-28",
   "notas": [
+    "GestCard 2.0.2: padronização dinâmica dos indicadores de pagamento no painel por pessoa e no cabeçalho dos grupos do Extrato; cálculo somente visual, sem novos campos ou alterações no banco.",
     "GestCard 2.0.1: correção do nome da função de renderização da lixeira, que impedia a atualização correta da lista em chamadas do painel, restauração e exclusão definitiva.",
     "GestCard 2.0: migração aditiva do banco v4, mantendo os registros e os fluxos existentes.",
     "Lixeira recuperável para exclusões de compras e recebimentos realizadas a partir da versão 2.0.",
