@@ -1059,7 +1059,7 @@
                 <div><strong id="contagem-selecionados" style="font-size: 0.85rem; color: var(--primary); text-transform: uppercase;">0 itens</strong><span id="total-selecionados" style="font-size: 1.1rem; font-weight: 900; display:block; margin-top: 2px;">R$ 0,00</span></div>
                 <div style="display: flex; flex-direction: column; gap: 6px;">
                     <button class="btn-outline" style="padding: 6px 10px; font-size: 0.75rem; border-radius: 6px;" onclick="selecionarTodasExtrato()">Selecionar Tudo</button>
-                    <button class="btn-success" style="padding: 6px 10px; font-size: 0.75rem; border-radius: 6px;" onclick="enviarZapSelecionados()"><span class="material-icons-outlined" style="font-size:1rem;">send</span> WHATSAPP</button>
+                    <button class="btn-success" style="padding: 6px 10px; font-size: 0.75rem; border-radius: 6px;" onclick="enviarZapSelecionados()"><span class="material-icons-outlined" style="font-size:1rem;">send</span> WHATSAPP</button><button class="btn-outline" style="padding: 6px 10px; font-size: 0.75rem; border-radius: 6px;" onclick="gerarTicketSelecionados()"><span class="material-icons-outlined" style="font-size:1rem;">receipt</span> IMAGEM TICKET</button>
                 </div>
             </div>
             <div id="lista-transacoes-container"></div>
@@ -1317,7 +1317,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '2.0.3'; // versão do aplicativo
+    const APP_VERSION = '2.0.8'; // versão do aplicativo
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -2912,6 +2912,37 @@
         if(sP.length > 0){ txt += `\n💰 *Abatimentos / Recebidos:*\n`; sP.forEach((pg,i) => txt += `${i+1}. ${pg.desc||'Recebimento'} - ${brl(pg.valor)}\n`); }
         txt += t > 0.01 ? `\n💳 *TOTAL A PAGAR: ${brl(t)}*` : (t < -0.01 ? `\n✅ *Crédito de ${brl(-t)}*` : `\n✅ *Quitado*`);
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    // Gera um recibo estreito (estilo bobina de maquininha) a partir dos lançamentos selecionados.
+    async function gerarTicketSelecionados() {
+        if (extSelecionados.size === 0) return alert('Selecione os lançamentos primeiro.');
+        const sD = db.despesas.filter(d => extSelecionados.has('desp_'+d.id)).sort(porDataVirtual);
+        const sP = db.pagamentos.filter(pg => extSelecionados.has('pag_'+pg.id)).sort(porDataVirtual);
+        const pessoas = [...new Set(sD.map(d=>d.pessoa).concat(sP.map(pg=>pg.pessoa)))];
+        if (pessoas.length > 1) return alert('Selecione lançamentos de apenas UMA pessoa para gerar o ticket.');
+        const pessoa = pessoas[0] || 'Cliente';
+        const totalDesp = sD.reduce((a,b)=>a+getValorAjustadoEmprestimo(b),0);
+        const totalRec = sP.reduce((a,b)=>a+(Number(b.valor)||0),0);
+        const saldo = totalDesp-totalRec;
+        const largura=440, margem=28, line=30;
+        const linhas=[];
+        const wrap=(txt,max=32)=>{ txt=String(txt||'').replace(/\s+/g,' ').trim(); if(!txt)txt='—'; let out=[]; while(txt.length>max){let pos=txt.lastIndexOf(' ',max);if(pos<8)pos=max;out.push(txt.slice(0,pos));txt=txt.slice(pos).trim();} if(txt)out.push(txt);return out; };
+        linhas.push({t:'GESTCARD',bold:true,center:true,size:27}); linhas.push({t:'EXTRATO / RECIBO',center:true,size:17});
+        linhas.push({t:'--------------------------------',size:16}); linhas.push({t:'Pessoa: '+pessoa,bold:true});
+        linhas.push({t:'Gerado: '+new Date().toLocaleDateString('pt-BR')}); linhas.push({t:'--------------------------------',size:16});
+        if(sD.length){ linhas.push({t:'COBRANÇAS',bold:true}); sD.forEach((d,i)=>{wrap((i+1)+'. '+(d.desc||'Compra'),31).forEach((x,j)=>linhas.push({t:x})); const data=(d.dataCompra||d.data||'').split('-').reverse().join('/'); linhas.push({t:data+'   '+brl(getValorAjustadoEmprestimo(d)),right:true});}); }
+        if(sP.length){ linhas.push({t:'--------------------------------',size:16}); linhas.push({t:'RECEBIMENTOS',bold:true}); sP.forEach((pg,i)=>{wrap((i+1)+'. '+(pg.desc||'Recebimento'),31).forEach(x=>linhas.push({t:x})); const data=(pg.data||'').split('-').reverse().join('/'); linhas.push({t:data+'   - '+brl(pg.valor),right:true});}); }
+        linhas.push({t:'--------------------------------',size:16}); linhas.push({t:'Total cobrado: '+brl(totalDesp),right:true}); linhas.push({t:'Recebido: '+brl(totalRec),right:true});
+        linhas.push({t:'================================',size:16}); linhas.push({t:saldo>0.01?'SALDO: '+brl(saldo):saldo<-.01?'CRÉDITO: '+brl(-saldo):'QUITADO',bold:true,center:true,size:23}); linhas.push({t:'================================',size:16}); linhas.push({t:'GestCard • Controle financeiro',center:true,size:15});
+        const altura=40+linhas.reduce((a,x)=>a+(x.size||18)+10,0)+30;
+        const c=document.createElement('canvas'); c.width=largura; c.height=altura; const ctx=c.getContext('2d');
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,largura,altura);ctx.fillStyle='#111';ctx.textBaseline='top';
+        let y=24; linhas.forEach(x=>{ctx.font=(x.bold?'bold ':'')+(x.size||18)+'px monospace'; if(x.center){ctx.textAlign='center';ctx.fillText(x.t,largura/2,y);}else if(x.right){ctx.textAlign='right';ctx.fillText(x.t,largura-margem,y);}else{ctx.textAlign='left';ctx.fillText(x.t,margem,y);} y+=(x.size||18)+10;});
+        const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png')); if(!blob)return alert('Não foi possível gerar a imagem.');
+        const arquivo=new File([blob],'GestCard-ticket.png',{type:'image/png'});
+        if(navigator.share && navigator.canShare && navigator.canShare({files:[arquivo]})){try{await navigator.share({files:[arquivo],title:'Extrato GestCard',text:'Extrato em formato de ticket'});return;}catch(e){if(e.name==='AbortError')return;}}
+        const url=URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download='GestCard-ticket.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Ticket gerado. Imagem salva para compartilhar.');
     }
 
     /* ================= MODAIS DE LANÇAMENTO (MATEMÁTICA CORRIGIDA) ================= */
