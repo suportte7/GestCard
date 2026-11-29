@@ -440,6 +440,47 @@
             .form-input, .btn, .btn-small, .btn-outline { transition: none !important; }
         }
         /* Fim do refinamento 2.0.3 — dock/menu e sua posição permanecem intocados. */
+        /* ===== GestCard 2.0.4 — compactação de cartões e linhas ===== */
+        /* Mantém a navegação no mesmo lugar; reduz alturas sem prejudicar leitura. */
+        .card { padding: 7px 9px; margin-bottom: 6px; }
+        .metric-grid { gap: 5px; margin-bottom: 7px; }
+        .metric {
+            min-height: 44px;
+            padding: 5px 4px;
+            border-radius: 11px;
+        }
+        .metric small { font-size: .57rem; margin-bottom: 1px; }
+        .metric strong {
+            font-size: clamp(.9rem, 3.9vw, 1.08rem);
+            line-height: 1.12;
+            letter-spacing: -.025em;
+            font-variant-numeric: tabular-nums;
+        }
+        .t-row { padding: 3px 4px; }
+        .t-desc strong { line-height: 1.15; margin-bottom: 0; }
+        .t-desc span { line-height: 1.12; margin-top: 0; }
+        .tree-header { min-height: 31px; padding: 3px 8px; }
+        .sub-tree-header { min-height: 27px; padding: 2px 7px; }
+        .sub-tree-body .t-row { padding-top: 2px; padding-bottom: 2px; }
+        #lista-transacoes-container .check-item {
+            padding: 6px 8px;
+            margin-bottom: 4px;
+            border-radius: 9px;
+        }
+        #lista-transacoes-container .t-desc strong { line-height: 1.15; }
+        #lista-transacoes-container .t-val { font-size: .84rem; }
+        .ext-grupo { padding: 6px 5px 5px; }
+        #tela-config .section-label { margin-top: 12px; margin-bottom: 5px; }
+        #tela-config .acc-head { min-height: 38px; padding: 8px 10px; }
+        #tela-config .acc-body { padding: 8px 10px 10px; }
+        @media (max-width: 360px) {
+            .metric { min-height: 42px; padding-left: 3px; padding-right: 3px; }
+            .metric small { font-size: .52rem; }
+            .metric strong { font-size: .88rem; }
+            #lista-transacoes-container .t-val { font-size: .8rem; }
+        }
+        /* Fim dos ajustes compactos 2.0.4. */
+
 
     </style>
 </head>
