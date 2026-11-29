@@ -951,7 +951,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '2.0.1'; // versão do aplicativo
+    const APP_VERSION = '2.0.2'; // versão do aplicativo
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -2183,6 +2183,12 @@
             return qa ? a.p.localeCompare(b.p) : ((b.saldo - a.saldo) || a.p.localeCompare(b.p));
         });
     }
+    // Situação calculada em tempo real a partir dos totais já filtrados; não grava campos no banco.
+    function gcStatusPagamento(saldo, recebido) {
+        if (saldo <= 0.01) return { classe: 'pago', rotulo: 'Pagamento completo' };
+        if (recebido > 0.01) return { classe: 'parcial', rotulo: 'Pagamento parcial' };
+        return { classe: 'sem-pagamento', rotulo: 'Sem pagamento' };
+    }
     // Quem ainda deve mostra o saldo; quem já pagou (verde) mostra o valor lançado com o ✔ (e o crédito, se pagou a mais)
     function textoSaldo(saldo, lancado) { return saldo > 0.01 ? brl(saldo) : '✔ ' + brl(lancado || 0) + (saldo < -0.01 ? ' (crédito ' + brl(-saldo) + ')' : ''); }
     const somaDesp = lista => lista.reduce((s, d) => s + getValorAjustadoEmprestimo(d), 0);
@@ -2211,8 +2217,8 @@
                 }).join('');
                 subHtml += `<div class="sub-tree-card" id="${idP}_pags" style="border-color: var(--success);"><div class="sub-tree-header" style="color: var(--success);" onclick="document.getElementById('${idP}_pags').classList.toggle('open')"><span>💰 Pagamentos / Abatimentos</span><span>- ${brl(sumP)}</span></div><div class="sub-tree-body">${pagHtml}</div></div>`;
             }
-            const statusPessoa = quitado ? 'pago' : (sumP > 0.01 ? 'parcial' : 'sem-pagamento');
-            const rotuloStatusPessoa = statusPessoa === 'pago' ? 'Pagamento completo' : (statusPessoa === 'parcial' ? 'Pagamento parcial' : 'Sem pagamento');
+            const statusPessoaInfo = gcStatusPagamento(saldo, sumP);
+            const statusPessoa = statusPessoaInfo.classe, rotuloStatusPessoa = statusPessoaInfo.rotulo;
             html += `<div class="tree-card${quitado ? ' quitado' : ''}" id="${idP}"><div class="tree-header" onclick="document.getElementById('${idP}').classList.toggle('open')"><div class="tree-person-info">👤&nbsp;<span>${p}</span></div><span class="gc-status-value" style="color: ${quitado ? 'var(--success)' : 'var(--danger)'}">${textoSaldo(saldo, sumD)}<span class="gc-status-dot gc-status-after-value ${statusPessoa}" role="img" aria-label="${rotuloStatusPessoa}" title="${rotuloStatusPessoa}"></span></span></div><div class="tree-body">${subHtml}</div></div>`;
         });
         return html;
@@ -2496,7 +2502,9 @@
         };
         let html = grupos.map(g => {
             const quitado = g.saldo <= 0.01;
-            return `<div class="ext-grupo${quitado ? ' quitado' : ''}"><div class="avatar">${getIniciais(g.p)}</div><span class="ext-grupo-nome">${escHtml(g.p)}</span><span style="color:${quitado ? 'var(--success)' : 'var(--danger)'};">${textoSaldo(g.saldo, g.lancado)}</span><button class="btn-small" style="padding:3px 8px; font-size:0.65rem;" onclick="selecionarPessoaExtrato(decodeURIComponent('${encodeURIComponent(g.p)}'))" title="Selecionar todos os lançamentos desta pessoa">✔ TODOS</button></div>` + g.itens.map(linha).join('');
+            const recebidoPessoa = g.itens.filter(x => x._tipo === 'pag').reduce((t, x) => t + (Number(x.valor) || 0), 0);
+            const statusPessoa = gcStatusPagamento(g.saldo, recebidoPessoa);
+            return `<div class="ext-grupo${quitado ? ' quitado' : ''}"><div class="avatar">${getIniciais(g.p)}</div><span class="ext-grupo-nome">${escHtml(g.p)}</span><span class="gc-status-value" style="color:${quitado ? 'var(--success)' : 'var(--danger)'};" title="${statusPessoa.rotulo} no período filtrado">${textoSaldo(g.saldo, g.lancado)}<span class="gc-status-dot gc-status-after-value ${statusPessoa.classe}" role="img" aria-label="${statusPessoa.rotulo}"></span></span><button class="btn-small" style="padding:3px 8px; font-size:0.65rem;" onclick="selecionarPessoaExtrato(decodeURIComponent('${encodeURIComponent(g.p)}'))" title="Selecionar todos os lançamentos desta pessoa">✔ TODOS</button></div>` + g.itens.map(linha).join('');
         }).join('');
         document.getElementById('lista-transacoes-container').innerHTML = html || '<p style="color:var(--text-light); text-align:center; padding-top:20px;">Nenhum registro no período.</p>';
     }
