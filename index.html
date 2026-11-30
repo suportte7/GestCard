@@ -2679,9 +2679,11 @@
                 ? `Fecha dia ${diaValido(c.fechamento)} · Melhor dia ${cartaoMelhorDia(c)} · Vence dia ${diaValido(c.vencimento)}`
                 : 'Configure fechamento e vencimento em Ajuste';
             const badgeVenc = temVencida ? '<span class="fat-badge-vencida">⚠ VENCIDA</span>' : '';
-            const corTotal = todasPagas ? 'var(--success)' : (temVencida ? 'var(--danger)' : '#f5b324');
-            const statusCartao = todasPagas ? 'pago' : (temVencida ? 'sem-pagamento' : 'atencao');
-            const rotuloStatusCartao = todasPagas ? 'Faturas pagas' : (temVencida ? 'Atenção: fatura vencida sem pagamento' : 'Atenção: fatura em aberto');
+            const pagasCartao = faturas.filter(f => f.paga).length;
+            const statusCartao = todasPagas ? 'pago' : (pagasCartao > 0 ? 'parcial' : 'sem-pagamento');
+            const corTotal = todasPagas ? 'var(--success)' : (statusCartao === 'parcial' ? '#f5b324' : 'var(--danger)');
+            const rotuloStatusCartao = todasPagas ? 'Faturas pagas' : (statusCartao === 'parcial' ? 'Pagamento parcial: há faturas pagas e em aberto' : 'Sem pagamento: faturas em aberto');
+            const simboloStatusCartao = statusCartao === 'pago' ? '✓' : (statusCartao === 'parcial' ? '⚠️' : '❌');
 
             const corpo = faturas.map(f => {
                 const porPessoa = [...new Set(f.itens.map(d => d.pessoa))].filter(Boolean).map(p => {
@@ -2723,7 +2725,7 @@
                             <div class="fat-sub">${cfgDias}</div>
                         </div>
                     </div>
-                    <span class="gc-status-value" style="color:${corTotal}; white-space:nowrap;">${todasPagas ? '✔ ' : ''}${brl(total)}<span class="gc-status-dot gc-status-after-value ${statusCartao}" role="img" aria-label="${rotuloStatusCartao}" title="${rotuloStatusCartao}"></span></span>
+                    <span class="gc-status-value" style="color:${corTotal}; white-space:nowrap;">${brl(total)}<span class="gc-status-symbol ${statusCartao}" role="img" aria-label="${rotuloStatusCartao}" title="${rotuloStatusCartao}">${simboloStatusCartao}</span></span>
                 </div>
                 <div class="tree-body">${corpo}</div>
             </div>`;
