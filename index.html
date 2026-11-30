@@ -262,6 +262,11 @@
         .tree-person-info .gc-status-dot { flex:none; margin-right:0; }
         .gc-status-value { display:inline-flex; align-items:center; justify-content:flex-end; gap:0; flex:none; }
         .gc-status-dot.gc-status-after-value { flex:none; margin:0 0 0 9px; }
+        /* Indicadores por pessoa: símbolo no lado direito do valor, sem aumentar altura/ espaçamento das linhas */
+        .gc-status-symbol { display:inline-block; margin-left:8px; vertical-align:middle; font-size:0.9em; line-height:1; }
+        .gc-status-symbol.pago { color:var(--success); font-weight:900; }
+        .gc-status-symbol.parcial { color:#f5b324; }
+        .gc-status-symbol.sem-pagamento { color:var(--danger); }
         @keyframes girar { to { transform: rotate(360deg); } }
         /* gráfico discreto de categorias */
         #grafico-categorias { margin: 8px 6px 0; }
@@ -2574,8 +2579,12 @@
         if (recebido > 0.01) return { classe: 'parcial', rotulo: 'Pagamento parcial' };
         return { classe: 'sem-pagamento', rotulo: 'Sem pagamento' };
     }
-    // Quem ainda deve mostra o saldo; quem já pagou (verde) mostra o valor lançado com o ✔ (e o crédito, se pagou a mais)
-    function textoSaldo(saldo, lancado) { return saldo > 0.01 ? brl(saldo) : '✔ ' + brl(lancado || 0) + (saldo < -0.01 ? ' (crédito ' + brl(-saldo) + ')' : ''); }
+    // Quem ainda deve mostra o saldo; quem já pagou mostra o valor lançado (e crédito, se houver).
+    function textoSaldo(saldo, lancado) { return saldo > 0.01 ? brl(saldo) : brl(lancado || 0) + (saldo < -0.01 ? ' (crédito ' + brl(-saldo) + ')' : ''); }
+    function gcSimboloStatus(classe) {
+        const simbolo = classe === 'pago' ? '✓' : (classe === 'parcial' ? '⚠️' : '❌');
+        return `<span class="gc-status-symbol ${classe}" role="img" aria-label="${classe}" title="${classe}">${simbolo}</span>`;
+    }
     const somaDesp = lista => lista.reduce((s, d) => s + getValorAjustadoEmprestimo(d), 0);
     function linhaDespesaArvore(d) {
         const i = formatarInfoItem(d, false), v = getValorAjustadoEmprestimo(d);
@@ -2604,7 +2613,7 @@
             }
             const statusPessoaInfo = gcStatusPagamento(saldo, sumP);
             const statusPessoa = statusPessoaInfo.classe, rotuloStatusPessoa = statusPessoaInfo.rotulo;
-            html += `<div class="tree-card${quitado ? ' quitado' : ''}" id="${idP}"><div class="tree-header" onclick="document.getElementById('${idP}').classList.toggle('open')"><div class="tree-person-info">👤&nbsp;<span>${p}</span></div><span class="gc-status-value" style="color: ${quitado ? 'var(--success)' : 'var(--danger)'}">${textoSaldo(saldo, sumD)}<span class="gc-status-dot gc-status-after-value ${statusPessoa}" role="img" aria-label="${rotuloStatusPessoa}" title="${rotuloStatusPessoa}"></span></span></div><div class="tree-body">${subHtml}</div></div>`;
+            html += `<div class="tree-card${quitado ? ' quitado' : ''}" id="${idP}"><div class="tree-header" onclick="document.getElementById('${idP}').classList.toggle('open')"><div class="tree-person-info">👤&nbsp;<span>${p}</span></div><span class="gc-status-value" style="color: ${quitado ? 'var(--success)' : (statusPessoa === 'parcial' ? '#f5b324' : 'var(--danger)')}">${textoSaldo(saldo, sumD)}${gcSimboloStatus(statusPessoa)}</span></div><div class="tree-body">${subHtml}</div></div>`;
         });
         return html;
     }
