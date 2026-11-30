@@ -33,13 +33,13 @@
         [data-theme="neon"] { --bg: #0a0a1a; --surface: #14143a; --text: #e0e7ff; --text-light: #8b8bd9; --primary: #22d3ee; --danger: #ff4d8d; --success: #4ade80; --border: #2a2a6a; }
         [data-theme="lagoa"] { --bg: #06191d; --surface: #0d2a31; --text: #e6fbff; --text-light: #7fb7c2; --primary: #2dd4bf; --danger: #fb7185; --success: #4ade80; --border: #164650; }
         [data-theme="menta"] { --bg: #f0fdf6; --surface: #ffffff; --text: #0f2a1d; --text-light: #5b7a6a; --primary: #059669; --danger: #dc2626; --success: #16a34a; --border: #c9e8d6; }
-        [data-theme="algodao"] { --bg: #fff4e6; --surface: #fffaf2; --text: #4a2510; --text-light: #a66a35; --primary: #d97706; --danger: #c2410c; --success: #15803d; --border: #f2c48d; }
+        [data-theme="algodao"] { --bg: #fff1e9; --surface: #fffaf7; --text: #512b25; --text-light: #a87568; --primary: #e88965; --danger: #c2413b; --success: #25845a; --border: #f0c8b8; }
         [data-theme="areia"] { --bg: #faf5eb; --surface: #fffdf8; --text: #2b2113; --text-light: #7a6a52; --primary: #b45309; --danger: #dc2626; --success: #15803d; --border: #e8dcc3; }
         [data-theme="lavanda"] { --bg: #f5f3ff; --surface: #ffffff; --text: #1e1b3a; --text-light: #6b6890; --primary: #6d28d9; --danger: #e11d48; --success: #16a34a; --border: #ddd6fe; }
         [data-theme="papel"] { --bg: #ffffff; --surface: #f4f4f5; --text: #09090b; --text-light: #52525b; --primary: #1d4ed8; --danger: #dc2626; --success: #15803d; --border: #d4d4d8; }
         [data-theme="grafite"] { --bg: #121212; --surface: #1e1e1e; --text: #eaeaea; --text-light: #9a9a9a; --primary: #38bdf8; --danger: #fb7185; --success: #34d399; --border: #2c2c2c; }
-        [data-theme="vinho"] { --bg: #1b0a10; --surface: #2b1119; --text: #fde8ec; --text-light: #c99aa6; --primary: #f9a8d4; --danger: #ef4444; --success: #4ade80; --border: #4a1d2b; }
-        [data-theme="petroleo"] { --bg: #08171c; --surface: #0f2a33; --text: #e6fbff; --text-light: #7fb3c2; --primary: #22d3ee; --danger: #fb7185; --success: #4ade80; --border: #19404d; }
+        [data-theme="vinho"] { --bg: #1b080c; --surface: #321018; --text: #fff0f0; --text-light: #d49aa2; --primary: #e05a67; --danger: #ff6b6b; --success: #69d6a5; --border: #57202b; }
+        [data-theme="petroleo"] { --bg: #0b1915; --surface: #142a22; --text: #eaf8ee; --text-light: #91b7a0; --primary: #a3c94b; --danger: #f07167; --success: #55c995; --border: #294638; }
         [data-theme="solar"] { --bg: #fffbe6; --surface: #fffef8; --text: #3f2b06; --text-light: #8b6918; --primary: #b7791f; --danger: #dc2626; --success: #15803d; --border: #e8cf72; }
         [data-theme="sakura"] { --bg: #fdf2f8; --surface: #fff7fb; --text: #501b3b; --text-light: #a66b91; --primary: #9d174d; --danger: #e11d48; --success: #15803d; --border: #e9a8c9; }
         /* temas claros: textos sobre a cor principal e barra de baixo clara */
@@ -711,6 +711,7 @@
 
         #gc209-analise-content .gc209bar{height:8px;border-radius:6px;background:var(--border);overflow:hidden;margin:4px 0 10px} #gc209-analise-content .gc209bar i{display:block;height:100%;background:var(--primary);border-radius:6px} .gc209insight{padding:8px 9px;margin:6px 0;background:var(--bg);border:1px solid var(--border);border-radius:9px;font-size:.78rem;color:var(--text)}
 
+.gc211-group-label{margin:14px 2px 7px;padding:7px 9px;border-left:3px solid var(--primary);background:var(--surface);border-radius:5px;font-size:.68rem;letter-spacing:.08em;font-weight:800;color:var(--text-light)}
 </style>
 </head>
 <body>
@@ -1084,7 +1085,7 @@
                     <div id="gc15-audit-lista"></div>
                 </div>
             </div>
-            <div class="card acc-card" id="gc15-historico-card">
+            <div class="section-label gc211-group-label">SEGURANÇA E HISTÓRICO</div><div class="card acc-card" id="gc15-historico-card">
                 <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">history</span><span class="acc-title">Histórico de Alterações</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
                 <div class="acc-body">
                     <p class="helper">Registra alterações identificáveis em compras e recebimentos realizadas neste aparelho, com usuário, data e resumo. O histórico é local e não substitui o backup.</p>
@@ -1106,7 +1107,7 @@
                 <div id="gc20-alertas" style="margin-top:12px;"></div>
               </div>
             </div>
-            <div class="card acc-card" id="gc20-fechamento-card">
+            <div class="section-label gc211-group-label">GESTÃO FINANCEIRA</div><div class="card acc-card" id="gc20-fechamento-card">
               <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">event_available</span><span class="acc-title">Fechamento mensal</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
               <div class="acc-body"><p class="helper">Gera uma fotografia dos totais do mês. O fechamento não bloqueia nem altera lançamentos antigos; mudanças posteriores serão sinalizadas como divergência e exigirão conferência.</p>
                 <div id="gc20-fechamento-resumo" class="helper"></div><button class="btn btn-primary" style="padding:10px;" onclick="gc20FecharMes()">FECHAR MÊS SELECIONADO</button><div id="gc20-fechamentos-lista" style="margin-top:10px;"></div>
@@ -1120,11 +1121,11 @@
               <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">delete_sweep</span><span class="acc-title">Lixeira inteligente</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
               <div class="acc-body"><p class="helper">Exclusões feitas a partir da versão 2.0 podem ser recuperadas. Itens antigos já excluídos não podem ser reconstruídos por esta lixeira.</p><div id="gc20-lixeira-lista"></div></div>
             </div>
-            <div class="card acc-card" id="gc20-relatorios-card">
+            <div class="section-label gc211-group-label">RELATÓRIOS E CONTROLE</div><div class="card acc-card" id="gc20-relatorios-card">
               <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">description</span><span class="acc-title">Relatórios e exportações</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
               <div class="acc-body"><p class="helper">Exporte compras, recebimentos e resumo financeiro em CSV compatível com Excel. O backup JSON continua sendo a cópia completa para restauração.</p><button class="btn btn-outline" style="padding:10px;margin-bottom:8px;" onclick="gc20ExportarRelatorio('mes')">EXPORTAR MÊS SELECIONADO (CSV)</button><button class="btn btn-outline" style="padding:10px;margin-top:8px;" onclick="gc20ExportarRelatorio('completo')">EXPORTAR HISTÓRICO COMPLETO (CSV)</button><button class="btn btn-outline" style="padding:10px;margin-top:8px;" onclick="gc20ExportarXlsx()">GERAR EXCEL (.XLSX)</button><button class="btn btn-outline" style="padding:10px;margin-top:8px;" onclick="gc20ExportarPdf()">GERAR RELATÓRIO PDF</button></div>
             </div>
-            <div class="card acc-card" id="gc20-permissoes-card">
+            <div class="section-label gc211-group-label">ADMINISTRAÇÃO</div><div class="card acc-card" id="gc20-permissoes-card">
               <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">admin_panel_settings</span><span class="acc-title">Permissões locais por usuário</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
               <div class="acc-body"><p class="helper">Configuração local por aparelho. É uma camada de conveniência na interface, não substitui validação de permissões no Google Apps Script.</p><div id="gc20-permissoes"></div></div>
             </div>
@@ -1265,13 +1266,13 @@
                 <div id="ver-notas" class="helper" style="margin-top:6px;"></div>
                 <button class="btn btn-outline" style="padding:8px; margin-top:6px;" onclick="verificarAtualizacao(true)">VERIFICAR ATUALIZAÇÃO AGORA</button></div>
 </div>
-            <div class="card acc-card" id="gc210-ticket-pix-card" style="border-color:var(--border);">
-              <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">payments</span><span class="acc-title">Mensagem e chave Pix do ticket</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
-              <div class="acc-body"><p class="helper">Texto opcional que acompanha o ticket PNG compartilhado. Fica salvo somente neste aparelho/navegador.</p>
-                <textarea id="gc210-ticket-pix-text" class="form-input" rows="4" placeholder="Pagamento via Pix\nChave Pix: ...\nObrigado pela preferência!" style="resize:vertical"></textarea>
+            <div class="section-label gc211-group-label">PERSONALIZAÇÃO E COMPARTILHAMENTO</div><div class="card acc-card" id="gc210-ticket-pix-card" style="border-color:var(--border);">
+              <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">payments</span><span class="acc-title">Mensagem do compartilhamento e chave Pix</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
+              <div class="acc-body"><p class="helper">Escreva a mensagem que acompanhará a imagem PNG ao compartilhar (por exemplo, sua chave Pix). Fica salva somente neste aparelho/navegador.</p>
+                <textarea id="gc210-ticket-pix-text" class="form-input" rows="4" oninput="gc210SalvarPixSilencioso()" placeholder="Pagamento via Pix\nChave Pix: ...\nObrigado pela preferência!" style="resize:vertical"></textarea>
                 <button class="btn-primary" style="padding:8px;margin-top:8px" onclick="gc210SalvarPixTexto()">SALVAR TEXTO LOCAL</button><button class="btn-outline" style="padding:8px;margin:8px 0 0" onclick="gc210LimparPixTexto()">LIMPAR</button>
               </div></div>
-            <div class="card acc-card" id="gc209-analise-card" style="border-color:var(--border);">
+            <div class="section-label gc211-group-label">INTELIGÊNCIA FINANCEIRA</div><div class="card acc-card" id="gc209-analise-card" style="border-color:var(--border);">
               <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">query_stats</span><span class="acc-title">Análise e estratégias financeiras</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
               <div class="acc-body"><p class="helper">Visão consolidada para identificar concentração de gastos e tendências. Os insights são calculados somente a partir dos registros existentes.</p>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><label style="font-size:.75rem">Período:</label><select id="gc209-analise-periodo" class="form-input" style="flex:1" onchange="gc209RenderAnalise()"><option value="3">3 meses</option><option value="6" selected>6 meses</option><option value="12">12 meses</option></select><button class="btn-outline" style="padding:8px" onclick="gc209RenderAnalise()">ATUALIZAR</button></div>
@@ -1335,7 +1336,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '2.1.0'; // versão do aplicativo
+    const APP_VERSION = '2.1.1'; // versão do aplicativo
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -2961,7 +2962,7 @@
         let y=24; linhas.forEach(x=>{ctx.font=(x.bold?'bold ':'')+(x.size||18)+'px monospace'; if(x.center){ctx.textAlign='center';ctx.fillText(x.t,largura/2,y);}else if(x.right){ctx.textAlign='right';ctx.fillText(x.t,largura-margem,y);}else{ctx.textAlign='left';ctx.fillText(x.t,margem,y);} y+=(x.size||18)+10;});
         const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png')); if(!blob)return alert('Não foi possível gerar a imagem.');
         const arquivo=new File([blob],'GestCard-ticket.png',{type:'image/png'});
-        if(navigator.share && navigator.canShare && navigator.canShare({files:[arquivo]})){try{await navigator.share({files:[arquivo],title:'Extrato GestCard',text:'Extrato em formato de ticket'+(pixTexto?'\n\n'+pixTexto:'' )});return;}catch(e){if(e.name==='AbortError')return;}}
+        if(navigator.share && navigator.canShare && navigator.canShare({files:[arquivo]})){try{await navigator.share({files:[arquivo],title:'Extrato GestCard',text:pixTexto||'Extrato em formato de ticket'});return;}catch(e){if(e.name==='AbortError')return;}}
         const url=URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download='GestCard-ticket.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Ticket gerado. Imagem salva para compartilhar.');
     }
 
@@ -4258,7 +4259,8 @@ function gc20Diagnosticar(){const el=document.getElementById('gc20-diagnostico')
 const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20MudarTelaOriginal.apply(this,arguments);if(id==='config')setTimeout(gc20Init,0);return r;};
 
 
-    function gc210SalvarPixTexto(){const el=document.getElementById('gc210-ticket-pix-text');if(!el)return;try{localStorage.setItem('gc210_ticket_pix_text',el.value||'');toast('Mensagem Pix salva neste aparelho.');}catch(e){alert('Não foi possível salvar localmente neste aparelho.');}}
+    function gc210SalvarPixSilencioso(){const el=document.getElementById('gc210-ticket-pix-text');if(!el)return;try{localStorage.setItem('gc210_ticket_pix_text',el.value||'');}catch(e){}}
+    function gc210SalvarPixTexto(){const el=document.getElementById('gc210-ticket-pix-text');if(!el)return;try{localStorage.setItem('gc210_ticket_pix_text',el.value||'');toast('Mensagem salva neste aparelho.');}catch(e){alert('Não foi possível salvar localmente neste aparelho.');}}
     function gc210LimparPixTexto(){const el=document.getElementById('gc210-ticket-pix-text');if(el){el.value='';localStorage.removeItem('gc210_ticket_pix_text');toast('Mensagem Pix removida.');}}
     (function gc210CarregarPixTexto(){const el=document.getElementById('gc210-ticket-pix-text');if(el)el.value=localStorage.getItem('gc210_ticket_pix_text')||'';})();
 
