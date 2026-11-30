@@ -1,7 +1,9 @@
 {
-  "versao": "2.0.9",
-  "data": "2026-11-29",
+  "versao": "2.1.0",
+  "data": "2026-11-30",
   "notas": [
+    "GestCard 2.1.0: área de análise consolidada com evolução mensal, média, recebimentos e ranking por categoria; campo local para texto de mensagem/chave Pix que acompanha o ticket PNG; diferenciação refinada de temas Algodão-doce, Sakura e Solar. Preservados registros e estrutura de dados.",
+    "GestCard 2.0.9 e anteriores: histórico de versões preservado.",
     "GestCard 2.0.9: nova área discreta de análise financeira em Ajustes com evolução mensal, ranking de categorias de maior gasto e sugestões indicativas; revisão de distinção de paletas Algodão-doce, Sakura, Solar e Oceano. Corrigido duplicação de declaração DB_NOME. Preservados banco, navegação e funções existentes.",
     "GestCard 2.0.8: corrigida divergência entre versão exibida no aplicativo (APP_VERSION estava 2.0.3) e version.json; verificação de atualização alinhada. Novo compartilhamento de cobranças selecionadas como imagem de ticket estreito, com cobranças, recebimentos e saldo.",
     "GestCard 2.0.7: compactação efetiva das linhas no Dashboard, Extrato e Calendário e redução da altura dos grupos de Ajustes. Correção da cascata CSS com seletores específicos por tela. Mantidos dados, cálculos, funções, 20 temas e navegação.",
