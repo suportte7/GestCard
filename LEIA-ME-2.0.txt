@@ -1,0 +1,150 @@
+GESTCARD 2.1.1 — CORREÇÃO DO COMPARTILHAMENTO E ORGANIZAÇÃO
+
+- Campo local para mensagem que acompanha o PNG; quando preenchido, substitui o texto padrão “Extrato em formato de ticket”.
+- A mensagem é salva automaticamente no armazenamento local do navegador/aparelho e também pode ser salva ou limpa pelos botões.
+- Menu Ajustes recebeu divisões visuais por grupos; nenhuma ferramenta foi removida ou reordenada.
+- Diferenciação adicional das paletas Vinho, Petróleo e Algodão-doce; os 20 temas e seus identificadores foram mantidos.
+- Banco de dados e estrutura dos registros preservados.
+
+GESTCARD 2.0.7 — COMPACTAÇÃO DE INTERFACE
+
+O QUE MUDOU
+- Redução real da altura das linhas de lançamentos no Dashboard, Extrato e Calendário.
+- Redução dos cabeçalhos de pessoas/cartões e dos espaços internos das listas.
+- Ajustes ficou mais enxuto: títulos dos grupos, conteúdo, opções e formulários ocupam menos altura.
+- Botões principais de Ajustes mantêm altura mínima para continuar utilizáveis no celular.
+- Valores financeiros dos cartões mantêm o destaque visual.
+
+PRESERVAÇÃO
+- Alteração visual/CSS e identificação da versão. Não foram alteradas funções JavaScript, cálculos, identificadores, campos, estrutura do banco, sincronização, regras de negócio ou ordem/posição dos menus.
+- Mantidos os 20 temas existentes.
+- Recomenda-se fazer backup JSON antes de atualizar, como em qualquer troca de versão.
+
+GESTCARD 2.0.2 — MELHORIA VISUAL E DINÂMICA
+
+ATUALIZAÇÃO 2.0.2
+- Padronizado o cálculo visual dos estados de pagamento: pago, parcial e sem pagamento.
+- O Extrato agora mostra o indicador colorido junto ao saldo de cada pessoa, respeitando os filtros e o período selecionado.
+- Os indicadores são calculados em tempo real a partir dos lançamentos e recebimentos já existentes. Nenhum campo novo foi criado e nenhum registro foi regravado por esta melhoria.
+- Mantidos os 20 temas, o layout existente, os identificadores e a estrutura do banco v4.
+
+ARQUIVOS ALTERADOS NESTA ATUALIZAÇÃO
+- index.html: helper de status compartilhado e indicador dinâmico no cabeçalho dos grupos do Extrato.
+- version.json: identificação da versão 2.0.2 e notas da atualização.
+- LEIA-ME-2.0.txt: documentação da atualização.
+
+HISTÓRICO — GESTCARD 2.0.1
+
+CORREÇÃO APLICADA
+- Corrigida a chamada da função de renderização da lixeira. O painel, a restauração e a exclusão definitiva agora chamam gc20LixeiraRender(), nome efetivamente declarado no código.
+- Atualizada a identificação do aplicativo para 2.0.1 e o arquivo version.json para que a atualização seja reconhecida.
+- A correção é pontual: não altera o formato do banco, não apaga registros e não muda as regras de cálculo da versão 2.0.
+
+GESTCARD 2.0 — NOTAS DA VERSÃO
+
+NOVOS RECURSOS
+- Lixeira recuperável para compras e recebimentos excluídos a partir da v2.0. A restauração exige que o identificador original esteja livre.
+- Painel financeiro mensal com totais de compras e recebimentos por mês de referência e comparativo com o mês anterior.
+- Fechamento mensal por fotografia de totais. O fechamento não bloqueia alterações; divergências posteriores são sinalizadas. Reabertura administrativa disponível.
+- Painel de parcelas com vencimento estimado ultrapassado e central de notificações locais. Os valores são estimativas e exigem conferência de acordos/pagamentos.
+- Exportação CSV de compras e recebimentos para Excel. O backup JSON continua sendo o formato completo de restauração.
+- Permissões locais configuráveis por usuário, com bloqueios na interface para cadastro, edição, exclusão e recebimentos.
+- Diagnóstico local de banco, schema, armazenamento, conectividade e recursos auxiliares.
+
+COMPATIBILIDADE E PRESERVAÇÃO
+- Mantido o banco de dados v4; schema auxiliar atualizado de forma aditiva.
+- Não remove nem renomeia campos existentes. Novas listas gc20Lixeira, gc20Fechamentos e gc20Preferencias são inicializadas vazias quando ausentes.
+- A lixeira passa a integrar o dataset do usuário e acompanha backups/sincronização quando o serviço remoto aceita o JSON completo do dataset.
+- Faça backup JSON antes de atualizar.
+
+LIMITES IMPORTANTES
+- O código do Google Apps Script não acompanha este pacote. Não foi possível atualizar nem testar validações no servidor. As permissões desta versão são controles locais de interface e não substituem autorização no backend.
+- A autenticação/PIN central permanece no formato exigido pelo serviço atual. Não foi feita migração criptográfica de PIN para evitar bloquear usuários; isso exige atualização coordenada do Apps Script.
+- O fechamento mensal é uma fotografia de totais, não um bloqueio contábil.
+- A estimativa de vencimentos usa referência do cartão e deve ser conferida com recebimentos, acordos e pagamentos reais.
+- Testes de sincronização Google e instalação Android real não foram executados nesta sessão.
+
+
+GESTCARD 2.0.3 — REFINAMENTO VISUAL
+
+O QUE MUDOU
+- Refinamento dos cartões de resumo, com melhor hierarquia visual e valores alinhados para leitura.
+- Melhor destaque dos indicadores de situação e das listas por pessoa/cartão.
+- Aprimoramento visual das linhas do Extrato, seleção de lançamentos e cabeçalhos dos grupos.
+- Calendário com estados de seleção e dias com movimentação mais fáceis de distinguir.
+- Seções de Ajustes com cabeçalhos, espaçamento e estados abertos mais claros.
+- Campos e botões com estados de foco/pressionamento mais consistentes.
+- O refinamento usa as variáveis CSS já existentes e acompanha os 20 temas.
+
+PRESERVAÇÃO
+- Mantida a posição/ordem da navegação existente e do acesso Ajustes.
+- Não alterados os dados, schema, banco v4, identificadores, regras de cálculo, funções de negócio, integração Google, Service Worker, manifesto ou ícones.
+- A mudança visual foi concentrada no CSS do index.html; version.json e este LEIA-ME foram atualizados.
+
+ARQUIVOS ALTERADOS NESTA VERSÃO
+- index.html: camada CSS de refinamento visual e identificação APP_VERSION 2.0.3.
+- version.json: versão e notas da atualização.
+- LEIA-ME-2.0.txt: documentação desta atualização.
+
+TESTES
+- Validação sintática do JavaScript embutido, validação do JSON e comparação de funções/IDs executadas no pacote.
+- Teste de renderização real em Android e sincronização Google dependem do ambiente de implantação e não são simulados por esta atualização.
+
+
+GESTCARD 2.0.4 — AJUSTE DE DENSIDADE VISUAL
+
+- Reduzida a altura dos cartões de resumo e o espaço vertical das listas.
+- Aumentado o tamanho dos valores financeiros para facilitar a leitura, inclusive em telas estreitas.
+- Compactados os itens do Extrato, os grupos por pessoa/cartão e as seções de Ajustes.
+- Mantidas a ordem e a posição dos menus, inclusive Ajustes.
+- Mantidos os 20 temas; as cores continuam herdadas das variáveis de cada tema.
+- Nenhuma função JavaScript, regra de cálculo, identificador, campo ou estrutura do banco foi alterada nesta atualização.
+
+ARQUIVOS ALTERADOS NA 2.0.4
+- index.html: somente regras CSS de espaçamento, altura e tamanho dos números.
+- version.json: identificação da versão e notas.
+- LEIA-ME-2.0.txt: documentação desta atualização.
+
+
+GESTCARD 2.0.5 — REFINO DE ESPAÇAMENTO E IDENTIDADE VISUAL
+
+- Reduzido novamente o espaço vertical entre linhas e lançamentos, para mostrar mais itens sem alongar as telas.
+- Valores numéricos dos cartões financeiros ampliados, com ajuste responsivo para celulares estreitos.
+- Marca no cabeçalho separada em “Gest” e “Card”, com cores diferentes derivadas do tema ativo.
+- Identificação “PERFIL:” e nome do usuário conectado com cores invertidas em relação à marca.
+- Menu, ordem e posição da navegação inferior preservados.
+- Os 20 temas continuam usando suas próprias variáveis de cor.
+- Nenhuma alteração em campos, identificadores, cálculos, funções de negócio ou estrutura do banco.
+
+ARQUIVOS ALTERADOS NA 2.0.5
+- index.html: ajustes CSS e separação visual do nome da marca/perfil.
+- version.json: identificação da versão 2.0.5.
+- LEIA-ME-2.0.txt: registro das alterações.
+
+
+GESTCARD 2.0.6 — REFINAMENTO VISUAL
+- Fonte do sistema priorizando Roboto/Segoe UI para leitura mais natural.
+- Marca exibida como GestCard (sem transformar o nome em maiúsculas).
+- Identificação exibida como Perfil: com cores distintas para rótulo e usuário.
+- Compactação equilibrada aplicada ao app inteiro para reduzir rolagem.
+- Menu Ajustes e seus grupos expansíveis mais compactos.
+- Linhas de lançamentos com um pouco mais de respiro que na 2.0.5.
+- Números dos cartões financeiros maiores.
+- Nenhuma alteração em funções JavaScript, estrutura de dados, banco ou posição dos menus.
+
+
+VERSÃO 2.0.9
+- Nova área discreta Análise e estratégias financeiras em Ajustes.
+- Consolida gastos por categoria, evolução mensal (3, 6 ou 12 meses) e alertas indicativos de concentração ou variação.
+- Revisão de paletas para diferenciar Algodão-doce, Sakura, Solar e Oceano.
+- Correção de declaração duplicada DB_NOME que afetava a sintaxe.
+- Sem alterações estruturais no banco de dados.
+
+
+GESTCARD 2.1.0 — NOVAS ALTERAÇÕES
+- Análise financeira em Ajustes: evolução mensal, gastos por categoria, média mensal, recebimentos e insights comparativos (somente leitura).
+- Mensagem/chave Pix para ticket: campo em Ajustes; o texto é salvo no localStorage deste navegador/aparelho e incluído no ticket PNG e no texto de compartilhamento quando suportado. Para limpar, use LIMPAR.
+- Refinamento de paletas Algodão-doce, Sakura e Solar, preservando os identificadores e o botão de temas.
+- Não foi realizada migração estrutural do banco.
+
+A mensagem Pix é local ao aparelho/navegador e não sincroniza automaticamente com outros dispositivos.

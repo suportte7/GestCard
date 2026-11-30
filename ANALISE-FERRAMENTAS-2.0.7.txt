@@ -1,0 +1,29 @@
+GESTCARD 2.0.7 — ANÁLISE DAS FERRAMENTAS EXISTENTES
+
+ESCOPO
+Análise estática do pacote 2.0.6 que serviu de base para a 2.0.7. A atualização 2.0.7 aplica somente compactação visual. As observações abaixo são recomendações para próximas versões, não mudanças funcionais já implementadas.
+
+PONTOS POSITIVOS
+- O aplicativo reúne ferramentas de operação, auditoria, recuperação, exportação e administração em Ajustes.
+- Há recursos importantes de proteção: backup, lixeira recuperável, histórico, diagnóstico e pontos/versões de restauração.
+- O painel financeiro e o fechamento mensal ajudam a acompanhar valores e divergências.
+- Exportações e relatórios reduzem a dependência de consulta manual.
+
+MELHORIAS RECOMENDADAS (PRIORIZADAS)
+1. BACKUP E NUVEM: exibir data/hora do último backup e da última sincronização, resultado da operação e quantidade de registros enviados/recebidos. Diferenciar claramente backup local de backup na nuvem.
+2. CONFLITOS DE SINCRONIZAÇÃO: antes de sobrescrever dados, apresentar resumo da diferença e permitir escolher a origem; registrar o resultado no histórico.
+3. CENTRAL DE AUDITORIA: oferecer filtros por período, usuário, tipo de operação e resultado; destacar divergências e permitir abrir o registro relacionado.
+4. LIXEIRA: separar visualmente restaurar e excluir definitivamente; mostrar data e tipo do item; exigir confirmação explícita para exclusão permanente.
+5. DIAGNÓSTICO: separar erros, alertas e verificações aprovadas; para cada erro, explicar impacto e sugerir uma ação segura. Não executar correção destrutiva automaticamente.
+6. FECHAMENTO MENSAL: destacar mês fechado/aberto, data do fechamento, responsável e diferenças em relação à fotografia salva; deixar a reabertura administrativa inequívoca.
+7. PARCELAS VENCIDAS: distinguir vencidas de próximas do vencimento, incluir filtros por pessoa/cartão e mostrar que estimativas precisam ser conferidas com pagamentos reais.
+8. RELATÓRIOS: padronizar filtros e período entre CSV/Excel/PDF, incluir data de geração e totais; manter o backup JSON como formato de restauração completa.
+9. PERMISSÕES: evoluir controles locais para validação também no Apps Script. A interface sozinha não é uma barreira de segurança contra chamadas diretas ao servidor.
+
+ATENÇÃO TÉCNICA
+- O pacote analisado não inclui o código do Google Apps Script; portanto não é possível confirmar nem melhorar, nesta entrega, a segurança/autorização do backend ou o comportamento remoto.
+- Não foram executados testes reais de sincronização Google, restauração em aparelho, notificações push ou instalação Android.
+- Antes de implementar as melhorias funcionais, recomendo fazê-las uma por vez, com cópia de segurança e testes de ida/volta, para preservar os dados existentes.
+
+CONCLUSÃO
+A base já oferece um conjunto amplo de ferramentas. O maior ganho agora é tornar os resultados e riscos mais claros — especialmente backup/sincronização, auditoria, diagnóstico e restauração — antes de acrescentar novas ferramentas. A 2.0.7 não altera esses fluxos: entrega a compactação visual solicitada e registra este roteiro para evolução segura.
