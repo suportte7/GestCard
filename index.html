@@ -546,7 +546,7 @@
         .brand-name {
             text-transform: none !important;
             letter-spacing: -.035em !important;
-            font-size: 1.42rem !important;
+            font-size: 1.02rem !important;
             font-weight: 800 !important;
             line-height: 1 !important;
         }
@@ -567,9 +567,9 @@
         .section-label { margin-top: 9px; margin-bottom: 4px; }
         .card { padding: 6px 8px; margin-bottom: 5px; }
         .metric-grid { gap: 5px; margin-bottom: 6px; }
-        .metric { min-height: 34px; padding: 3px 3px; }
+        .metric { min-height: 44px; padding: 4px 3px; }
         .metric strong {
-            font-size: clamp(1.18rem, 4.8vw, 1.3rem) !important;
+            font-size: clamp(1.08rem, 4.8vw, 1.3rem) !important;
             line-height: 1.08;
             font-weight: 850;
             font-variant-numeric: tabular-nums;
@@ -717,6 +717,20 @@
         #gc209-analise-content .gc209bar{height:8px;border-radius:6px;background:var(--border);overflow:hidden;margin:4px 0 10px} #gc209-analise-content .gc209bar i{display:block;height:100%;background:var(--primary);border-radius:6px} .gc209insight{padding:8px 9px;margin:6px 0;background:var(--bg);border:1px solid var(--border);border-radius:9px;font-size:.78rem;color:var(--text)}
 
 .gc211-group-label{margin:14px 2px 7px;padding:7px 9px;border-left:3px solid var(--primary);background:var(--surface);border-radius:5px;font-size:.68rem;letter-spacing:.08em;font-weight:800;color:var(--text-light)}
+
+        /* Ajuste solicitado: marca principal com mais destaque que os títulos das páginas. */
+        .page-header .brand-name {
+            font-size: 1.5rem !important;
+            letter-spacing: -.045em !important;
+            line-height: 1.05 !important;
+            text-transform: none !important;
+        }
+        .page-header .brand-gest,
+        .page-header .brand-card { text-transform: none !important; }
+        @media (max-width: 360px) {
+            .page-header .brand-name { font-size: 1.32rem !important; }
+        }
+        /* Fim do ajuste de destaque da marca. */
 </style>
 </head>
 <body>
@@ -4255,20 +4269,7 @@ excluirLançamentoModal=function(){const id=parseInt(document.getElementById('ed
 function gc20CsvCell(v){let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
 function gc20ExportarRelatorio(modo){if(!currentUser)return;const mes=document.getElementById('gc20-mes')?.value||gc20MesAtual();let linhas=[['Tipo','ID','Data','Mês referência','Descrição','Pessoa','Cartão','Categoria','Valor']];(db.despesas||[]).filter(x=>modo==='completo'||String(x.dataRef||x.dataCompra||'').slice(0,7)===mes).forEach(x=>linhas.push(['Compra',x.id,x.dataCompra||'',x.dataRef||'',x.desc||'',x.pessoa||'',x.cartao||'',x.categoria||'',Number(x.valor)||0]));(db.pagamentos||[]).filter(x=>modo==='completo'||String(x.dataRef||x.data||'').slice(0,7)===mes).forEach(x=>linhas.push(['Recebimento',x.id,x.data||'',x.dataRef||'',x.desc||'',x.pessoa||'','','',Number(x.valor)||0]));const csv='\uFEFF'+linhas.map(r=>r.map(gc20CsvCell).join(';')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`GestCard_${modo==='mes'?mes:'historico'}_${currentUser.id}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);}
 async function gc20ExportarXlsx(){if(!currentUser)return;try{await carregarSheetJS();const mes=document.getElementById('gc20-mes')?.value||gc20MesAtual(),compras=(db.despesas||[]).map(x=>({ID:x.id,Data:x.dataCompra||'',Referencia:x.dataRef||'',Descricao:x.desc||'',Pessoa:x.pessoa||'',Cartao:x.cartao||'',Categoria:x.categoria||'',Valor:Number(x.valor)||0})),receb=(db.pagamentos||[]).map(x=>({ID:x.id,Data:x.data||'',Referencia:x.dataRef||'',Descricao:x.desc||'',Pessoa:x.pessoa||'',Valor:Number(x.valor)||0})),r=gc20Resumo(mes),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(compras),'Compras');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(receb),'Recebimentos');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Resumo',formatarMesAno(mes)],['Compras',r.compras],['Recebimentos',r.receb],['Diferença de fluxo',r.diferenca]]),'Resumo');XLSX.writeFile(wb,`GestCard_Relatorio_${mes}.xlsx`);}catch(e){toast('Não foi possível gerar o Excel: '+(e.message||'verifique a conexão.'),'erro');}}
-function gc20ExportarPdf(){if(!currentUser)return;const mes=document.getElementById('gc20-mes')?.value||gc20MesAtual(),r=gc20Resumo(mes),w=window.open('','_blank');if(!w)return toast('Permita a abertura de janelas para gerar o PDF.','erro');const rows=[...(db.despesas||[]).filter(x=>String(x.dataRef||x.dataCompra||'').slice(0,7)===mes).map(x=>['Compra',x.dataCompra||'',x.desc||'',x.pessoa||'',Number(x.valor)||0]),...(db.pagamentos||[]).filter(x=>String(x.dataRef||x.data||'').slice(0,7)===mes).map(x=>['Recebimento',x.data||'',x.desc||'',x.pessoa||'',Number(x.valor)||0])];w.document.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>GestCard ${mes}</title><style>body{font:12px Arial;padding:24px;color:#111}h1{font-size:20px}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border:1px solid #bbb;padding:6px;text-align:left}th{background:#eee}.tot{display:flex;gap:24px;margin:16px 0;font-weight:bold}@media print{button{display:none}}
-        /* GestCard — marca principal com hierarquia acima dos títulos das páginas. */
-        .brand-name {
-            font-size: 1.38rem !important;
-            font-weight: 900 !important;
-            letter-spacing: -.045em !important;
-            text-transform: none !important;
-            line-height: 1 !important;
-        }
-        .brand-gest, .brand-card { text-transform: none !important; }
-        @media (max-width: 360px) {
-            .brand-name { font-size: 1.22rem !important; }
-        }
-</style><h1>GestCard — Relatório ${formatarMesAno(mes)}</h1><p>Emitido em ${new Date().toLocaleString('pt-BR')} · Usuário ${gc20Esc(currentUser.nome)}</p><div class="tot"><span>Compras: ${gc20Din(r.compras)}</span><span>Recebimentos: ${gc20Din(r.receb)}</span><span>Diferença: ${gc20Din(r.diferenca)}</span></div><table><thead><tr><th>Tipo</th><th>Data</th><th>Descrição</th><th>Pessoa</th><th>Valor</th></tr></thead><tbody>${rows.map(x=>`<tr>${x.map((v,i)=>`<td>${i===4?gc20Din(v):gc20Esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></html>`);w.onload=()=>w.print();w.document.close();}
+function gc20ExportarPdf(){if(!currentUser)return;const mes=document.getElementById('gc20-mes')?.value||gc20MesAtual(),r=gc20Resumo(mes),w=window.open('','_blank');if(!w)return toast('Permita a abertura de janelas para gerar o PDF.','erro');const rows=[...(db.despesas||[]).filter(x=>String(x.dataRef||x.dataCompra||'').slice(0,7)===mes).map(x=>['Compra',x.dataCompra||'',x.desc||'',x.pessoa||'',Number(x.valor)||0]),...(db.pagamentos||[]).filter(x=>String(x.dataRef||x.data||'').slice(0,7)===mes).map(x=>['Recebimento',x.data||'',x.desc||'',x.pessoa||'',Number(x.valor)||0])];w.document.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>GestCard ${mes}</title><style>body{font:12px Arial;padding:24px;color:#111}h1{font-size:20px}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border:1px solid #bbb;padding:6px;text-align:left}th{background:#eee}.tot{display:flex;gap:24px;margin:16px 0;font-weight:bold}@media print{button{display:none}}</style><h1>GestCard — Relatório ${formatarMesAno(mes)}</h1><p>Emitido em ${new Date().toLocaleString('pt-BR')} · Usuário ${gc20Esc(currentUser.nome)}</p><div class="tot"><span>Compras: ${gc20Din(r.compras)}</span><span>Recebimentos: ${gc20Din(r.receb)}</span><span>Diferença: ${gc20Din(r.diferenca)}</span></div><table><thead><tr><th>Tipo</th><th>Data</th><th>Descrição</th><th>Pessoa</th><th>Valor</th></tr></thead><tbody>${rows.map(x=>`<tr>${x.map((v,i)=>`<td>${i===4?gc20Din(v):gc20Esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></html>`);w.onload=()=>w.print();w.document.close();}
 function gc20RenderPermissoes(){const el=document.getElementById('gc20-permissoes');if(!el)return;if(!ehAdminEfetivo()){el.innerHTML='<p class="helper">Disponível apenas para o administrador confirmado.</p>';return;}const users=ROOT.usuarios||[];el.innerHTML=users.map(u=>{const p=u.gc20Permissoes||{};return `<div class="aj-linha" style="display:block;padding:9px 0"><strong>${gc20Esc(u.nome)} ${u.role==='admin'?'(ADMIN)':''}</strong><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><label><input type="checkbox" ${p.cadastrar!==false?'checked':''} onchange="gc20SetPerm('${u.id}','cadastrar',this.checked)"> Cadastrar</label><label><input type="checkbox" ${p.editar!==false?'checked':''} onchange="gc20SetPerm('${u.id}','editar',this.checked)"> Editar</label><label><input type="checkbox" ${p.excluir!==false?'checked':''} onchange="gc20SetPerm('${u.id}','excluir',this.checked)"> Excluir</label><label><input type="checkbox" ${p.receber!==false?'checked':''} onchange="gc20SetPerm('${u.id}','receber',this.checked)"> Receber</label></div></div>`;}).join('')||'<p class="helper">Nenhum usuário local cadastrado.</p>';}
 function gc20SetPerm(uid,k,v){const u=ROOT.usuarios.find(x=>String(x.id)===String(uid));if(!u)return;u.gc20Permissoes=u.gc20Permissoes||{};u.gc20Permissoes[k]=v;gravarRoot();toast('Permissão local atualizada.');}
 function gc20Pode(acao){if(!currentUser||currentUser.role==='admin')return true;const u=ROOT.usuarios.find(x=>x.id===currentUser.id),p=u&&u.gc20Permissoes;if(!p||p[acao]===undefined)return true;return p[acao]===true;}
