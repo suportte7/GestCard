@@ -1,0 +1,25 @@
+GESTCARD 3.1.0 EXECUTIVE — ATUALIZAÇÃO VISUAL
+
+O QUE MUDA
+- A tela Ajuste passa a abrir uma Central de Ajustes com categorias em blocos de ícones grandes.
+- Ao tocar numa categoria, aparecem somente as ferramentas daquela área, organizadas num painel próprio.
+- A navegação reaproveita as categorias e os componentes já existentes no HTML: não duplica ferramentas nem altera IDs, funções ou eventos originais.
+- Cards das telas ficam mais baixos, com menos espaços vazios; números principais ganham tamanho e contraste para leitura.
+- Ajustes responsivos para celular e desktop.
+
+PRESERVAÇÃO
+Esta atualização é de interface. Não altera Code.gs, banco, estrutura dos registros, cálculos, sincronização, backups, cadastros ou regras de negócio. Não substitua arquivos de backend.
+
+ARQUIVOS
+Substitua no projeto publicado: index.html, version.json e sw.js.
+Não substitua Code.gs, config.json ou manifest.json por causa desta atualização visual.
+
+PUBLICAÇÃO SEGURA
+1. Faça uma cópia de segurança dos arquivos atuais e um backup dos dados pelo próprio GestCard.
+2. Substitua os três arquivos indicados.
+3. Publique uma nova versão do Web App no Apps Script.
+4. Reabra/atualize o app. Se o aparelho mantiver a versão antiga em cache, feche e abra novamente após a sincronização do service worker.
+5. Confira Ajustes, cadastros, Extrato, ticket e sincronização com uma conta de teste antes de usar no fluxo normal.
+
+VALIDAÇÃO
+O pacote foi verificado quanto à integridade ZIP e o JavaScript do service worker foi submetido ao node --check. A interface precisa ser validada no ambiente publicado com seus dados reais; não foi feita publicação nem teste conectado à sua planilha/nuvem.
