@@ -1,5 +1,5 @@
 {
-  "versao": "3.1.1",
+  "versao": "3.1.2",
   "data": "2026-12-04",
   "notas": [
     "GestCard 3.1.1 Executive: padronização em MAIÚSCULAS no menu Ajustes; filtros de período, categoria e pessoa na Gestão em Tempo Real, com opção de ocultar/mostrar; faixa de seleção do Extrato compactada na horizontal; redução adicional da altura dos cards com números mais legíveis. Sem alteração de banco, estrutura de registros, cálculos ou backend.",
