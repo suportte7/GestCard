@@ -1966,7 +1966,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.0'; // versão do aplicativo
+    const APP_VERSION = '3.2.5'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -4573,14 +4573,42 @@
     async function verificarAtualizacao(manual) {
         if (!navigator.onLine) { if (manual) toast('Sem internet.', 'erro'); return; }
         try {
-            const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); const v = await r.json();
-            ultimaChecagemMs = Date.now(); localStorage.setItem('gc_ultima_verificacao', String(ultimaChecagemMs)); ultimoInfoVersao = v; atualizarCardVersao();
-            if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(reg => reg && reg.update()).catch(() => {});
-            if (v && v.versao && versaoMaior(v.versao, APP_VERSION)) {
-                if (sessionStorage.getItem('gc_upd_tentou') === String(v.versao)) { if (manual) toast(`A versão ${v.versao} ainda não chegou a este endereço. Tente de novo em instantes.`, 'erro'); return; }
-                sessionStorage.setItem('gc_upd_tentou', String(v.versao)); recarregarSuave();
-            } else if (manual) toast('Você já está na versão mais recente (v' + APP_VERSION + ').');
-        } catch (e) { if (manual) toast('Não consegui verificar agora.', 'erro'); }
+            const r = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            const v = await r.json();
+            const versaoRemota = v && typeof v.versao === 'string' ? v.versao.trim() : '';
+            if (!/^\d+(\.\d+)*$/.test(versaoRemota)) throw new Error('version.json inválido');
+
+            ultimaChecagemMs = Date.now();
+            localStorage.setItem('gc_ultima_verificacao', String(ultimaChecagemMs));
+            ultimoInfoVersao = v;
+            atualizarCardVersao();
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+                navigator.serviceWorker.getRegistration().then(reg => reg && reg.update()).catch(() => {});
+            }
+
+            if (versaoMaior(versaoRemota, APP_VERSION)) {
+                let tentativa = '';
+                try { tentativa = sessionStorage.getItem('gc_upd_tentou') || ''; } catch (e) {}
+                if (tentativa === versaoRemota) {
+                    if (manual) toast(`O servidor anuncia v${versaoRemota}, mas este endereço ainda entrega v${APP_VERSION}. Confira a publicação do index.html.`, 'erro');
+                    return;
+                }
+                try { sessionStorage.setItem('gc_upd_tentou', versaoRemota); } catch (e) {}
+                recarregarSuave();
+                return;
+            }
+
+            // Remove a trava da tentativa assim que a versão instalada alcança a publicada.
+            try { sessionStorage.removeItem('gc_upd_tentou'); } catch (e) {}
+            if (versaoMaior(APP_VERSION, versaoRemota)) {
+                if (manual) toast(`Atenção: o aplicativo está na v${APP_VERSION}, mas o version.json publicado informa v${versaoRemota}. Publique os três arquivos da mesma versão na mesma pasta.`, 'erro');
+                return;
+            }
+            if (manual) toast('Versão instalada e versão publicada conferem: v' + APP_VERSION + '.');
+        } catch (e) {
+            if (manual) toast('Não consegui confirmar a versão. Verifique se version.json está publicado junto do index.html.', 'erro');
+        }
     }
     function atualizarCardVersao() {
         const g = id => document.getElementById(id); if (!g('ver-instalada')) return;
