@@ -1966,7 +1966,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.5'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.2.6'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -3384,27 +3384,45 @@
     function irParaHoje() { dataCalendario = new Date(); dataCalendario.setDate(1); document.getElementById('cal-seletor-mes').value = `${dataCalendario.getFullYear()}-${String(dataCalendario.getMonth()+1).padStart(2,'0')}`; renderizarCalendario(); }
     function irParaMesCalendario() { let v = document.getElementById('cal-seletor-mes').value; if(v) { let p = v.split('-'); dataCalendario = new Date(p[0], p[1]-1, 1); renderizarCalendario(); } }
 
+    // O calendário usa exclusivamente a data efetiva do movimento (sem converter para UTC).
+    // A dataRef continua soberana nos controles financeiros e nas faturas.
+    function dataRealCalendario(valor) {
+        const v = String(valor || '').trim();
+        let m = v.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m) return { ano: Number(m[1]), mes: Number(m[2]), dia: Number(m[3]) };
+        m = v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        if (m) return { ano: Number(m[3]), mes: Number(m[2]), dia: Number(m[1]) };
+        return null;
+    }
+    function mesDataRealCalendario(valor) {
+        const d = dataRealCalendario(valor);
+        return d && d.mes >= 1 && d.mes <= 12 && d.dia >= 1 && d.dia <= 31 ? `${d.ano}-${String(d.mes).padStart(2,'0')}` : '';
+    }
+
     function renderizarCalendario() {
         const grid = document.getElementById('cal-grid-dias'); grid.innerHTML = '';
         let ano = dataCalendario.getFullYear(); let mes = dataCalendario.getMonth(); let mesStr = `${ano}-${String(mes+1).padStart(2, '0')}`;
         document.getElementById('cal-mes-display').innerText = formatarMesAno(mesStr);
         
         const fP = document.getElementById('cal-filtro-pessoa').value;
-        let desp = obterDespesasPermitidas().filter(d => d.dataRef === mesStr && (fP === 'TODOS' || d.pessoa === fP) && (cartoesSelCal.length === 0 || cartoesSelCal.includes(d.cartao)));
-        let pag = obterPagamentosPermitidos().filter(p => (p.dataRef || p.data.substring(0,7)) === mesStr && (fP === 'TODOS' || p.pessoa === fP));
+        let desp = obterDespesasPermitidas().filter(d => mesDataRealCalendario(d.dataCompra || d.data) === mesStr && (fP === 'TODOS' || d.pessoa === fP) && (cartoesSelCal.length === 0 || cartoesSelCal.includes(d.cartao)));
+        let pag = obterPagamentosPermitidos().filter(p => mesDataRealCalendario(p.data) === mesStr && (fP === 'TODOS' || p.pessoa === fP));
 
         let mapa = {}; let totD = 0; let totP = 0; let maxDias = new Date(ano, mes+1, 0).getDate(); const itens = [];
         
         desp.forEach(d => {
-            let dia = d.dataCompra && d.dataCompra.includes('-') ? parseInt(d.dataCompra.split('-')[2]) : 10;
-            if(!d.dataCompra && d.cartao) { let ci = db.cartoes.find(c => (c.nome||c) === d.cartao); dia = ci && ci.vencimento ? ci.vencimento : 10; }
+            const dataMov = dataRealCalendario(d.dataCompra || d.data);
+            if (!dataMov) return;
+            let dia = dataMov.dia;
             if(dia > maxDias) dia = maxDias; if(dia < 1) dia = 1;
             let v = getValorAjustadoEmprestimo(d);
             if(!mapa[dia]) mapa[dia] = {d:0, p:0}; mapa[dia].d += v; totD += v; itens.push({ dia, d, v });
         });
 
         pag.forEach(p => {
-            let dia = p.data && p.data.includes('-') ? parseInt(p.data.split('-')[2]) : 1;
+            const dataMov = dataRealCalendario(p.data);
+            if (!dataMov) return;
+            let dia = dataMov.dia;
             if(dia > maxDias) dia = maxDias; if(dia < 1) dia = 1;
             if(!mapa[dia]) mapa[dia] = {d:0, p:0}; mapa[dia].p += p.valor; totP += p.valor; itens.push({ dia, p });
         });
@@ -3445,16 +3463,15 @@
         
         const [anoDet, mesDet] = mesStr.split('-').map(Number); const maxDiaDet = new Date(anoDet, mesDet, 0).getDate();
         let despDia = obterDespesasPermitidas().filter(d => {
-            if(d.dataRef !== mesStr || (fP !== 'TODOS' && d.pessoa !== fP) || (cartoesSelCal.length > 0 && !cartoesSelCal.includes(d.cartao))) return false;
-            let dDia = d.dataCompra && d.dataCompra.includes('-') ? parseInt(d.dataCompra.split('-')[2]) : 10;
-            if(!d.dataCompra && d.cartao) { let ci = db.cartoes.find(c => (c.nome||c) === d.cartao); dDia = ci && ci.vencimento ? ci.vencimento : 10; }
-            return Math.min(dDia, maxDiaDet) === dia;
+            const dataMov = dataRealCalendario(d.dataCompra || d.data);
+            if (!dataMov || mesDataRealCalendario(d.dataCompra || d.data) !== mesStr || (fP !== 'TODOS' && d.pessoa !== fP) || (cartoesSelCal.length > 0 && !cartoesSelCal.includes(d.cartao))) return false;
+            return Math.min(dataMov.dia, maxDiaDet) === dia;
         }).sort((x, y) => x.pessoa.localeCompare(y.pessoa) || String(x.desc || '').localeCompare(String(y.desc || '')));
 
         let pagDia = obterPagamentosPermitidos().filter(p => {
-            if((p.dataRef || p.data.substring(0,7)) !== mesStr || (fP !== 'TODOS' && p.pessoa !== fP)) return false;
-            let pDia = p.data && p.data.includes('-') ? parseInt(p.data.split('-')[2]) : 1;
-            return Math.min(pDia, maxDiaDet) === dia;
+            const dataMov = dataRealCalendario(p.data);
+            if (!dataMov || mesDataRealCalendario(p.data) !== mesStr || (fP !== 'TODOS' && p.pessoa !== fP)) return false;
+            return Math.min(dataMov.dia, maxDiaDet) === dia;
         }).sort((x, y) => x.pessoa.localeCompare(y.pessoa) || String(x.desc || '').localeCompare(String(y.desc || '')));
         
         let html = '';
@@ -3718,8 +3735,8 @@
         const descGlobal = document.getElementById('desc').value.trim(); const cartao = document.getElementById('cartao').value;
         const cat = document.getElementById('categoria-compra').value; const sub = canonSub(cat, document.getElementById('subcategoria-compra').value); const dtReal = document.getElementById('data-compra-exata').value; let dtRef = document.getElementById('data-compra-ref').value;
         if(!cartao || !cat || !dtRef || !dtReal) return toast('Preencha os campos gerais (Cartão, Categoria, Datas).', 'erro');
-        const av = viradaDaCompra(cartao, dtReal); // cartão que já virou: oferece o mês certo antes de salvar
-        if (av && av.virou && !av.semConferir && dtRef !== av.sugerido && confirm(`${cartao} já virou (fechou dia ${av.f}).\n\nA compra de ${dtReal.split('-').reverse().join('/')} normalmente entra na fatura de ${formatarMesAno(av.sugerido)}, mas você escolheu ${formatarMesAno(dtRef)}.\n\nOK = usar ${formatarMesAno(av.sugerido)}\nCancelar = manter ${formatarMesAno(dtRef)}`)) { dtRef = av.sugerido; document.getElementById('data-compra-ref').value = dtRef; }
+        const av = viradaDaCompra(cartao, dtReal); // sugestão informativa: a escolha confirmada pelo usuário continua editável
+        if (av && av.virou && !av.semConferir && dtRef !== av.sugerido && confirm(`${cartao} — CONFERÊNCIA DO MÊS DE REFERÊNCIA\nFechamento do cartão: dia ${av.f}.\n\nData real da compra: ${dtReal.split('-').reverse().join('/')}.\nMês sugerido para a fatura: ${formatarMesAno(av.sugerido)}.\nMês que você selecionou: ${formatarMesAno(dtRef)}.\n\nATENÇÃO: o mês de referência define em qual fatura e nos controles financeiros esta compra será considerada. O calendário continuará mostrando a compra na data real (${dtReal.split('-').reverse().join('/')}).\n\nOK = aceitar o mês sugerido (${formatarMesAno(av.sugerido)}).\nCancelar = manter o mês que você selecionou (${formatarMesAno(dtRef)}).\n\nConfira antes de salvar. Se precisar, você poderá corrigir o mês de referência na edição do lançamento.`)) { dtRef = av.sugerido; document.getElementById('data-compra-ref').value = dtRef; }
 
         const blocos = document.querySelectorAll('.pagador-block');
         if(blocos.length === 0) return toast('Adicione pelo menos um pagador.', 'erro');
