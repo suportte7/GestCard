@@ -1,7 +1,8 @@
 {
-  "versao": "3.2.6",
+  "versao": "3.2.7",
   "data": "2026-12-05",
   "notas": [
+    "GestCard 3.2.7 — calendário corrigido para mostrar compras no cartão na data de vencimento da fatura (calculada pelo fechamento, vencimento e dataRef); parcelas/acordos/assinaturas sem cartão aparecem no mês de referência, preservando o dia-base; compras à vista aparecem na data real e recebimentos na data efetiva. Grade, lista mensal, métricas e detalhe do dia usam a mesma regra. Sem alteração no banco v4, registros, IDs, cálculos financeiros, backend ou demais telas.",
     "GestCard 3.2.6 — calendário passa a posicionar compras pela data real da compra e recebimentos pela data real do recebimento, inclusive no detalhe do dia; a referência escolhida continua exclusiva dos controles financeiros e das faturas. Confirmação da virada do cartão esclarece data real, mês sugerido, mês selecionado e efeito da referência. Sem alteração de banco, registros, cálculos, telas Por Cartão/Por Fatura, Extrato, WhatsApp, Ticket ou PDF A4.",
     "GestCard 3.2.5 — correção definitiva da verificação de versão: APP_VERSION no index.html, version.json e cache do Service Worker alinhados em 3.2.5; comparação valida a versão publicada, limpa a trava de atualização após sucesso e avisa quando index.html/version.json publicados estão divergentes. Sem alteração de dados, backend, cálculos ou funções de negócio.",
     "GestCard 3.2.4 — Fatura A4 reorganizada por cartão e, dentro de cada cartão, por data; colunas Data, Pessoa, Descrição, Parcela e Valor; subtotais por cartão e total geral. O botão abre diretamente a impressão/salvamento em PDF, usando os filtros ativos do Extrato. Barra WhatsApp/Ticket/Fatura com dimensões padronizadas. Sem alteração no backend, banco, estrutura de registros, cálculos ou funções existentes.",
