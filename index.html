@@ -1966,7 +1966,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.7'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.2.8'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -3384,8 +3384,9 @@
     function irParaHoje() { dataCalendario = new Date(); dataCalendario.setDate(1); document.getElementById('cal-seletor-mes').value = `${dataCalendario.getFullYear()}-${String(dataCalendario.getMonth()+1).padStart(2,'0')}`; renderizarCalendario(); }
     function irParaMesCalendario() { let v = document.getElementById('cal-seletor-mes').value; if(v) { let p = v.split('-'); dataCalendario = new Date(p[0], p[1]-1, 1); renderizarCalendario(); } }
 
-    // Datas do calendário: compras no cartão aparecem no vencimento da fatura;
-    // parcelas/acordos sem cartão usam o mês de referência; pagamentos usam a data real.
+    // Calendário: compra à vista na data real; cada parcela no mesmo dia-base
+    // da compra, avançando um mês por parcela (com ajuste para o último dia do mês).
+    // A referência financeira (dataRef) não altera a data efetiva de recebimento.
     function dataRealCalendario(valor) {
         const v = String(valor || '').trim();
         let m = v.match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -3408,22 +3409,26 @@
     function dataEventoDespesaCalendario(d) {
         const compra = dataRealCalendario(d.dataCompra || d.data);
         const ref = /^\d{4}-\d{2}$/.test(String(d.dataRef || '')) ? d.dataRef : '';
-        if (d.cartao && ref) {
-            const c = dadosCartao(d.cartao);
-            if (c && diaValido(c.fechamento) && diaValido(c.vencimento)) {
-                try { return isoDataCalendario(datasFatura(c, ref).venc); } catch (e) {}
-            }
+        const marcadorParcela = String(d.desc || '').match(/\(\s*(\d+)\s*\/\s*(\d+)\s*\)/);
+        if (marcadorParcela && compra) {
+            // A parcela 1 fica no mês da compra; as demais avançam mês a mês.
+            // Não usar dataRef aqui: a referência da fatura pode ser diferente
+            // do mês da compra e não deve deslocar a sequência visual.
+            const numeroParcela = Math.max(1, Number(marcadorParcela[1]) || 1);
+            const mesCompra = `${compra.ano}-${String(compra.mes).padStart(2, '0')}`;
+            try { return isoDataCalendario(dataNoMes(mesMais(mesCompra, numeroParcela - 1), compra.dia)); } catch (e) {}
         }
-        const ehParcela = /\(\s*\d+\s*\/\s*\d+\s*\)/.test(String(d.desc || '')) || !!d.isEmprestimo || !!d.isAssinatura || (!!compra && !!ref && `${compra.ano}-${String(compra.mes).padStart(2,'0')}` !== ref);
-        if (ehParcela && ref) {
-            const dia = compra ? compra.dia : 10;
-            try { return isoDataCalendario(dataNoMes(ref, dia)); } catch (e) {}
+        if ((d.isEmprestimo || d.isAssinatura) && ref) {
+            const diaBase = compra ? compra.dia : 10;
+            try { return isoDataCalendario(dataNoMes(ref, diaBase)); } catch (e) {}
         }
+        // Compra única: sempre no dia em que foi realizada, mesmo que a referência
+        // escolhida pertença a outro mês por causa do fechamento do cartão.
         return d.dataCompra || d.data || '';
     }
     function rotuloEventoCalendario(d, dataEvento) {
-        if (d.cartao && d.dataRef) return `Fatura ${formatarMesAno(d.dataRef)} · vence ${textoDataCalendario(dataEvento)}`;
-        if (/\(\s*\d+\s*\/\s*\d+\s*\)/.test(String(d.desc || '')) || d.isEmprestimo || d.isAssinatura || (d.dataRef && mesDataRealCalendario(d.dataCompra || d.data) !== d.dataRef)) return `Parcela/compromisso · ref. ${formatarMesAno(d.dataRef || '')}`;
+        if (/\(\s*\d+\s*\/\s*\d+\s*\)/.test(String(d.desc || ''))) return `Parcela · ${textoDataCalendario(dataEvento)}`;
+        if (d.isEmprestimo || d.isAssinatura) return `Compromisso · ref. ${formatarMesAno(d.dataRef || '')}`;
         return 'Compra realizada';
     }
 
