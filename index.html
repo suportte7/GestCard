@@ -1557,18 +1557,7 @@
                 <div class="metric" onclick="abrirRecebidos()" style="cursor:pointer;" title="Ver os recebimentos"><small>Recebido ▸</small><strong id="metric-pagamentos">R$&nbsp;0,00</strong></div>
                 <div class="metric"><small>Diferença</small><strong id="metric-saldo" style="color: var(--danger);">R$&nbsp;0,00</strong></div>
             </div>
-            <section class="gc215-intelligence" id="gc215-intelligence" aria-label="Inteligência financeira">
-                <div class="gc215-intel-head">
-                    <div><span class="gc215-eyebrow">GESTÃO EM TEMPO REAL</span><h3>Seu dinheiro, em perspectiva</h3><p>Uma leitura dos lançamentos, ajustável pelos filtros.</p></div>
-                    <div class="gc215-head-actions"><button type="button" class="gc215-visibility-btn" id="gc215-toggle" onclick="gc215AlternarVisibilidade()" aria-label="Ocultar gestão em tempo real" title="Ocultar gestão em tempo real"><span class="material-icons-outlined" aria-hidden="true">visibility_off</span></button><button type="button" class="gc215-open-analysis" onclick="gc215AbrirAnalise()" aria-label="Abrir análise financeira"><span class="material-icons-outlined">query_stats</span></button></div>
-                </div>
-                <div id="gc215-intel-content">
-                  <div class="gc215-filters"><label>PERÍODO<select id="gc215-filter-period" onchange="gc215RenderInteligencia()"><option value="3">3 MESES</option><option value="6" selected>6 MESES</option><option value="12">12 MESES</option><option value="0">TODO O HISTÓRICO</option></select></label><label>CATEGORIA<select id="gc215-filter-category" multiple size="2" aria-label="Selecionar várias categorias" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label><label>PESSOA<select id="gc215-filter-person" multiple size="2" aria-label="Selecionar várias pessoas" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label></div>
-                  <div class="gc215-chart-shell"><div class="gc215-chart-meta"><span>EVOLUÇÃO DAS COMPRAS</span><strong id="gc215-total-periodo">R$ 0,00</strong></div><div id="gc215-chart" class="gc215-chart" aria-live="polite"></div></div>
-                  <div class="gc215-intel-bottom"><div><span class="gc215-mini-label">MAIOR CATEGORIA</span><strong id="gc215-top-category">Aguardando dados</strong><small id="gc215-top-category-value">—</small></div><div class="gc215-mini-separator"></div><div><span class="gc215-mini-label">MÉDIA MENSAL</span><strong id="gc215-average">R$ 0,00</strong><small>no período exibido</small></div></div>
-                  <div id="gc215-insight-note" class="gc215-insight-note"><span class="material-icons-outlined">lightbulb</span><span>Os indicadores serão atualizados conforme seus lançamentos.</span></div>
-                </div>
-            </section>
+            
             <div class="card gc216-people-panel">
                 <div class="dash-tabs">
                     <button class="dash-tab-btn active" id="btn-visao-pessoa" onclick="alternarVisaoDash('pessoa')">👤 POR PESSOA</button>
@@ -1580,6 +1569,18 @@
 
         <!-- TELA 2: CENTRAL DE INTELIGÊNCIA — módulo novo, somente leitura -->
         <div id="tela-analises" class="tela" style="display:none;">
+            <section class="gc215-intelligence" id="gc215-intelligence" aria-label="Gestão em tempo real — Central de Inteligência">
+                <div class="gc215-intel-head">
+                    <div><span class="gc215-eyebrow">GESTÃO EM TEMPO REAL</span><h3>Seu dinheiro, em perspectiva</h3><p>Uma leitura dos lançamentos, ajustável pelos filtros.</p></div>
+                    <div class="gc215-head-actions"><button type="button" class="gc215-visibility-btn" id="gc215-toggle" onclick="gc215AlternarVisibilidade()" aria-label="Ocultar gestão em tempo real" title="Ocultar gestão em tempo real"><span class="material-icons-outlined" aria-hidden="true">visibility_off</span></button><button type="button" class="gc215-open-analysis" onclick="gc215AbrirAnalise()" aria-label="Abrir análise financeira"><span class="material-icons-outlined">query_stats</span></button></div>
+                </div>
+                <div id="gc215-intel-content">
+                  <div class="gc215-filters"><label>PERÍODO<select id="gc215-filter-period" onchange="gc215RenderInteligencia()"><option value="3">3 MESES</option><option value="6" selected>6 MESES</option><option value="12">12 MESES</option><option value="0">TODO O HISTÓRICO</option></select></label><label>CATEGORIA<select id="gc215-filter-category" multiple size="2" aria-label="Selecionar várias categorias" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label><label>PESSOA<select id="gc215-filter-person" multiple size="2" aria-label="Selecionar várias pessoas" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label></div>
+                  <div class="gc215-chart-shell"><div class="gc215-chart-meta"><span>EVOLUÇÃO DAS COMPRAS</span><strong id="gc215-total-periodo">R$ 0,00</strong></div><div id="gc215-chart" class="gc215-chart" aria-live="polite"></div></div>
+                  <div class="gc215-intel-bottom"><div><span class="gc215-mini-label">MAIOR CATEGORIA</span><strong id="gc215-top-category">Aguardando dados</strong><small id="gc215-top-category-value">—</small></div><div class="gc215-mini-separator"></div><div><span class="gc215-mini-label">MÉDIA MENSAL</span><strong id="gc215-average">R$ 0,00</strong><small>no período exibido</small></div></div>
+                  <div id="gc215-insight-note" class="gc215-insight-note"><span class="material-icons-outlined">lightbulb</span><span>Os indicadores serão atualizados conforme seus lançamentos.</span></div>
+                </div>
+            </section>
             <section class="gc30-hero card">
                 <div class="gc30-kicker">GESTCARD 3.0 TURBO · INTELIGÊNCIA FINANCEIRA</div>
                 <h3>Entenda seus números. Decida melhor.</h3>
@@ -1919,7 +1920,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.1.2'; // versão do aplicativo
+    const APP_VERSION = '3.2.0'; // versão do aplicativo
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -4957,6 +4958,55 @@ function gc20ExportarPdf(){if(!currentUser)return;const mes=document.getElementB
 #extrato-barra-sel{display:flex!important;align-items:center!important;gap:8px!important;padding:6px 8px!important;margin-bottom:6px!important;border-radius:9px!important;min-height:48px!important}#extrato-barra-sel>div:first-child{min-width:75px!important;flex:1 1 auto!important}#extrato-barra-sel>div:first-child strong{font-size:.72rem!important;line-height:1.05!important}#extrato-barra-sel>div:first-child span{font-size:.9rem!important;line-height:1.05!important;margin-top:1px!important}#extrato-barra-sel>div:last-child{display:flex!important;flex-direction:row!important;flex:0 1 auto!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important}#extrato-barra-sel button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:29px!important;padding:4px 7px!important;font-size:.58rem!important;line-height:1!important;white-space:nowrap!important;border-radius:7px!important}#extrato-barra-sel button .material-icons-outlined{font-size:13px!important}
 @media(max-width:390px){#extrato-barra-sel{gap:4px!important;padding:5px 6px!important}#extrato-barra-sel button{padding:4px 5px!important;font-size:.51rem!important}#extrato-barra-sel>div:first-child{min-width:61px!important}}
 #tela-calendario .cal-day.has-data:not(.selected){border:.5px solid color-mix(in srgb,var(--primary) 35%,var(--border))!important;box-shadow:none!important}#tela-calendario .cal-day.has-data:not(.selected):hover{border-width:1px!important}#tela-calendario .cal-day.selected{border-width:2px!important}
+
+
+/* GestCard 3.2.0 — Diplomata Executive: compactação revisada */
+/* Cards e resumo da Visão: altura mínima funcional, valores em primeiro plano. */
+#tela-dashboard .gc216-metrics { gap:5px!important; margin:5px 0 7px!important; }
+#tela-dashboard .gc216-metrics .metric { min-height:0!important; height:auto!important; padding:5px 6px 6px!important; border-radius:9px!important; gap:2px!important; }
+#tela-dashboard .gc216-metrics .metric small { font-size:.54rem!important; line-height:1!important; margin:0!important; }
+#tela-dashboard .gc216-metrics .metric strong { font-size:clamp(1.02rem,4.5vw,1.18rem)!important; line-height:1!important; letter-spacing:-.035em!important; }
+#tela-dashboard .gc216-people-panel { padding:6px 7px!important; margin:5px 0 7px!important; border-radius:11px!important; }
+#tela-dashboard .dash-tabs { gap:4px!important; margin:0 0 5px!important; }
+#tela-dashboard .dash-tab-btn { min-height:29px!important; padding:5px 7px!important; font-size:.64rem!important; }
+/* Por pessoa / por cartão: linhas e agrupadores enxutos, sem perder o valor. */
+#tela-dashboard #lista-arvore-saldos .tree-card { margin:3px 0!important; border-radius:9px!important; }
+#tela-dashboard #lista-arvore-saldos .tree-header { min-height:29px!important; padding:4px 7px!important; gap:5px!important; }
+#tela-dashboard #lista-arvore-saldos .sub-tree-card { margin:2px 0!important; border-radius:7px!important; }
+#tela-dashboard #lista-arvore-saldos .sub-tree-header { min-height:24px!important; padding:2px 6px!important; }
+#tela-dashboard #lista-arvore-saldos .sub-tree-body .t-row { min-height:25px!important; padding:2px 5px!important; gap:4px!important; }
+#tela-dashboard #lista-arvore-saldos .t-desc strong { font-size:.73rem!important; line-height:1.02!important; }
+#tela-dashboard #lista-arvore-saldos .t-desc span { font-size:.55rem!important; line-height:1!important; margin:0!important; }
+#tela-dashboard #lista-arvore-saldos .t-val { font-size:.78rem!important; line-height:1!important; }
+/* A análise fica dentro da Central de Inteligência e não domina a tela. */
+#tela-analises .gc215-intelligence { margin:0 0 9px!important; padding:10px 11px!important; border-radius:13px!important; box-shadow:0 3px 10px rgba(0,0,0,.07)!important; }
+#tela-analises .gc215-intel-head h3 { font-size:.94rem!important; }
+#tela-analises .gc215-intel-head p { font-size:.59rem!important; margin-top:2px!important; }
+#tela-analises .gc215-filters { gap:5px!important; margin:6px 0!important; }
+#tela-analises .gc215-filters label { font-size:.51rem!important; }
+#tela-analises .gc215-filters select { min-height:28px!important; height:auto!important; padding:3px 5px!important; font-size:.58rem!important; border-radius:7px!important; }
+#tela-analises .gc215-filters select[multiple] { min-height:42px!important; max-height:46px!important; }
+#tela-analises .gc215-chart-shell { margin-top:6px!important; padding:7px!important; }
+#tela-analises .gc215-bars { height:76px!important; }
+#tela-analises .gc215-visibility-btn { width:25px!important; height:25px!important; min-width:25px!important; padding:0!important; font-size:0!important; background:transparent!important; border:1px solid var(--border)!important; box-shadow:none!important; }
+#tela-analises .gc215-visibility-btn .material-icons-outlined { font-size:15px!important; }
+#tela-analises .gc215-open-analysis { display:none!important; }
+/* Calendário: hairline real para dias com dados; seleção mantém 2px. */
+#tela-calendario .cal-day.has-data:not(.selected) { border:0.5px solid color-mix(in srgb,var(--primary) 38%,var(--border))!important; outline:0!important; box-shadow:none!important; }
+#tela-calendario .cal-day.has-data:not(.selected):hover { border-width:1px!important; }
+#tela-calendario .cal-day.selected { border:2px solid var(--success)!important; }
+/* Padronização completa de textos de navegação e títulos em Ajustes. */
+#tela-config .section-label,#tela-config .acc-title,#tela-config .acc-head,
+#tela-config .acc-body h1,#tela-config .acc-body h2,#tela-config .acc-body h3,
+#tela-config .acc-body h4,#tela-config .gc31-category-title,#tela-config .gc31-category-name,
+#tela-config .gc31-panel-title,#tela-config .tool-title,#tela-config .config-title,
+#tela-config [data-category-title],#tela-config .menu-category-title { text-transform:uppercase!important; }
+#tela-config .acc-head { min-height:34px!important; padding:7px 9px!important; }
+#tela-config .section-label { margin:9px 0 4px!important; }
+@media(max-width:390px){
+ #tela-dashboard .gc216-metrics .metric strong { font-size:1rem!important; }
+ #tela-dashboard #lista-arvore-saldos .sub-tree-body .t-row { min-height:23px!important; }
+}
 
 </style><h1>GestCard — Relatório ${formatarMesAno(mes)}</h1><p>Emitido em ${new Date().toLocaleString('pt-BR')} · Usuário ${gc20Esc(currentUser.nome)}</p><div class="tot"><span>Compras: ${gc20Din(r.compras)}</span><span>Recebimentos: ${gc20Din(r.receb)}</span><span>Diferença: ${gc20Din(r.diferenca)}</span></div><table><thead><tr><th>Tipo</th><th>Data</th><th>Descrição</th><th>Pessoa</th><th>Valor</th></tr></thead><tbody>${rows.map(x=>`<tr>${x.map((v,i)=>`<td>${i===4?gc20Din(v):gc20Esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></html>`);w.onload=()=>w.print();w.document.close();}
 function gc20RenderPermissoes(){const el=document.getElementById('gc20-permissoes');if(!el)return;if(!ehAdminEfetivo()){el.innerHTML='<p class="helper">Disponível apenas para o administrador confirmado.</p>';return;}const users=ROOT.usuarios||[];el.innerHTML=users.map(u=>{const p=u.gc20Permissoes||{};return `<div class="aj-linha" style="display:block;padding:9px 0"><strong>${gc20Esc(u.nome)} ${u.role==='admin'?'(ADMIN)':''}</strong><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><label><input type="checkbox" ${p.cadastrar!==false?'checked':''} onchange="gc20SetPerm('${u.id}','cadastrar',this.checked)"> Cadastrar</label><label><input type="checkbox" ${p.editar!==false?'checked':''} onchange="gc20SetPerm('${u.id}','editar',this.checked)"> Editar</label><label><input type="checkbox" ${p.excluir!==false?'checked':''} onchange="gc20SetPerm('${u.id}','excluir',this.checked)"> Excluir</label><label><input type="checkbox" ${p.receber!==false?'checked':''} onchange="gc20SetPerm('${u.id}','receber',this.checked)"> Receber</label></div></div>`;}).join('')||'<p class="helper">Nenhum usuário local cadastrado.</p>';}
