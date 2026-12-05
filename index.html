@@ -1966,7 +1966,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.9'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.2.10'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -3417,21 +3417,19 @@
     function dataEventoDespesaCalendario(d) {
         const compra = dataRealCalendario(d.dataCompra || d.data);
         const ref = /^\d{4}-\d{2}$/.test(String(d.dataRef || '')) ? d.dataRef : '';
-        const marcadorParcela = String(d.desc || '').match(/\(\s*(\d+)\s*\/\s*(\d+)\s*\)/);
-        if (marcadorParcela && compra) {
-            // A parcela 1 fica no mês da compra; as demais avançam mês a mês.
-            // Não usar dataRef aqui: a referência da fatura pode ser diferente
-            // do mês da compra e não deve deslocar a sequência visual.
-            const numeroParcela = Math.max(1, Number(marcadorParcela[1]) || 1);
-            const mesCompra = `${compra.ano}-${String(compra.mes).padStart(2, '0')}`;
-            try { return isoDataCalendario(dataNoMes(mesMais(mesCompra, numeroParcela - 1), compra.dia)); } catch (e) {}
-        }
-        if ((d.isEmprestimo || d.isAssinatura) && ref) {
-            const diaBase = compra ? compra.dia : 10;
+        // REGRA UNIFICADA COM AS OUTRAS TELAS:
+        // O mês do lançamento é o mês de competência (dataRef), assim como
+        // Visão por Pessoa, Por Cartão, Por Fatura e os filtros do dashboard.
+        // O dia continua usando o dia-base da compra; em meses curtos, dataNoMes
+        // ajusta automaticamente para o último dia disponível.
+        if (ref) {
+            const diaBase = compra ? compra.dia : (d.cartao && dadosCartao(d.cartao) ? Number(dadosCartao(d.cartao).vencimento) || 10 : 1);
             try { return isoDataCalendario(dataNoMes(ref, diaBase)); } catch (e) {}
         }
-        // Compra única: sempre no dia em que foi realizada, mesmo que a referência
-        // escolhida pertença a outro mês por causa do fechamento do cartão.
+        // Compatibilidade com registros antigos sem dataRef.
+        if (d.cartao) {
+            try { return calcularDataVirtual(d); } catch (e) {}
+        }
         return d.dataCompra || d.data || '';
     }
     function rotuloEventoCalendario(d, dataEvento) {
