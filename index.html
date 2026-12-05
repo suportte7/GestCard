@@ -1295,6 +1295,12 @@
 #tela-extrato .gc323-extrato-acoes button span:last-child{overflow:hidden;text-overflow:clip}
 @media(max-width:390px){#tela-extrato #extrato-barra-sel.gc323-extrato-barra{padding:8px!important;gap:8px!important}#tela-extrato .gc323-extrato-acoes{gap:5px}#tela-extrato .gc323-extrato-acoes button{height:36px;min-height:36px;max-height:36px;gap:3px;padding:0 2px!important;font-size:.57rem!important}#tela-extrato .gc323-extrato-acoes button .material-icons-outlined{font-size:14px!important}#tela-extrato .gc323-selecionar{font-size:.58rem!important;padding:5px 7px!important}}
 @media(max-width:340px){#tela-extrato .gc323-extrato-acoes{gap:4px}#tela-extrato .gc323-extrato-acoes button{font-size:.52rem!important;gap:2px;padding:0 1px!important}}
+/* 3.2.4 — ações do Extrato com dimensões idênticas e sem interferência dos estilos globais */
+#tela-extrato .gc323-extrato-acoes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important}
+#tela-extrato .gc323-extrato-acoes>button{width:100%!important;height:40px!important;min-height:40px!important;max-height:40px!important;min-width:0!important;margin:0!important;padding:0 4px!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:row!important;gap:5px!important;box-sizing:border-box!important;border-radius:8px!important;line-height:1!important;font-size:clamp(9px,2.5vw,11px)!important;white-space:nowrap!important;overflow:hidden!important}
+#tela-extrato .gc323-extrato-acoes>button .material-icons-outlined{font-size:16px!important;line-height:1!important;flex:0 0 auto!important}
+#tela-extrato .gc323-extrato-acoes>button span:last-child{display:inline-block!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
+@media(max-width:360px){#tela-extrato .gc323-extrato-acoes{gap:5px!important}#tela-extrato .gc323-extrato-acoes>button{gap:3px!important;font-size:9px!important}}
 </style>
 </head>
 <body>
@@ -4919,7 +4925,7 @@ function gc32GerarFaturaA4(){
   const pessoaEl=document.getElementById('extrato-pessoa');
   const buscaEl=document.getElementById('extrato-busca');
   if(!filtroEl||!pessoaEl)return;
-  // Reutiliza exatamente o período, pessoa, busca e seleção múltipla de cartões do Extrato.
+  // Reutiliza os filtros ativos do Extrato, sem pedir mês ou seleção adicional.
   const range=getFiltroRange('extrato-filtro-global','extrato-dt-ini','extrato-dt-fim');
   const pessoaFiltro=pessoaEl.value||'TODOS';
   const busca=(buscaEl?.value||'').trim().toLowerCase();
@@ -4931,7 +4937,8 @@ function gc32GerarFaturaA4(){
     return dentroDoPeriodo(d,range);
   });
   if(!compras.length)return toast('Não há compras de cartão dentro dos filtros atuais do Extrato.','erro');
-  const brData=v=>{const x=String(v||'');const m=x.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:gc20Esc(x||'—');};
+  const esc=gc20Esc;
+  const brData=v=>{const x=String(v||'');const m=x.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:esc(x||'—');};
   const periodoTexto=(()=>{
     if(filtroEl.value==='PERSONALIZADO'){
       const ini=document.getElementById('extrato-dt-ini')?.value||'—',fim=document.getElementById('extrato-dt-fim')?.value||'—';
@@ -4939,32 +4946,36 @@ function gc32GerarFaturaA4(){
     }
     return filtroEl.options[filtroEl.selectedIndex]?.text||'PERÍODO ATUAL DO EXTRATO';
   })();
-  const cartoesAplicados=cartoesSelExt.length?cartoesSelExt.slice():[...new Set(compras.map(d=>String(d.cartao)))];
   const porCartao={};
-  compras.forEach(d=>{const cartao=String(d.cartao||'SEM CARTÃO');const pessoa=String(d.pessoa||'NÃO IDENTIFICADA');(porCartao[cartao]??={})[pessoa]??=[];porCartao[cartao][pessoa].push(d);});
+  compras.forEach(d=>{const cartao=String(d.cartao||'SEM CARTÃO');(porCartao[cartao]??=[]).push(d);});
   const cartoes=Object.keys(porCartao).sort((a,b)=>a.localeCompare(b,'pt-BR'));
   let totalGeral=0;
   const blocos=cartoes.map(cartao=>{
-    const pessoas=Object.keys(porCartao[cartao]).sort((a,b)=>a.localeCompare(b,'pt-BR'));
-    let totalCartao=0;
-    const grupos=pessoas.map(pessoa=>{
-      const itens=porCartao[cartao][pessoa].slice().sort((a,b)=>String(a.dataCompra||'').localeCompare(String(b.dataCompra||''))||String(a.desc||'').localeCompare(String(b.desc||''),'pt-BR'));
-      const subtotal=itens.reduce((acc,d)=>acc+(Number(d.valor)||0),0);totalCartao+=subtotal;
-      const linhas=itens.map(d=>`<tr><td>${brData(d.dataCompra||d.dataRef)}</td><td>${gc20Esc(d.desc||'Compra')}</td><td>${gc20Esc(d.categoria||'—')}</td><td class="money">${gc20Din(d.valor)}</td></tr>`).join('');
-      return `<section class="person"><div class="person-head"><strong>${gc20Esc(pessoa)}</strong><span>${itens.length} lançamento(s)</span></div><table><thead><tr><th>DATA</th><th>DESCRIÇÃO</th><th>CATEGORIA</th><th class="money">VALOR</th></tr></thead><tbody>${linhas}</tbody><tfoot><tr><td colspan="3">SUBTOTAL · ${gc20Esc(pessoa)}</td><td class="money">${gc20Din(subtotal)}</td></tr></tfoot></table></section>`;
+    const itens=porCartao[cartao].slice().sort((a,b)=>{
+      const da=String(a.dataCompra||a.dataRef||'');const db=String(b.dataCompra||b.dataRef||'');
+      return da.localeCompare(db)||String(a.pessoa||'').localeCompare(String(b.pessoa||''),'pt-BR')||String(a.desc||'').localeCompare(String(b.desc||''),'pt-BR');
+    });
+    const totalCartao=itens.reduce((acc,d)=>acc+(Number(d.valor)||0),0);totalGeral+=totalCartao;
+    const linhas=itens.map(d=>{
+      const descricao=String(d.desc||'Compra');
+      const mp=descricao.match(/\((\d+)\s*\/\s*(\d+)\)\s*$/);
+      const descricaoLimpa=mp?descricao.replace(/\s*\(\d+\s*\/\s*\d+\)\s*$/,'').trim():descricao;
+      const parcela=mp?`${mp[1]}/${mp[2]}`:'—';
+      return `<tr><td class="date">${brData(d.dataCompra||d.dataRef)}</td><td>${esc(d.pessoa||'NÃO IDENTIFICADA')}</td><td>${esc(descricaoLimpa||'Compra')}</td><td class="installment">${parcela}</td><td class="money">${gc20Din(d.valor)}</td></tr>`;
     }).join('');
-    totalGeral+=totalCartao;
-    return `<article class="card"><div class="card-head"><div><small>CARTÃO</small><h2>${gc20Esc(cartao)}</h2></div><div class="card-total"><small>TOTAL DO CARTÃO</small><strong>${gc20Din(totalCartao)}</strong></div></div>${grupos}</article>`;
+    return `<section class="card"><div class="card-head"><div><small>CARTÃO</small><h2>${esc(cartao)}</h2></div><div class="card-total"><small>TOTAL DO CARTÃO</small><strong>${gc20Din(totalCartao)}</strong></div></div><table><thead><tr><th class="date">DATA</th><th>PESSOA</th><th>DESCRIÇÃO</th><th class="installment">PARCELA</th><th class="money">VALOR</th></tr></thead><tbody>${linhas}</tbody><tfoot><tr><td colspan="4">TOTAL DO CARTÃO · ${esc(cartao)}</td><td class="money">${gc20Din(totalCartao)}</td></tr></tfoot></table></section>`;
   }).join('');
+  // A janela é aberta diretamente pelo toque no botão; ao carregar, abre a impressão/PDF sem etapa intermediária.
   const w=window.open('','_blank');
-  if(!w)return toast('Permita a abertura de janelas para gerar a fatura A4.','erro');
+  if(!w)return toast('O navegador bloqueou a janela da fatura. Permita pop-ups para o GestCard e tente novamente.','erro');
   const emitido=new Date().toLocaleString('pt-BR');
+  const pessoaTexto=pessoaFiltro==='TODOS'?'TODAS AS PESSOAS':pessoaFiltro;
   w.document.open();
-  w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fatura GestCard · ${gc20Esc(periodoTexto)}</title><style>
-  @page{size:A4 portrait;margin:12mm}*{box-sizing:border-box}body{font:10px Arial,Helvetica,sans-serif;color:#172033;margin:0;background:#fff}header{border-bottom:2px solid #243b63;padding-bottom:10px;margin-bottom:12px}.brand{font-size:20px;font-weight:900;letter-spacing:-.7px;color:#172b4d}.brand span{color:#3976c8}header h1{font-size:15px;margin:8px 0 3px}header p{margin:2px 0;color:#596579;font-size:9px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 14px}.summary div{border:1px solid #d8deea;border-radius:6px;padding:7px}.summary small{display:block;color:#657189;font-size:8px;font-weight:700}.summary strong{display:block;font-size:13px;margin-top:3px}.card{border:1px solid #cfd6e2;border-radius:7px;margin:0 0 12px;padding:8px;break-inside:avoid}.card-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfe4ec;padding-bottom:7px;margin-bottom:6px}.card-head small{font-size:7px;letter-spacing:1px;color:#64748b;font-weight:800}.card-head h2{font-size:13px;margin:3px 0 0}.card-total{text-align:right}.card-total strong{font-size:14px}.person{margin:8px 0 10px;break-inside:avoid}.person-head{display:flex;justify-content:space-between;align-items:center;background:#f1f4f8;padding:5px 7px;border-radius:4px;font-size:9px}.person-head span{font-size:8px;color:#64748b}table{width:100%;border-collapse:collapse;margin-top:4px}th{font-size:7px;letter-spacing:.35px;color:#58657a;background:#f8fafc;text-align:left}td,th{padding:5px 6px;border-bottom:1px solid #e5e9f0;vertical-align:top}td{font-size:8.5px}td.money,th.money{text-align:right;white-space:nowrap}tfoot td{font-weight:800;background:#fafbfd;border-bottom:0}.grand{display:flex;justify-content:space-between;align-items:center;background:#172b4d;color:#fff;border-radius:7px;padding:11px 12px;margin-top:12px}.grand span{font-size:10px;font-weight:800;letter-spacing:.5px}.grand strong{font-size:17px}.note{font-size:8px;color:#667085;line-height:1.45;margin-top:10px}.actions{display:flex;gap:8px;margin:0 0 12px}.actions button{border:0;border-radius:5px;padding:8px 12px;background:#243b63;color:#fff;font-weight:700}.actions button:last-child{background:#e8edf5;color:#172033}@media print{.actions{display:none}.card{break-inside:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-  </style></head><body><div class="actions"><button onclick="window.print()">IMPRIMIR / SALVAR EM PDF</button><button onclick="window.close()">FECHAR</button></div><header><div class="brand">Gest<span>Card</span></div><h1>FATURA DE CONFERÊNCIA</h1><p>Período aplicado: ${gc20Esc(periodoTexto)}</p><p>Pessoa: ${gc20Esc(pessoaFiltro==='TODOS'?'TODAS AS PESSOAS':pessoaFiltro)} · Cartões incluídos: ${cartoes.map(gc20Esc).join(', ')}</p><p>Responsável: ${gc20Esc(currentUser.nome||'Usuário')} · Emitida em ${gc20Esc(emitido)}</p><p>Demonstrativo gerado com os mesmos filtros ativos no Extrato.</p></header><div class="summary"><div><small>CARTÕES</small><strong>${cartoes.length}</strong></div><div><small>LANÇAMENTOS</small><strong>${compras.length}</strong></div><div><small>PESSOAS</small><strong>${new Set(compras.map(d=>String(d.pessoa||'NÃO IDENTIFICADA'))).size}</strong></div></div>${blocos}<div class="grand"><span>TOTAL GERAL DA FATURA GESTCARD</span><strong>${gc20Din(totalGeral)}</strong></div><p class="note"><strong>IMPORTANTE:</strong> Demonstrativo interno para conferência com a fatura oficial da administradora. Inclui somente compras registradas no GestCard que correspondem aos filtros atuais do Extrato. Não substitui a fatura oficial nem altera os dados do aplicativo.</p></body></html>`);
+  w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fatura GestCard · ${esc(periodoTexto)}</title><style>
+  @page{size:A4 portrait;margin:11mm}*{box-sizing:border-box}body{font:10px Arial,Helvetica,sans-serif;color:#172033;margin:0;background:#fff}header{border-bottom:2px solid #243b63;padding-bottom:9px;margin-bottom:11px}.brand{font-size:20px;font-weight:900;letter-spacing:-.7px;color:#172b4d}.brand span{color:#3976c8}header h1{font-size:15px;margin:7px 0 3px}header p{margin:2px 0;color:#596579;font-size:8.5px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:9px 0 12px}.summary div{border:1px solid #d8deea;border-radius:5px;padding:6px}.summary small{display:block;color:#657189;font-size:7px;font-weight:700}.summary strong{display:block;font-size:12px;margin-top:2px}.card{border:1px solid #cfd6e2;border-radius:6px;margin:0 0 10px;padding:7px;break-inside:auto}.card-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfe4ec;padding-bottom:6px;margin-bottom:5px;break-after:avoid}.card-head small{font-size:7px;letter-spacing:1px;color:#64748b;font-weight:800}.card-head h2{font-size:12px;margin:2px 0 0}.card-total{text-align:right}.card-total strong{font-size:13px}table{width:100%;border-collapse:collapse;table-layout:fixed}th{font-size:7px;letter-spacing:.3px;color:#58657a;background:#f1f4f8;text-align:left}td,th{padding:5px 5px;border-bottom:1px solid #e5e9f0;vertical-align:top}td{font-size:8.5px;overflow-wrap:anywhere}.date{width:15%;white-space:nowrap}.installment{width:13%;text-align:center;white-space:nowrap}.money{width:19%;text-align:right;white-space:nowrap}tfoot td{font-weight:800;background:#fafbfd;border-bottom:0}.grand{display:flex;justify-content:space-between;align-items:center;background:#172b4d;color:#fff;border-radius:6px;padding:10px 11px;margin-top:10px;break-inside:avoid}.grand span{font-size:9px;font-weight:800;letter-spacing:.4px}.grand strong{font-size:16px}.note{font-size:7.5px;color:#667085;line-height:1.4;margin-top:9px}.card thead{display:table-header-group}tr{break-inside:avoid} @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  </style></head><body><header><div class="brand">Gest<span>Card</span></div><h1>FATURA DE CONFERÊNCIA</h1><p>Período: ${esc(periodoTexto)}</p><p>Pessoa: ${esc(pessoaTexto)} · Cartões: ${cartoes.map(esc).join(', ')}</p><p>Responsável: ${esc(currentUser.nome||'Usuário')} · Emitida em ${esc(emitido)}</p></header><div class="summary"><div><small>CARTÕES</small><strong>${cartoes.length}</strong></div><div><small>LANÇAMENTOS</small><strong>${compras.length}</strong></div><div><small>TOTAL GERAL</small><strong>${gc20Din(totalGeral)}</strong></div></div>${blocos}<div class="grand"><span>TOTAL GERAL DA FATURA GESTCARD</span><strong>${gc20Din(totalGeral)}</strong></div><p class="note"><strong>IMPORTANTE:</strong> Demonstrativo interno para conferência com a fatura oficial da administradora. Inclui somente compras registradas no GestCard que correspondem aos filtros atuais do Extrato. Não substitui a fatura oficial nem altera os dados do aplicativo.</p><script>window.addEventListener('load',function(){setTimeout(function(){window.focus();window.print();},350);});<\/script></body></html>`);
   w.document.close();
-  toast('Fatura A4 preparada com os filtros atuais do Extrato.','ok');
+  toast('Fatura aberta para salvar em PDF.','ok');
 }
 function gc20ExportarPdf(){if(!currentUser)return;const mes=document.getElementById('gc20-mes')?.value||gc20MesAtual(),r=gc20Resumo(mes),w=window.open('','_blank');if(!w)return toast('Permita a abertura de janelas para gerar o PDF.','erro');const rows=[...(db.despesas||[]).filter(x=>String(x.dataRef||x.dataCompra||'').slice(0,7)===mes).map(x=>['Compra',x.dataCompra||'',x.desc||'',x.pessoa||'',Number(x.valor)||0]),...(db.pagamentos||[]).filter(x=>String(x.dataRef||x.data||'').slice(0,7)===mes).map(x=>['Recebimento',x.data||'',x.desc||'',x.pessoa||'',Number(x.valor)||0])];w.document.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>GestCard ${mes}</title><style>body{font:12px Arial;padding:24px;color:#111}h1{font-size:20px}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border:1px solid #bbb;padding:6px;text-align:left}th{background:#eee}.tot{display:flex;gap:24px;margin:16px 0;font-weight:bold}@media print{button{display:none}}
 </style><h1>GestCard — Relatório ${formatarMesAno(mes)}</h1><p>Emitido em ${new Date().toLocaleString('pt-BR')} · Usuário ${gc20Esc(currentUser.nome)}</p><div class="tot"><span>Compras: ${gc20Din(r.compras)}</span><span>Recebimentos: ${gc20Din(r.receb)}</span><span>Diferença: ${gc20Din(r.diferenca)}</span></div><table><thead><tr><th>Tipo</th><th>Data</th><th>Descrição</th><th>Pessoa</th><th>Valor</th></tr></thead><tbody>${rows.map(x=>`<tr>${x.map((v,i)=>`<td>${i===4?gc20Din(v):gc20Esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></html>`);w.onload=()=>w.print();w.document.close();}
