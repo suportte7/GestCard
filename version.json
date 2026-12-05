@@ -1,7 +1,8 @@
 {
-  "versao": "3.1.2",
-  "data": "2026-12-04",
+  "versao": "3.2.0",
+  "data": "2026-12-05",
   "notas": [
+    "GestCard 3.2.0 Diplomata Executive: Gestão em Tempo Real movida da Visão para a Central de Inteligência; cards e linhas por pessoa/cartão compactados; filtros discretos e multisseleção; contorno hairline no calendário; títulos do Ajustes padronizados em maiúsculas. Sem alteração de backend, banco, estrutura dos registros ou cálculos.",
     "GestCard 3.1.1 Executive: padronização em MAIÚSCULAS no menu Ajustes; filtros de período, categoria e pessoa na Gestão em Tempo Real, com opção de ocultar/mostrar; faixa de seleção do Extrato compactada na horizontal; redução adicional da altura dos cards com números mais legíveis. Sem alteração de banco, estrutura de registros, cálculos ou backend.",
     "GestCard 3.1.0 Executive: Central de Ajustes por categorias com ícones ampliados e painéis dedicados; cards mais baixos e números principais maiores. Reaproveita categorias, IDs e funções existentes; sem mudança no banco ou backend.",
     "GestCard 3.0.1 Diplomata: acabamento de densidade visual; reduz altura dos cards, margens, linhas, grupos por pessoa/cartão, indicadores, calendário, extrato e Ajustes; mantém tamanhos legíveis, áreas de toque e navegação. Sem alteração de banco, cálculos ou backend.",
