@@ -1966,7 +1966,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.10'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.2.11'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -3384,9 +3384,9 @@
     function irParaHoje() { dataCalendario = new Date(); dataCalendario.setDate(1); document.getElementById('cal-seletor-mes').value = `${dataCalendario.getFullYear()}-${String(dataCalendario.getMonth()+1).padStart(2,'0')}`; renderizarCalendario(); }
     function irParaMesCalendario() { let v = document.getElementById('cal-seletor-mes').value; if(v) { let p = v.split('-'); dataCalendario = new Date(p[0], p[1]-1, 1); renderizarCalendario(); } }
 
-    // Calendário: compra à vista na data real; cada parcela no mesmo dia-base
-    // da compra, avançando um mês por parcela (com ajuste para o último dia do mês).
-    // A referência financeira (dataRef) não altera a data efetiva de recebimento.
+    // Calendário: usa EXATAMENTE a mesma data virtual da Visão/Por Pessoa/Por Cartão.
+    // Assim, competência e dia do lançamento são idênticos em todas essas telas.
+    // Recebimentos continuam posicionados pela data efetiva em que foram registrados.
     function dataRealCalendario(valor) {
         if (valor instanceof Date && !isNaN(valor.getTime())) return { ano: valor.getFullYear(), mes: valor.getMonth()+1, dia: valor.getDate() };
         const v = String(valor || '').trim(); let m;
@@ -3415,23 +3415,23 @@
         return d ? `${String(d.dia).padStart(2,'0')}/${String(d.mes).padStart(2,'0')}` : '';
     }
     function dataEventoDespesaCalendario(d) {
-        const compra = dataRealCalendario(d.dataCompra || d.data);
-        const ref = /^\d{4}-\d{2}$/.test(String(d.dataRef || '')) ? d.dataRef : '';
-        // REGRA UNIFICADA COM AS OUTRAS TELAS:
-        // O mês do lançamento é o mês de competência (dataRef), assim como
-        // Visão por Pessoa, Por Cartão, Por Fatura e os filtros do dashboard.
-        // O dia continua usando o dia-base da compra; em meses curtos, dataNoMes
-        // ajusta automaticamente para o último dia disponível.
-        if (ref) {
-            const diaBase = compra ? compra.dia : (d.cartao && dadosCartao(d.cartao) ? Number(dadosCartao(d.cartao).vencimento) || 10 : 1);
-            try { return isoDataCalendario(dataNoMes(ref, diaBase)); } catch (e) {}
+        // Fonte única: a mesma regra usada por atualizarSaldos()/Visão.
+        // Cartão: dataRef + dia de vencimento cadastrado.
+        // Dinheiro/outros: dataRef + dia 01.
+        // Fallbacks preservam registros antigos sem dataRef válida.
+        try {
+            const virtual = calcularDataVirtual(d);
+            const validada = dataRealCalendario(virtual);
+            if (validada) return isoDataCalendario(new Date(validada.ano, validada.mes - 1, validada.dia));
+        } catch (e) {}
+        const ref = String(d && d.dataRef || '').trim();
+        if (/^\d{4}-\d{2}$/.test(ref)) {
+            try { return isoDataCalendario(dataNoMes(ref, 1)); } catch (e) {}
         }
-        // Compatibilidade com registros antigos sem dataRef.
-        if (d.cartao) {
-            try { return calcularDataVirtual(d); } catch (e) {}
-        }
-        return d.dataCompra || d.data || '';
+        const compra = dataRealCalendario(d && (d.dataCompra || d.data));
+        return compra ? `${compra.ano}-${String(compra.mes).padStart(2,'0')}-${String(compra.dia).padStart(2,'0')}` : '';
     }
+
     function rotuloEventoCalendario(d, dataEvento) {
         if (/\(\s*\d+\s*\/\s*\d+\s*\)/.test(String(d.desc || ''))) return `Parcela · ${textoDataCalendario(dataEvento)}`;
         if (d.isEmprestimo || d.isAssinatura) return `Compromisso · ref. ${formatarMesAno(d.dataRef || '')}`;
@@ -3463,7 +3463,8 @@
         obterDespesasPermitidas().forEach(d => {
             try {
                 const data = dataEventoDespesaCalendario(d);
-                if (mesDataRealCalendario(data) !== mesStr || (fP !== 'TODOS' && d.pessoa !== fP) || (cartoesSelCal.length > 0 && !cartoesSelCal.includes(d.cartao))) return;
+                const periodoMes = { ini: `${mesStr}-01`, fim: `${mesStr}-31` };
+                if (!dentroDoPeriodo(d, periodoMes) || mesDataRealCalendario(data) !== mesStr || (fP !== 'TODOS' && d.pessoa !== fP) || (cartoesSelCal.length > 0 && !cartoesSelCal.includes(d.cartao))) return;
                 const mov = dataRealCalendario(data); if (!mov) return;
                 const dia = Math.min(Math.max(mov.dia,1),maxDias), valor = Number(getValorAjustadoEmprestimo(d)) || 0;
                 if (!mapa[dia]) mapa[dia] = {d:0,p:0}; mapa[dia].d += valor; totD += valor;
@@ -3510,7 +3511,7 @@
         const [anoDet, mesDet] = mesStr.split('-').map(Number); const maxDiaDet = new Date(anoDet, mesDet, 0).getDate();
         let despDia = obterDespesasPermitidas().filter(d => {
             const dataMov = dataRealCalendario(dataEventoDespesaCalendario(d));
-            if (!dataMov || mesDataRealCalendario(dataEventoDespesaCalendario(d)) !== mesStr || (fP !== 'TODOS' && d.pessoa !== fP) || (cartoesSelCal.length > 0 && !cartoesSelCal.includes(d.cartao))) return false;
+            if (!dataMov || !dentroDoPeriodo(d, { ini: `${mesStr}-01`, fim: `${mesStr}-31` }) || mesDataRealCalendario(dataEventoDespesaCalendario(d)) !== mesStr || (fP !== 'TODOS' && d.pessoa !== fP) || (cartoesSelCal.length > 0 && !cartoesSelCal.includes(d.cartao))) return false;
             return Math.min(dataMov.dia, maxDiaDet) === dia;
         }).sort((x,y) => String(x.pessoa||'').localeCompare(String(y.pessoa||'')) || String(x.desc||'').localeCompare(String(y.desc||'')));
         let pagDia = obterPagamentosPermitidos().filter(p => {
@@ -3776,7 +3777,7 @@
         const cat = document.getElementById('categoria-compra').value; const sub = canonSub(cat, document.getElementById('subcategoria-compra').value); const dtReal = document.getElementById('data-compra-exata').value; let dtRef = document.getElementById('data-compra-ref').value;
         if(!cartao || !cat || !dtRef || !dtReal) return toast('Preencha os campos gerais (Cartão, Categoria, Datas).', 'erro');
         const av = viradaDaCompra(cartao, dtReal); // sugestão informativa: a escolha confirmada pelo usuário continua editável
-        if (av && av.virou && !av.semConferir && dtRef !== av.sugerido && confirm(`${cartao} — CONFERÊNCIA DO MÊS DE REFERÊNCIA\nFechamento do cartão: dia ${av.f}.\n\nData real da compra: ${dtReal.split('-').reverse().join('/')}.\nMês sugerido para a fatura: ${formatarMesAno(av.sugerido)}.\nMês que você selecionou: ${formatarMesAno(dtRef)}.\n\nATENÇÃO: o mês de referência define em qual fatura e nos controles financeiros esta compra será considerada. O calendário continuará mostrando a compra na data real (${dtReal.split('-').reverse().join('/')}).\n\nOK = aceitar o mês sugerido (${formatarMesAno(av.sugerido)}).\nCancelar = manter o mês que você selecionou (${formatarMesAno(dtRef)}).\n\nConfira antes de salvar. Se precisar, você poderá corrigir o mês de referência na edição do lançamento.`)) { dtRef = av.sugerido; document.getElementById('data-compra-ref').value = dtRef; }
+        if (av && av.virou && !av.semConferir && dtRef !== av.sugerido && confirm(`${cartao} — CONFERÊNCIA DO MÊS DE REFERÊNCIA\nFechamento do cartão: dia ${av.f}.\n\nData real da compra: ${dtReal.split('-').reverse().join('/')}.\nMês sugerido para a fatura: ${formatarMesAno(av.sugerido)}.\nMês que você selecionou: ${formatarMesAno(dtRef)}.\n\nATENÇÃO: o mês de referência define em qual fatura e nos controles financeiros esta compra será considerada. O calendário seguirá a mesma competência da Visão e exibirá o lançamento na data calculada pelo vencimento do cartão.\n\nOK = aceitar o mês sugerido (${formatarMesAno(av.sugerido)}).\nCancelar = manter o mês que você selecionou (${formatarMesAno(dtRef)}).\n\nConfira antes de salvar. Se precisar, você poderá corrigir o mês de referência na edição do lançamento.`)) { dtRef = av.sugerido; document.getElementById('data-compra-ref').value = dtRef; }
 
         const blocos = document.querySelectorAll('.pagador-block');
         if(blocos.length === 0) return toast('Adicione pelo menos um pagador.', 'erro');
