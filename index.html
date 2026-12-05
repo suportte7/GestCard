@@ -1260,6 +1260,42 @@
 @media(max-width:380px){#tela-config .gc31-category-grid{gap:6px;}#tela-config .gc31-category{min-height:86px;padding:8px 4px;}#tela-config .gc31-category-icon{width:39px;height:39px;}#tela-config .gc31-category-label{font-size:.62rem;}}
 
 </style>
+<style id="gc32-final-fixes">
+/* GESTCARD 3.2.1 — compactação real da Visão: aproximadamente metade da altura anterior. */
+#tela-dashboard .gc216-metrics{gap:4px!important;margin:4px 0 6px!important}
+#tela-dashboard .gc216-metrics .metric{height:40px!important;min-height:40px!important;padding:3px 6px!important;margin:0!important;border-radius:8px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:2px!important}
+#tela-dashboard .gc216-metrics .metric small{font-size:.52rem!important;line-height:1!important;margin:0!important}
+#tela-dashboard .gc216-metrics .metric strong{font-size:clamp(.96rem,4.1vw,1.12rem)!important;line-height:1!important;margin:0!important}
+#tela-dashboard .gc216-people-panel{padding:5px 6px!important;margin:4px 0 6px!important;border-radius:9px!important}
+#tela-dashboard .gc216-people-panel .dash-tabs{gap:3px!important;margin:0 0 4px!important}
+#tela-dashboard .gc216-people-panel .dash-tab-btn{min-height:25px!important;padding:3px 6px!important;font-size:.59rem!important;line-height:1!important}
+#tela-dashboard #lista-arvore-saldos .tree-card{margin:2px 0!important;border-radius:7px!important}
+#tela-dashboard #lista-arvore-saldos .tree-header{min-height:22px!important;height:auto!important;padding:2px 6px!important;gap:4px!important;line-height:1.05!important}
+#tela-dashboard #lista-arvore-saldos .sub-tree-card{margin:1px 0!important;border-radius:6px!important}
+#tela-dashboard #lista-arvore-saldos .sub-tree-header{min-height:20px!important;height:auto!important;padding:1px 5px!important;line-height:1.05!important}
+#tela-dashboard #lista-arvore-saldos .sub-tree-body .t-row{min-height:20px!important;height:auto!important;padding:1px 4px!important;gap:3px!important;line-height:1.05!important}
+#tela-dashboard #lista-arvore-saldos .t-desc strong{font-size:.69rem!important;line-height:1.02!important}
+#tela-dashboard #lista-arvore-saldos .t-desc span{font-size:.51rem!important;line-height:1!important;margin:0!important}
+#tela-dashboard #lista-arvore-saldos .t-val{font-size:.74rem!important;line-height:1!important;white-space:nowrap!important}
+#tela-dashboard #lista-arvore-saldos .gc-status-dot,#tela-dashboard #lista-arvore-saldos .gc-status-symbol{transform:scale(.86);transform-origin:center}
+@media(max-width:390px){#tela-dashboard .gc216-metrics .metric{height:37px!important;min-height:37px!important;padding:2px 4px!important}#tela-dashboard .gc216-metrics .metric strong{font-size:.94rem!important}#tela-dashboard #lista-arvore-saldos .sub-tree-body .t-row{min-height:19px!important;padding:1px 3px!important}}
+/* Ajustes: normalização visual de todos os títulos e nomes de ferramentas. */
+#tela-config .section-label,#tela-config .acc-title,#tela-config .gc31-category-label,#tela-config .gc31-category-title,#tela-config .gc31-category-name,#tela-config .gc31-panel-title,#tela-config .gc31-panel-head strong,#tela-config .gc31-panel-head small,#tela-config .tool-title,#tela-config .config-title,#tela-config [data-category-title],#tela-config .menu-category-title,#tela-config .acc-body h1,#tela-config .acc-body h2,#tela-config .acc-body h3,#tela-config .acc-body h4,#tela-config .acc-body label,#tela-config .acc-body button:not(.material-icons-outlined){text-transform:uppercase!important}
+#tela-config .acc-head .acc-title{letter-spacing:.035em!important}
+/* 3.2.3 — barra do Extrato: hierarquia limpa e três ações com dimensões idênticas. */
+#tela-extrato #extrato-barra-sel.gc323-extrato-barra{box-sizing:border-box;width:100%;gap:10px!important}
+#tela-extrato .gc323-extrato-resumo{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0}
+#tela-extrato .gc323-extrato-total{display:flex;flex-direction:column;gap:2px;min-width:0}
+#tela-extrato .gc323-extrato-total strong{font-size:.75rem;line-height:1.1;color:var(--primary);text-transform:uppercase}
+#tela-extrato .gc323-extrato-total span{font-size:1rem;line-height:1.1;font-weight:900}
+#tela-extrato .gc323-selecionar{flex:0 0 auto;min-height:30px;padding:5px 9px!important;font-size:.62rem!important;line-height:1!important;border-radius:6px!important;white-space:nowrap}
+#tela-extrato .gc323-extrato-acoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;align-items:stretch}
+#tela-extrato .gc323-extrato-acoes button{box-sizing:border-box;display:flex!important;flex-direction:row;align-items:center;justify-content:center;gap:5px;width:100%;min-width:0;height:38px;min-height:38px;max-height:38px;padding:0 5px!important;margin:0!important;border-radius:7px!important;font-size:.65rem!important;font-weight:800!important;line-height:1!important;white-space:nowrap;overflow:hidden}
+#tela-extrato .gc323-extrato-acoes button .material-icons-outlined{font-size:16px!important;line-height:1;flex:0 0 auto}
+#tela-extrato .gc323-extrato-acoes button span:last-child{overflow:hidden;text-overflow:clip}
+@media(max-width:390px){#tela-extrato #extrato-barra-sel.gc323-extrato-barra{padding:8px!important;gap:8px!important}#tela-extrato .gc323-extrato-acoes{gap:5px}#tela-extrato .gc323-extrato-acoes button{height:36px;min-height:36px;max-height:36px;gap:3px;padding:0 2px!important;font-size:.57rem!important}#tela-extrato .gc323-extrato-acoes button .material-icons-outlined{font-size:14px!important}#tela-extrato .gc323-selecionar{font-size:.58rem!important;padding:5px 7px!important}}
+@media(max-width:340px){#tela-extrato .gc323-extrato-acoes{gap:4px}#tela-extrato .gc323-extrato-acoes button{font-size:.52rem!important;gap:2px;padding:0 1px!important}}
+</style>
 </head>
 <body>
 
@@ -1646,11 +1682,15 @@
                 <div class="form-group" style="margin-bottom: 8px;"><input type="search" id="extrato-busca" class="form-input" placeholder="🔍 Buscar descrição, pessoa, cartão ou valor..." oninput="renderizarExtrato()" style="padding:10px;"></div>
                 <div id="ext-cartoes-chips" class="chip-container" style="margin-bottom: 4px;"></div>
             </div>
-            <div id="extrato-barra-sel" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; background: var(--surface);">
-                <div><strong id="contagem-selecionados" style="font-size: 0.85rem; color: var(--primary); text-transform: uppercase;">0 itens</strong><span id="total-selecionados" style="font-size: 1.1rem; font-weight: 900; display:block; margin-top: 2px;">R$ 0,00</span></div>
-                <div style="display: flex; flex-direction: column; gap: 6px;">
-                    <button class="btn-outline" style="padding: 6px 10px; font-size: 0.75rem; border-radius: 6px;" onclick="selecionarTodasExtrato()">Selecionar Tudo</button>
-                    <button class="btn-success" style="padding: 6px 10px; font-size: 0.75rem; border-radius: 6px;" onclick="enviarZapSelecionados()"><span class="material-icons-outlined" style="font-size:1rem;">send</span> WHATSAPP</button><button class="btn-outline" style="padding: 6px 10px; font-size: 0.75rem; border-radius: 6px;" onclick="gerarTicketSelecionados()"><span class="material-icons-outlined" style="font-size:1rem;">receipt</span> IMAGEM TICKET</button>
+            <div id="extrato-barra-sel" class="gc323-extrato-barra" style="display:flex; flex-direction:column; align-items:stretch; margin-bottom:10px; border:1px solid var(--border); padding:10px; border-radius:10px; background:var(--surface);">
+                <div class="gc323-extrato-resumo">
+                    <div class="gc323-extrato-total"><strong id="contagem-selecionados">0 itens</strong><span id="total-selecionados">R$ 0,00</span></div>
+                    <button class="btn-outline gc323-selecionar" onclick="selecionarTodasExtrato()">SELECIONAR TUDO</button>
+                </div>
+                <div class="gc323-extrato-acoes">
+                    <button class="btn-success" onclick="enviarZapSelecionados()"><span class="material-icons-outlined">send</span><span>WHATSAPP</span></button>
+                    <button class="btn-outline" onclick="gerarTicketSelecionados()"><span class="material-icons-outlined">receipt</span><span>TICKET</span></button>
+                    <button class="btn btn-primary" onclick="gc32GerarFaturaA4()"><span class="material-icons-outlined">picture_as_pdf</span><span>FATURA A4</span></button>
                 </div>
             </div>
             <div id="lista-transacoes-container"></div>
@@ -4872,142 +4912,61 @@ excluirLançamentoModal=function(){const id=parseInt(document.getElementById('ed
 function gc20CsvCell(v){let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
 function gc20ExportarRelatorio(modo){if(!currentUser)return;const mes=document.getElementById('gc20-mes')?.value||gc20MesAtual();let linhas=[['Tipo','ID','Data','Mês referência','Descrição','Pessoa','Cartão','Categoria','Valor']];(db.despesas||[]).filter(x=>modo==='completo'||String(x.dataRef||x.dataCompra||'').slice(0,7)===mes).forEach(x=>linhas.push(['Compra',x.id,x.dataCompra||'',x.dataRef||'',x.desc||'',x.pessoa||'',x.cartao||'',x.categoria||'',Number(x.valor)||0]));(db.pagamentos||[]).filter(x=>modo==='completo'||String(x.dataRef||x.data||'').slice(0,7)===mes).forEach(x=>linhas.push(['Recebimento',x.id,x.data||'',x.dataRef||'',x.desc||'',x.pessoa||'','','',Number(x.valor)||0]));const csv='\uFEFF'+linhas.map(r=>r.map(gc20CsvCell).join(';')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`GestCard_${modo==='mes'?mes:'historico'}_${currentUser.id}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);}
 async function gc20ExportarXlsx(){if(!currentUser)return;try{await carregarSheetJS();const mes=document.getElementById('gc20-mes')?.value||gc20MesAtual(),compras=(db.despesas||[]).map(x=>({ID:x.id,Data:x.dataCompra||'',Referencia:x.dataRef||'',Descricao:x.desc||'',Pessoa:x.pessoa||'',Cartao:x.cartao||'',Categoria:x.categoria||'',Valor:Number(x.valor)||0})),receb=(db.pagamentos||[]).map(x=>({ID:x.id,Data:x.data||'',Referencia:x.dataRef||'',Descricao:x.desc||'',Pessoa:x.pessoa||'',Valor:Number(x.valor)||0})),r=gc20Resumo(mes),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(compras),'Compras');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(receb),'Recebimentos');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Resumo',formatarMesAno(mes)],['Compras',r.compras],['Recebimentos',r.receb],['Diferença de fluxo',r.diferenca]]),'Resumo');XLSX.writeFile(wb,`GestCard_Relatorio_${mes}.xlsx`);}catch(e){toast('Não foi possível gerar o Excel: '+(e.message||'verifique a conexão.'),'erro');}}
-function gc20ExportarPdf(){if(!currentUser)return;const mes=document.getElementById('gc20-mes')?.value||gc20MesAtual(),r=gc20Resumo(mes),w=window.open('','_blank');if(!w)return toast('Permita a abertura de janelas para gerar o PDF.','erro');const rows=[...(db.despesas||[]).filter(x=>String(x.dataRef||x.dataCompra||'').slice(0,7)===mes).map(x=>['Compra',x.dataCompra||'',x.desc||'',x.pessoa||'',Number(x.valor)||0]),...(db.pagamentos||[]).filter(x=>String(x.dataRef||x.data||'').slice(0,7)===mes).map(x=>['Recebimento',x.data||'',x.desc||'',x.pessoa||'',Number(x.valor)||0])];w.document.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>GestCard ${mes}</title><style>body{font:12px Arial;padding:24px;color:#111}h1{font-size:20px}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border:1px solid #bbb;padding:6px;text-align:left}th{background:#eee}.tot{display:flex;gap:24px;margin:16px 0;font-weight:bold}@media print{button{display:none}}
-        /* GESTCARD 3.0 TURBO — Central de Inteligência */
-        .dock { gap: 5px !important; }
-        .dock-item { min-width: 38px; }
-        .gc30-hero { padding: 17px !important; margin-bottom: 10px; overflow:hidden; position:relative; background:linear-gradient(135deg,var(--surface),var(--bg)); border:1px solid var(--border); }
-        .gc30-kicker { color:var(--primary); font-size:.62rem; font-weight:900; letter-spacing:.12em; }
-        .gc30-hero h3 { margin:6px 0 4px; font-size:1.18rem; font-weight:950; letter-spacing:-.035em; }
-        .gc30-hero p { margin:0; color:var(--text-light); font-size:.76rem; line-height:1.45; max-width:540px; }
-        .gc30-filter { display:flex; align-items:center; gap:10px; margin-top:13px; max-width:330px; }
-        .gc30-filter label { font-size:.61rem; font-weight:900; color:var(--text-light); white-space:nowrap; }
-        .gc30-filter select { padding:8px !important; font-size:.76rem !important; }
-        .gc30-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-bottom:9px; }
-        .gc30-kpi { min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:11px 10px; }
-        .gc30-kpi span { display:block; font-size:.57rem; font-weight:900; letter-spacing:.07em; color:var(--text-light); }
-        .gc30-kpi strong { display:block; margin:5px 0 2px; font-size:clamp(.9rem,2.5vw,1.22rem); line-height:1.15; font-weight:950; overflow-wrap:anywhere; }
-        .gc30-kpi small { display:block; font-size:.61rem; color:var(--text-light); line-height:1.3; }
-        .gc30-panel { padding:13px !important; margin-bottom:9px; }
-        .gc30-panel-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
-        .gc30-panel-head h3 { margin:3px 0 0; font-size:.94rem; font-weight:900; }
-        .gc30-chip { border:1px solid var(--border); border-radius:20px; padding:4px 7px; font-size:.58rem; color:var(--text-light); }
-        .gc30-bars { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; align-items:end; min-height:150px; }
-        .gc30-month { display:flex; flex-direction:column; align-items:center; gap:5px; min-width:0; height:150px; justify-content:flex-end; }
-        .gc30-columns { width:100%; max-width:42px; height:112px; display:flex; align-items:flex-end; justify-content:center; gap:3px; border-bottom:1px solid var(--border); }
-        .gc30-bar { width:42%; min-height:2px; border-radius:5px 5px 0 0; background:var(--primary); opacity:.9; }
-        .gc30-bar.receb { background:var(--success); }
-        .gc30-month b { font-size:.62rem; color:var(--text); }
-        .gc30-month small { font-size:.54rem; color:var(--text-light); white-space:nowrap; }
-        .gc30-two-col { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
-        .gc30-ranking { display:flex; flex-direction:column; gap:10px; }
-        .gc30-rank-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 8px; align-items:center; }
-        .gc30-rank-name { font-size:.72rem; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-        .gc30-rank-value { font-size:.7rem; font-weight:900; }
-        .gc30-track { grid-column:1/-1; height:6px; border-radius:8px; background:var(--bg); overflow:hidden; }
-        .gc30-track i { display:block; height:100%; border-radius:8px; background:var(--primary); }
-        .gc30-empty { color:var(--text-light); font-size:.75rem; padding:8px 0; }
-        .gc30-insights { padding:14px !important; margin-bottom:9px; }
-        .gc30-insight { display:flex; gap:9px; padding:9px 0; border-top:1px solid var(--border); font-size:.74rem; line-height:1.45; }
-        .gc30-insight .material-icons-outlined { color:var(--primary); font-size:1.1rem; flex:none; }
-        .gc30-shortcuts { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px; }
-        .gc30-shortcuts .btn { flex:1; min-width:115px; padding:9px !important; font-size:.68rem !important; }
-        @media(max-width:620px) { .gc30-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .gc30-two-col { grid-template-columns:1fr; } .gc30-hero { padding:13px !important; } .gc30-bars { gap:4px; } .gc30-month small { font-size:.48rem; } .gc30-panel { padding:10px !important; } }
-
-/* GestCard 3.1.1 — acabamento Executive: filtros, recolhimento e densidade. */
-#tela-config .gc31-category-label,#tela-config .gc31-category-count,#tela-config .gc31-panel-head strong,#tela-config .gc31-panel-head small,#tela-config .acc-title,#tela-config .section-label{text-transform:uppercase!important;letter-spacing:.035em;}
-#tela-config .gc31-category{min-height:82px!important;padding:7px 5px!important;gap:5px!important;}
-#tela-config .gc31-category-icon{width:48px!important;height:48px!important;border-radius:14px!important;}
-#tela-config .gc31-category-icon .material-icons-outlined{font-size:31px!important;}
-#tela-config .gc31-category-label{font-size:.72rem!important;line-height:1.12!important;}
-#tela-config .gc31-category-count{font-size:.59rem!important;}
-.gc215-head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}
-.gc215-visibility-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:7px 9px;font-size:.62rem;font-weight:900;letter-spacing:.04em;}
-.gc215-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 9px;}
-.gc215-filters label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:.59rem;font-weight:900;letter-spacing:.04em;color:var(--text-light);}
-.gc215-filters select{width:100%;min-width:0;height:34px;padding:4px 7px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font-size:.68rem;font-weight:800;}
-#gc215-intel-content[hidden]{display:none!important;}
-.gc215-empty{padding:14px 8px;text-align:center;color:var(--text-light);font-size:.68rem;font-weight:850;}
-/* Extrato: faixa de seleção horizontal, eliminando a coluna alta de botões. */
-#tela-extrato #extrato-barra-sel{min-height:0!important;padding:6px 9px!important;margin-bottom:7px!important;gap:8px!important;}
-#tela-extrato #extrato-barra-sel>div:first-child{display:flex!important;align-items:center!important;gap:9px!important;min-width:0;}
-#tela-extrato #contagem-selecionados{font-size:.69rem!important;white-space:nowrap;}
-#tela-extrato #total-selecionados{display:inline-block!important;font-size:.9rem!important;margin:0!important;white-space:nowrap;}
-#tela-extrato #extrato-barra-sel>div:last-child{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end;gap:5px!important;flex-wrap:wrap;}
-#tela-extrato #extrato-barra-sel button{text-transform:uppercase!important;padding:6px 8px!important;font-size:.64rem!important;line-height:1.1!important;min-height:29px!important;border-radius:9px!important;white-space:nowrap;}
-/* Cards mais baixos sem sacrificar a hierarquia tipográfica. */
-.tela>.card,.tela .card{padding-top:9px!important;padding-bottom:9px!important;}
-.metric{padding:9px 10px!important;min-height:0!important;}
-.metric strong{font-size:clamp(1.05rem,4vw,1.3rem)!important;line-height:1.12!important;}
-.metric small{font-size:.7rem!important;}
-.gc216-people-panel{padding:8px!important;}
-.gc215-intelligence{padding:10px!important;}
-.gc215-chart-shell{padding:8px!important;}
-.gc215-intel-bottom{padding-top:7px!important;margin-top:7px!important;}
-@media(max-width:520px){.gc215-filters{gap:5px}.gc215-filters label{font-size:.55rem}.gc215-filters select{font-size:.62rem;padding:4px 5px}#tela-extrato #extrato-barra-sel{align-items:flex-start!important}#tela-extrato #extrato-barra-sel>div:last-child{max-width:62%;}#tela-extrato #extrato-barra-sel button{font-size:.58rem!important;padding:6px 6px!important}}
-
-/* GestCard 3.1.2 Executive — ajuste fino final de densidade e discrição */
-#tela-config .section-label,#tela-config .gc211-group-label,#tela-config .acc-title,#tela-config .gc31-category-label,#tela-config .gc31-category-count,#tela-config .gc31-panel-head strong,#tela-config .gc31-panel-head small{text-transform:uppercase!important;}
-.gc215-intelligence{padding:12px 13px!important;margin-bottom:9px!important;border-radius:17px!important;box-shadow:0 5px 14px rgba(0,0,0,.08)!important;}
-.gc215-intel-head{align-items:center!important;gap:7px!important}.gc215-eyebrow{margin-bottom:2px!important;font-size:.58rem!important}.gc215-intel-head h3{font-size:1rem!important}.gc215-intel-head p{margin-top:2px!important;font-size:.62rem!important}
-.gc215-head-actions{display:flex;align-items:center;gap:5px}.gc215-visibility-btn{width:28px!important;height:28px!important;min-width:28px!important;padding:0!important;border:1px solid var(--border)!important;border-radius:8px!important;background:transparent!important;color:var(--text-light)!important;display:grid!important;place-items:center!important;font-size:0!important;box-shadow:none!important}.gc215-visibility-btn .material-icons-outlined{font-size:16px!important}
-.gc215-open-analysis{width:30px!important;height:30px!important;border-radius:9px!important;background:transparent!important;border-color:var(--border)!important}.gc215-open-analysis .material-icons-outlined{font-size:17px!important}
-.gc215-filters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:6px 0 7px!important}.gc215-filters label{gap:2px!important;font-size:.52rem!important;font-weight:750!important;letter-spacing:.025em!important}.gc215-filters select{width:100%!important;min-width:0!important;height:auto!important;min-height:29px!important;padding:3px 5px!important;border-radius:7px!important;font-size:.59rem!important;font-weight:650!important;background:color-mix(in srgb,var(--surface) 94%,var(--bg))!important}.gc215-filters select[multiple]{min-height:43px!important;max-height:48px!important;overflow-y:auto!important}
-.gc215-chart-shell{margin-top:7px!important;padding:8px 8px 5px!important;border-radius:12px!important}.gc215-bars{height:83px!important;gap:6px!important}.gc215-intel-bottom{margin-top:7px!important}.gc215-insight-note{margin-top:7px!important;padding:7px 8px!important;font-size:.62rem!important}
-#tela-dashboard>.card,#tela-dashboard .gc216-people-panel{padding:9px 10px!important;margin-bottom:8px!important;border-radius:13px!important}#tela-dashboard .metric{min-height:35px!important;padding:3px 3px 4px!important}#tela-dashboard .metric small{font-size:.57rem!important;line-height:1.05!important}#tela-dashboard .metric strong{font-size:clamp(1.03rem,4.5vw,1.2rem)!important;line-height:1.02!important}#tela-dashboard .tree-body{padding:0 7px 6px!important}#tela-dashboard .tree-header{min-height:25px!important;padding:1px 6px!important}#tela-dashboard .sub-tree-card{margin:4px 0!important;border-radius:10px!important}#tela-dashboard .sub-tree-header{min-height:24px!important;padding:3px 7px!important}#tela-dashboard .t-row{min-height:35px!important;padding:4px 7px!important;gap:6px!important}#tela-dashboard .t-desc strong{font-size:.76rem!important;line-height:1.08!important}#tela-dashboard .t-desc span{font-size:.59rem!important;line-height:1.05!important}#tela-dashboard .t-val{font-size:.8rem!important;line-height:1.05!important}
-#extrato-barra-sel{display:flex!important;align-items:center!important;gap:8px!important;padding:6px 8px!important;margin-bottom:6px!important;border-radius:9px!important;min-height:48px!important}#extrato-barra-sel>div:first-child{min-width:75px!important;flex:1 1 auto!important}#extrato-barra-sel>div:first-child strong{font-size:.72rem!important;line-height:1.05!important}#extrato-barra-sel>div:first-child span{font-size:.9rem!important;line-height:1.05!important;margin-top:1px!important}#extrato-barra-sel>div:last-child{display:flex!important;flex-direction:row!important;flex:0 1 auto!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important}#extrato-barra-sel button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:29px!important;padding:4px 7px!important;font-size:.58rem!important;line-height:1!important;white-space:nowrap!important;border-radius:7px!important}#extrato-barra-sel button .material-icons-outlined{font-size:13px!important}
-@media(max-width:390px){#extrato-barra-sel{gap:4px!important;padding:5px 6px!important}#extrato-barra-sel button{padding:4px 5px!important;font-size:.51rem!important}#extrato-barra-sel>div:first-child{min-width:61px!important}}
-#tela-calendario .cal-day.has-data:not(.selected){border:.5px solid color-mix(in srgb,var(--primary) 35%,var(--border))!important;box-shadow:none!important}#tela-calendario .cal-day.has-data:not(.selected):hover{border-width:1px!important}#tela-calendario .cal-day.selected{border-width:2px!important}
-
-
-/* GestCard 3.2.0 — Diplomata Executive: compactação revisada */
-/* Cards e resumo da Visão: altura mínima funcional, valores em primeiro plano. */
-#tela-dashboard .gc216-metrics { gap:5px!important; margin:5px 0 7px!important; }
-#tela-dashboard .gc216-metrics .metric { min-height:0!important; height:auto!important; padding:5px 6px 6px!important; border-radius:9px!important; gap:2px!important; }
-#tela-dashboard .gc216-metrics .metric small { font-size:.54rem!important; line-height:1!important; margin:0!important; }
-#tela-dashboard .gc216-metrics .metric strong { font-size:clamp(1.02rem,4.5vw,1.18rem)!important; line-height:1!important; letter-spacing:-.035em!important; }
-#tela-dashboard .gc216-people-panel { padding:6px 7px!important; margin:5px 0 7px!important; border-radius:11px!important; }
-#tela-dashboard .dash-tabs { gap:4px!important; margin:0 0 5px!important; }
-#tela-dashboard .dash-tab-btn { min-height:29px!important; padding:5px 7px!important; font-size:.64rem!important; }
-/* Por pessoa / por cartão: linhas e agrupadores enxutos, sem perder o valor. */
-#tela-dashboard #lista-arvore-saldos .tree-card { margin:3px 0!important; border-radius:9px!important; }
-#tela-dashboard #lista-arvore-saldos .tree-header { min-height:29px!important; padding:4px 7px!important; gap:5px!important; }
-#tela-dashboard #lista-arvore-saldos .sub-tree-card { margin:2px 0!important; border-radius:7px!important; }
-#tela-dashboard #lista-arvore-saldos .sub-tree-header { min-height:24px!important; padding:2px 6px!important; }
-#tela-dashboard #lista-arvore-saldos .sub-tree-body .t-row { min-height:25px!important; padding:2px 5px!important; gap:4px!important; }
-#tela-dashboard #lista-arvore-saldos .t-desc strong { font-size:.73rem!important; line-height:1.02!important; }
-#tela-dashboard #lista-arvore-saldos .t-desc span { font-size:.55rem!important; line-height:1!important; margin:0!important; }
-#tela-dashboard #lista-arvore-saldos .t-val { font-size:.78rem!important; line-height:1!important; }
-/* A análise fica dentro da Central de Inteligência e não domina a tela. */
-#tela-analises .gc215-intelligence { margin:0 0 9px!important; padding:10px 11px!important; border-radius:13px!important; box-shadow:0 3px 10px rgba(0,0,0,.07)!important; }
-#tela-analises .gc215-intel-head h3 { font-size:.94rem!important; }
-#tela-analises .gc215-intel-head p { font-size:.59rem!important; margin-top:2px!important; }
-#tela-analises .gc215-filters { gap:5px!important; margin:6px 0!important; }
-#tela-analises .gc215-filters label { font-size:.51rem!important; }
-#tela-analises .gc215-filters select { min-height:28px!important; height:auto!important; padding:3px 5px!important; font-size:.58rem!important; border-radius:7px!important; }
-#tela-analises .gc215-filters select[multiple] { min-height:42px!important; max-height:46px!important; }
-#tela-analises .gc215-chart-shell { margin-top:6px!important; padding:7px!important; }
-#tela-analises .gc215-bars { height:76px!important; }
-#tela-analises .gc215-visibility-btn { width:25px!important; height:25px!important; min-width:25px!important; padding:0!important; font-size:0!important; background:transparent!important; border:1px solid var(--border)!important; box-shadow:none!important; }
-#tela-analises .gc215-visibility-btn .material-icons-outlined { font-size:15px!important; }
-#tela-analises .gc215-open-analysis { display:none!important; }
-/* Calendário: hairline real para dias com dados; seleção mantém 2px. */
-#tela-calendario .cal-day.has-data:not(.selected) { border:0.5px solid color-mix(in srgb,var(--primary) 38%,var(--border))!important; outline:0!important; box-shadow:none!important; }
-#tela-calendario .cal-day.has-data:not(.selected):hover { border-width:1px!important; }
-#tela-calendario .cal-day.selected { border:2px solid var(--success)!important; }
-/* Padronização completa de textos de navegação e títulos em Ajustes. */
-#tela-config .section-label,#tela-config .acc-title,#tela-config .acc-head,
-#tela-config .acc-body h1,#tela-config .acc-body h2,#tela-config .acc-body h3,
-#tela-config .acc-body h4,#tela-config .gc31-category-title,#tela-config .gc31-category-name,
-#tela-config .gc31-panel-title,#tela-config .tool-title,#tela-config .config-title,
-#tela-config [data-category-title],#tela-config .menu-category-title { text-transform:uppercase!important; }
-#tela-config .acc-head { min-height:34px!important; padding:7px 9px!important; }
-#tela-config .section-label { margin:9px 0 4px!important; }
-@media(max-width:390px){
- #tela-dashboard .gc216-metrics .metric strong { font-size:1rem!important; }
- #tela-dashboard #lista-arvore-saldos .sub-tree-body .t-row { min-height:23px!important; }
+function gc32GerarFaturaA4(){
+  if(!currentUser)return;
+  if(extratoModo==='receb')return toast('A FATURA A4 está disponível no modo TUDO ou COMPRAS.','erro');
+  const filtroEl=document.getElementById('extrato-filtro-global');
+  const pessoaEl=document.getElementById('extrato-pessoa');
+  const buscaEl=document.getElementById('extrato-busca');
+  if(!filtroEl||!pessoaEl)return;
+  // Reutiliza exatamente o período, pessoa, busca e seleção múltipla de cartões do Extrato.
+  const range=getFiltroRange('extrato-filtro-global','extrato-dt-ini','extrato-dt-fim');
+  const pessoaFiltro=pessoaEl.value||'TODOS';
+  const busca=(buscaEl?.value||'').trim().toLowerCase();
+  const compras=obterDespesasPermitidas().filter(d=>{
+    if(!d||!d.cartao)return false;
+    if(pessoaFiltro!=='TODOS'&&d.pessoa!==pessoaFiltro)return false;
+    if(cartoesSelExt.length>0&&!cartoesSelExt.includes(d.cartao))return false;
+    if(!casaBusca(d,busca))return false;
+    return dentroDoPeriodo(d,range);
+  });
+  if(!compras.length)return toast('Não há compras de cartão dentro dos filtros atuais do Extrato.','erro');
+  const brData=v=>{const x=String(v||'');const m=x.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:gc20Esc(x||'—');};
+  const periodoTexto=(()=>{
+    if(filtroEl.value==='PERSONALIZADO'){
+      const ini=document.getElementById('extrato-dt-ini')?.value||'—',fim=document.getElementById('extrato-dt-fim')?.value||'—';
+      return `PERSONALIZADO: ${brData(ini)} ATÉ ${brData(fim)}`;
+    }
+    return filtroEl.options[filtroEl.selectedIndex]?.text||'PERÍODO ATUAL DO EXTRATO';
+  })();
+  const cartoesAplicados=cartoesSelExt.length?cartoesSelExt.slice():[...new Set(compras.map(d=>String(d.cartao)))];
+  const porCartao={};
+  compras.forEach(d=>{const cartao=String(d.cartao||'SEM CARTÃO');const pessoa=String(d.pessoa||'NÃO IDENTIFICADA');(porCartao[cartao]??={})[pessoa]??=[];porCartao[cartao][pessoa].push(d);});
+  const cartoes=Object.keys(porCartao).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  let totalGeral=0;
+  const blocos=cartoes.map(cartao=>{
+    const pessoas=Object.keys(porCartao[cartao]).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+    let totalCartao=0;
+    const grupos=pessoas.map(pessoa=>{
+      const itens=porCartao[cartao][pessoa].slice().sort((a,b)=>String(a.dataCompra||'').localeCompare(String(b.dataCompra||''))||String(a.desc||'').localeCompare(String(b.desc||''),'pt-BR'));
+      const subtotal=itens.reduce((acc,d)=>acc+(Number(d.valor)||0),0);totalCartao+=subtotal;
+      const linhas=itens.map(d=>`<tr><td>${brData(d.dataCompra||d.dataRef)}</td><td>${gc20Esc(d.desc||'Compra')}</td><td>${gc20Esc(d.categoria||'—')}</td><td class="money">${gc20Din(d.valor)}</td></tr>`).join('');
+      return `<section class="person"><div class="person-head"><strong>${gc20Esc(pessoa)}</strong><span>${itens.length} lançamento(s)</span></div><table><thead><tr><th>DATA</th><th>DESCRIÇÃO</th><th>CATEGORIA</th><th class="money">VALOR</th></tr></thead><tbody>${linhas}</tbody><tfoot><tr><td colspan="3">SUBTOTAL · ${gc20Esc(pessoa)}</td><td class="money">${gc20Din(subtotal)}</td></tr></tfoot></table></section>`;
+    }).join('');
+    totalGeral+=totalCartao;
+    return `<article class="card"><div class="card-head"><div><small>CARTÃO</small><h2>${gc20Esc(cartao)}</h2></div><div class="card-total"><small>TOTAL DO CARTÃO</small><strong>${gc20Din(totalCartao)}</strong></div></div>${grupos}</article>`;
+  }).join('');
+  const w=window.open('','_blank');
+  if(!w)return toast('Permita a abertura de janelas para gerar a fatura A4.','erro');
+  const emitido=new Date().toLocaleString('pt-BR');
+  w.document.open();
+  w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fatura GestCard · ${gc20Esc(periodoTexto)}</title><style>
+  @page{size:A4 portrait;margin:12mm}*{box-sizing:border-box}body{font:10px Arial,Helvetica,sans-serif;color:#172033;margin:0;background:#fff}header{border-bottom:2px solid #243b63;padding-bottom:10px;margin-bottom:12px}.brand{font-size:20px;font-weight:900;letter-spacing:-.7px;color:#172b4d}.brand span{color:#3976c8}header h1{font-size:15px;margin:8px 0 3px}header p{margin:2px 0;color:#596579;font-size:9px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 14px}.summary div{border:1px solid #d8deea;border-radius:6px;padding:7px}.summary small{display:block;color:#657189;font-size:8px;font-weight:700}.summary strong{display:block;font-size:13px;margin-top:3px}.card{border:1px solid #cfd6e2;border-radius:7px;margin:0 0 12px;padding:8px;break-inside:avoid}.card-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfe4ec;padding-bottom:7px;margin-bottom:6px}.card-head small{font-size:7px;letter-spacing:1px;color:#64748b;font-weight:800}.card-head h2{font-size:13px;margin:3px 0 0}.card-total{text-align:right}.card-total strong{font-size:14px}.person{margin:8px 0 10px;break-inside:avoid}.person-head{display:flex;justify-content:space-between;align-items:center;background:#f1f4f8;padding:5px 7px;border-radius:4px;font-size:9px}.person-head span{font-size:8px;color:#64748b}table{width:100%;border-collapse:collapse;margin-top:4px}th{font-size:7px;letter-spacing:.35px;color:#58657a;background:#f8fafc;text-align:left}td,th{padding:5px 6px;border-bottom:1px solid #e5e9f0;vertical-align:top}td{font-size:8.5px}td.money,th.money{text-align:right;white-space:nowrap}tfoot td{font-weight:800;background:#fafbfd;border-bottom:0}.grand{display:flex;justify-content:space-between;align-items:center;background:#172b4d;color:#fff;border-radius:7px;padding:11px 12px;margin-top:12px}.grand span{font-size:10px;font-weight:800;letter-spacing:.5px}.grand strong{font-size:17px}.note{font-size:8px;color:#667085;line-height:1.45;margin-top:10px}.actions{display:flex;gap:8px;margin:0 0 12px}.actions button{border:0;border-radius:5px;padding:8px 12px;background:#243b63;color:#fff;font-weight:700}.actions button:last-child{background:#e8edf5;color:#172033}@media print{.actions{display:none}.card{break-inside:avoid}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  </style></head><body><div class="actions"><button onclick="window.print()">IMPRIMIR / SALVAR EM PDF</button><button onclick="window.close()">FECHAR</button></div><header><div class="brand">Gest<span>Card</span></div><h1>FATURA DE CONFERÊNCIA</h1><p>Período aplicado: ${gc20Esc(periodoTexto)}</p><p>Pessoa: ${gc20Esc(pessoaFiltro==='TODOS'?'TODAS AS PESSOAS':pessoaFiltro)} · Cartões incluídos: ${cartoes.map(gc20Esc).join(', ')}</p><p>Responsável: ${gc20Esc(currentUser.nome||'Usuário')} · Emitida em ${gc20Esc(emitido)}</p><p>Demonstrativo gerado com os mesmos filtros ativos no Extrato.</p></header><div class="summary"><div><small>CARTÕES</small><strong>${cartoes.length}</strong></div><div><small>LANÇAMENTOS</small><strong>${compras.length}</strong></div><div><small>PESSOAS</small><strong>${new Set(compras.map(d=>String(d.pessoa||'NÃO IDENTIFICADA'))).size}</strong></div></div>${blocos}<div class="grand"><span>TOTAL GERAL DA FATURA GESTCARD</span><strong>${gc20Din(totalGeral)}</strong></div><p class="note"><strong>IMPORTANTE:</strong> Demonstrativo interno para conferência com a fatura oficial da administradora. Inclui somente compras registradas no GestCard que correspondem aos filtros atuais do Extrato. Não substitui a fatura oficial nem altera os dados do aplicativo.</p></body></html>`);
+  w.document.close();
+  toast('Fatura A4 preparada com os filtros atuais do Extrato.','ok');
 }
-
+function gc20ExportarPdf(){if(!currentUser)return;const mes=document.getElementById('gc20-mes')?.value||gc20MesAtual(),r=gc20Resumo(mes),w=window.open('','_blank');if(!w)return toast('Permita a abertura de janelas para gerar o PDF.','erro');const rows=[...(db.despesas||[]).filter(x=>String(x.dataRef||x.dataCompra||'').slice(0,7)===mes).map(x=>['Compra',x.dataCompra||'',x.desc||'',x.pessoa||'',Number(x.valor)||0]),...(db.pagamentos||[]).filter(x=>String(x.dataRef||x.data||'').slice(0,7)===mes).map(x=>['Recebimento',x.data||'',x.desc||'',x.pessoa||'',Number(x.valor)||0])];w.document.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>GestCard ${mes}</title><style>body{font:12px Arial;padding:24px;color:#111}h1{font-size:20px}table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border:1px solid #bbb;padding:6px;text-align:left}th{background:#eee}.tot{display:flex;gap:24px;margin:16px 0;font-weight:bold}@media print{button{display:none}}
 </style><h1>GestCard — Relatório ${formatarMesAno(mes)}</h1><p>Emitido em ${new Date().toLocaleString('pt-BR')} · Usuário ${gc20Esc(currentUser.nome)}</p><div class="tot"><span>Compras: ${gc20Din(r.compras)}</span><span>Recebimentos: ${gc20Din(r.receb)}</span><span>Diferença: ${gc20Din(r.diferenca)}</span></div><table><thead><tr><th>Tipo</th><th>Data</th><th>Descrição</th><th>Pessoa</th><th>Valor</th></tr></thead><tbody>${rows.map(x=>`<tr>${x.map((v,i)=>`<td>${i===4?gc20Din(v):gc20Esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></html>`);w.onload=()=>w.print();w.document.close();}
 function gc20RenderPermissoes(){const el=document.getElementById('gc20-permissoes');if(!el)return;if(!ehAdminEfetivo()){el.innerHTML='<p class="helper">Disponível apenas para o administrador confirmado.</p>';return;}const users=ROOT.usuarios||[];el.innerHTML=users.map(u=>{const p=u.gc20Permissoes||{};return `<div class="aj-linha" style="display:block;padding:9px 0"><strong>${gc20Esc(u.nome)} ${u.role==='admin'?'(ADMIN)':''}</strong><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><label><input type="checkbox" ${p.cadastrar!==false?'checked':''} onchange="gc20SetPerm('${u.id}','cadastrar',this.checked)"> Cadastrar</label><label><input type="checkbox" ${p.editar!==false?'checked':''} onchange="gc20SetPerm('${u.id}','editar',this.checked)"> Editar</label><label><input type="checkbox" ${p.excluir!==false?'checked':''} onchange="gc20SetPerm('${u.id}','excluir',this.checked)"> Excluir</label><label><input type="checkbox" ${p.receber!==false?'checked':''} onchange="gc20SetPerm('${u.id}','receber',this.checked)"> Receber</label></div></div>`;}).join('')||'<p class="helper">Nenhum usuário local cadastrado.</p>';}
 function gc20SetPerm(uid,k,v){const u=ROOT.usuarios.find(x=>String(x.id)===String(uid));if(!u)return;u.gc20Permissoes=u.gc20Permissoes||{};u.gc20Permissoes[k]=v;gravarRoot();toast('Permissão local atualizada.');}
