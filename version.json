@@ -1,7 +1,8 @@
 {
-  "versao": "3.2.4",
+  "versao": "3.2.5",
   "data": "2026-12-05",
   "notas": [
+    "GestCard 3.2.5 — correção definitiva da verificação de versão: APP_VERSION no index.html, version.json e cache do Service Worker alinhados em 3.2.5; comparação valida a versão publicada, limpa a trava de atualização após sucesso e avisa quando index.html/version.json publicados estão divergentes. Sem alteração de dados, backend, cálculos ou funções de negócio.",
     "GestCard 3.2.4 — Fatura A4 reorganizada por cartão e, dentro de cada cartão, por data; colunas Data, Pessoa, Descrição, Parcela e Valor; subtotais por cartão e total geral. O botão abre diretamente a impressão/salvamento em PDF, usando os filtros ativos do Extrato. Barra WhatsApp/Ticket/Fatura com dimensões padronizadas. Sem alteração no backend, banco, estrutura de registros, cálculos ou funções existentes.",
     "GestCard 3.2.2 — Fatura A4 integrada ao lado de WhatsApp e Ticket na barra de ações do Extrato; removido o seletor de mês isolado. O PDF usa os filtros já existentes: período (incluindo personalizado), pessoa, busca e seleção de um ou vários cartões. Nenhum filtro, fluxo ou recurso anterior removido; sem alteração no backend, banco, estrutura de registros ou cálculos.",
     "GestCard 3.2.1 Diplomata — redução forte (aprox. 50%) da altura dos indicadores e linhas da Visão; fatura mensal de cartão em demonstrativo A4 agrupado por cartão e pessoa, com subtotais e total geral; padronização visual em MAIÚSCULAS no menu Ajustes. Correção da aplicação das regras visuais que estavam indevidamente inseridas no modelo de impressão. Sem alteração de backend, banco, estrutura de registros, cálculos, IDs funcionais ou temas.",
