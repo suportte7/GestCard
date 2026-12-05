@@ -1,5 +1,5 @@
 {
-  "versao": "3.2.10",
+  "versao": "3.2.11",
   "data": "2026-12-05",
   "notas": [
     "GestCard 3.2.10 — calendário alinhado à mesma competência financeira usada nas demais telas: mês definido por dataRef; dia-base preservado a partir da data da compra e ajustado em meses curtos. Grade, lista mensal e detalhe do dia compartilham a mesma data de evento. Recebimentos continuam na data efetiva. Sem alteração no backend, banco v4, registros, IDs, cálculos ou outras telas.",
@@ -43,6 +43,7 @@
     "Painel financeiro com comparativo mensal, notificações locais e estimativa de parcelas com vencimento ultrapassado.",
     "Fechamento mensal por fotografia dos totais, com detecção de divergências posteriores e reabertura administrativa.",
     "Exportação CSV de compras e recebimentos para Excel e central local de diagnóstico e recuperação.",
-    "Permissões locais configuráveis por usuário; a validação de autoridade no servidor Google Apps Script continua dependendo da atualização do backend."
+    "Permissões locais configuráveis por usuário; a validação de autoridade no servidor Google Apps Script continua dependendo da atualização do backend.",
+    "GestCard 3.2.11 — calendário passa a usar a mesma função calcularDataVirtual da Visão/Por Pessoa/Por Cartão, inclusive o dia de vencimento do cartão. A inclusão mensal também usa o mesmo filtro de competência do dashboard. Recebimentos continuam na data efetiva. Sem alteração no backend, banco v4, registros, IDs, cálculos financeiros ou outras telas."
   ]
 }
