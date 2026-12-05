@@ -1966,7 +1966,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.11'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.2.12'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -3439,92 +3439,88 @@
     }
 
     function renderizarCalendario() {
-        const grid = document.getElementById('cal-grid-dias');
-        const ano = dataCalendario.getFullYear(), mes = dataCalendario.getMonth();
-        const mesStr = `${ano}-${String(mes+1).padStart(2, '0')}`;
-        const maxDias = new Date(ano, mes+1, 0).getDate();
+        const grid = document.getElementById('cal-grid-dias'); grid.innerHTML = '';
+        let ano = dataCalendario.getFullYear(); let mes = dataCalendario.getMonth(); let mesStr = `${ano}-${String(mes+1).padStart(2, '0')}`;
         document.getElementById('cal-mes-display').innerText = formatarMesAno(mesStr);
-
-        // A grade é montada ANTES de ler despesas/pagamentos. Assim, um registro
-        // antigo ou com data inválida nunca impede os dias do mês de aparecerem.
-        const primDia = new Date(ano, mes, 1).getDay();
-        const agora = new Date();
-        const ehMesAtual = agora.getFullYear() === ano && agora.getMonth() === mes;
-        let grade = '';
-        for (let i=0; i<primDia; i++) grade += '<div class="cal-day empty" aria-hidden="true"></div>';
-        for (let dia=1; dia<=maxDias; dia++) {
-            const hojeStyle = ehMesAtual && dia === agora.getDate() ? 'style="outline:2px solid var(--primary); outline-offset:-2px;"' : '';
-            grade += `<div class="cal-day" data-cal-dia="${dia}" ${hojeStyle}><div class="c-date">${dia}</div><div class="c-val"></div></div>`;
-        }
-        grid.innerHTML = grade;
-
+        
         const fP = document.getElementById('cal-filtro-pessoa').value;
-        const mapa = {}; let totD = 0, totP = 0; const itens = [];
-        obterDespesasPermitidas().forEach(d => {
-            try {
-                const data = dataEventoDespesaCalendario(d);
-                const periodoMes = { ini: `${mesStr}-01`, fim: `${mesStr}-31` };
-                if (!dentroDoPeriodo(d, periodoMes) || mesDataRealCalendario(data) !== mesStr || (fP !== 'TODOS' && d.pessoa !== fP) || (cartoesSelCal.length > 0 && !cartoesSelCal.includes(d.cartao))) return;
-                const mov = dataRealCalendario(data); if (!mov) return;
-                const dia = Math.min(Math.max(mov.dia,1),maxDias), valor = Number(getValorAjustadoEmprestimo(d)) || 0;
-                if (!mapa[dia]) mapa[dia] = {d:0,p:0}; mapa[dia].d += valor; totD += valor;
-                itens.push({dia,d,v:valor,data,tipo:rotuloEventoCalendario(d,data)});
-            } catch (e) { console.warn('Calendário: despesa ignorada por registro inválido', d && d.id, e); }
-        });
-        obterPagamentosPermitidos().forEach(p => {
-            try {
-                if (mesDataRealCalendario(p.data) !== mesStr || (fP !== 'TODOS' && p.pessoa !== fP)) return;
-                const mov = dataRealCalendario(p.data); if (!mov) return;
-                const dia = Math.min(Math.max(mov.dia,1),maxDias), valor = Number(p.valor) || 0;
-                if (!mapa[dia]) mapa[dia] = {d:0,p:0}; mapa[dia].p += valor; totP += valor;
-                itens.push({dia,p,data:p.data});
-            } catch (e) { console.warn('Calendário: pagamento ignorado por registro inválido', p && p.id, e); }
+        let desp = obterDespesasPermitidas().filter(d => d.dataRef === mesStr && (fP === 'TODOS' || d.pessoa === fP) && (cartoesSelCal.length === 0 || cartoesSelCal.includes(d.cartao)));
+        let pag = obterPagamentosPermitidos().filter(p => (p.dataRef || p.data.substring(0,7)) === mesStr && (fP === 'TODOS' || p.pessoa === fP));
+
+        let mapa = {}; let totD = 0; let totP = 0; let maxDias = new Date(ano, mes+1, 0).getDate(); const itens = [];
+        
+        desp.forEach(d => {
+            let dia = d.dataCompra && d.dataCompra.includes('-') ? parseInt(d.dataCompra.split('-')[2]) : 10;
+            if(!d.dataCompra && d.cartao) { let ci = db.cartoes.find(c => (c.nome||c) === d.cartao); dia = ci && ci.vencimento ? ci.vencimento : 10; }
+            if(dia > maxDias) dia = maxDias; if(dia < 1) dia = 1;
+            let v = getValorAjustadoEmprestimo(d);
+            if(!mapa[dia]) mapa[dia] = {d:0, p:0}; mapa[dia].d += v; totD += v; itens.push({ dia, d, v });
         });
 
-        document.getElementById('cal-metric-cobrado').innerText = brl(totD);
-        document.getElementById('cal-metric-recebido').innerText = brl(totP);
-        document.getElementById('cal-metric-saldo').innerText = brl(Math.abs(totD-totP));
-        itens.sort((a,b) => a.dia-b.dia || String((a.d||a.p).pessoa||'').localeCompare(String((b.d||b.p).pessoa||'')) || String((a.d||a.p).desc||'').localeCompare(String((b.d||b.p).desc||'')));
-        let htmlL = '', diaAtualL = null;
+        pag.forEach(p => {
+            let dia = p.data && p.data.includes('-') ? parseInt(p.data.split('-')[2]) : 1;
+            if(dia > maxDias) dia = maxDias; if(dia < 1) dia = 1;
+            if(!mapa[dia]) mapa[dia] = {d:0, p:0}; mapa[dia].p += p.valor; totP += p.valor; itens.push({ dia, p });
+        });
+
+        document.getElementById('cal-metric-cobrado').innerText = brl(totD); document.getElementById('cal-metric-recebido').innerText = brl(totP);
+        document.getElementById('cal-metric-saldo').innerText = brl(Math.abs(totD - totP));
+
+        // Lista do mês, agrupada por dia (aparece sempre; tocar no dia do calendário abre só aquele dia)
+        itens.sort((a, b) => a.dia - b.dia || (a.d || a.p).pessoa.localeCompare((b.d || b.p).pessoa) || String((a.d || a.p).desc || '').localeCompare(String((b.d || b.p).desc || ''))); let htmlL = ''; let diaAtualL = null;
         itens.forEach(it => {
             if (it.dia !== diaAtualL) { diaAtualL = it.dia; htmlL += `<div class="cal-lista-dia">Dia ${it.dia}</div>`; }
-            if (it.d) { const i = formatarInfoItem(it.d, false); htmlL += `<div class="t-row" onclick="abrirEdicao(${it.d.id}, 'desp')"><div class="t-desc"><strong>${i.descLimp} ${i.badgeP}</strong><span>👤 ${escHtml(it.d.pessoa||'')} | 💳 ${escHtml(it.d.cartao||'💲')} · ${escHtml(it.tipo)}</span></div><div class="t-val desp">${brl(it.v)}</div></div>`; }
-            else { const i = formatarInfoItem(it.p, true); htmlL += `<div class="t-row" onclick="abrirEdicao(${it.p.id}, 'pag')"><div class="t-desc"><strong>${i.descLimp} ${i.badgeP}</strong><span>👤 ${escHtml(it.p.pessoa||'')} | 💰 Recebido em ${fmtDM(it.p.data)}</span></div><div class="t-val pag">+ ${brl(it.p.valor)}</div></div>`; }
+            if (it.d) { const i = formatarInfoItem(it.d, false); htmlL += `<div class="t-row" onclick="abrirEdicao(${it.d.id}, 'desp')"><div class="t-desc"><strong>${i.descLimp} ${i.badgeP}</strong><span>👤 ${it.d.pessoa} | 💳 ${it.d.cartao||'💲'}</span></div><div class="t-val desp">${brl(it.v)}</div></div>`; }
+            else { const i = formatarInfoItem(it.p, true); htmlL += `<div class="t-row" onclick="abrirEdicao(${it.p.id}, 'pag')"><div class="t-desc"><strong>${i.descLimp} ${i.badgeP}</strong><span>👤 ${it.p.pessoa} | 💰 Recebido</span></div><div class="t-val pag">+ ${brl(it.p.valor)}</div></div>`; }
         });
-        document.getElementById('cal-mes-titulo').innerText = `COMPROMISSOS DE ${formatarMesAno(mesStr)} (${itens.length})`;
+        document.getElementById('cal-mes-titulo').innerText = `LANÇAMENTOS DE ${formatarMesAno(mesStr)} (${itens.length})`;
         document.getElementById('cal-mes-lista').innerHTML = htmlL || '<p style="color:var(--text-light); text-align:center; font-size:0.8rem;">Sem lançamentos neste mês.</p>';
 
-        Object.keys(mapa).forEach(chave => {
-            const dia = Number(chave), cel = grid.querySelector(`[data-cal-dia="${dia}"]`); if (!cel) return;
-            cel.classList.add('has-data');
-            cel.setAttribute('onclick', `abrirDetalheCalendario(${dia}, this)`);
-            const tD = mapa[dia].d > 0 ? `${mapa[dia].d.toFixed(0)}` : '';
-            const tP = mapa[dia].p > 0 ? `<span style="color:var(--success)">+${mapa[dia].p.toFixed(0)}</span>` : '';
-            cel.querySelector('.c-val').innerHTML = `${tD}${tD&&tP?'<br>':''}${tP}`;
-        });
+        let primDia = new Date(ano, mes, 1).getDay();
+        const agora = new Date(); const ehMesAtual = agora.getFullYear() === ano && agora.getMonth() === mes;
+        const estHoje = n => (ehMesAtual && n === agora.getDate()) ? 'style="outline:2px solid var(--primary); outline-offset:-2px;"' : '';
+        for(let i=0; i<primDia; i++) grid.innerHTML += `<div class="cal-day empty"></div>`;
+        
+        for(let dia=1; dia<=maxDias; dia++) {
+            if(mapa[dia]) {
+                let tD = mapa[dia].d > 0 ? `${mapa[dia].d.toFixed(0)}` : '';
+                let tP = mapa[dia].p > 0 ? `<span style="color:var(--success)">+${mapa[dia].p.toFixed(0)}</span>` : '';
+                grid.innerHTML += `<div class="cal-day has-data" ${estHoje(dia)} onclick="abrirDetalheCalendario(${dia}, this)"><div class="c-date">${dia}</div><div class="c-val">${tD}${tD&&tP?'<br>':''}${tP}</div></div>`;
+            } else { grid.innerHTML += `<div class="cal-day" ${estHoje(dia)}><div class="c-date" style="opacity:0.3;">${dia}</div></div>`; }
+        }
     }
 
     function abrirDetalheCalendario(dia, el) {
         document.querySelectorAll('.cal-day').forEach(el => el.classList.remove('selected'));
         if (el) el.classList.add('selected');
-        let mesStr = document.getElementById('cal-seletor-mes').value; const fP = document.getElementById('cal-filtro-pessoa').value;
+        
+        let mesStr = document.getElementById('cal-seletor-mes').value;
+        const fP = document.getElementById('cal-filtro-pessoa').value;
+        
         const [anoDet, mesDet] = mesStr.split('-').map(Number); const maxDiaDet = new Date(anoDet, mesDet, 0).getDate();
         let despDia = obterDespesasPermitidas().filter(d => {
-            const dataMov = dataRealCalendario(dataEventoDespesaCalendario(d));
-            if (!dataMov || !dentroDoPeriodo(d, { ini: `${mesStr}-01`, fim: `${mesStr}-31` }) || mesDataRealCalendario(dataEventoDespesaCalendario(d)) !== mesStr || (fP !== 'TODOS' && d.pessoa !== fP) || (cartoesSelCal.length > 0 && !cartoesSelCal.includes(d.cartao))) return false;
-            return Math.min(dataMov.dia, maxDiaDet) === dia;
-        }).sort((x,y) => String(x.pessoa||'').localeCompare(String(y.pessoa||'')) || String(x.desc||'').localeCompare(String(y.desc||'')));
+            if(d.dataRef !== mesStr || (fP !== 'TODOS' && d.pessoa !== fP) || (cartoesSelCal.length > 0 && !cartoesSelCal.includes(d.cartao))) return false;
+            let dDia = d.dataCompra && d.dataCompra.includes('-') ? parseInt(d.dataCompra.split('-')[2]) : 10;
+            if(!d.dataCompra && d.cartao) { let ci = db.cartoes.find(c => (c.nome||c) === d.cartao); dDia = ci && ci.vencimento ? ci.vencimento : 10; }
+            return Math.min(dDia, maxDiaDet) === dia;
+        }).sort((x, y) => x.pessoa.localeCompare(y.pessoa) || String(x.desc || '').localeCompare(String(y.desc || '')));
+
         let pagDia = obterPagamentosPermitidos().filter(p => {
-            const dataMov = dataRealCalendario(p.data);
-            if (!dataMov || mesDataRealCalendario(p.data) !== mesStr || (fP !== 'TODOS' && p.pessoa !== fP)) return false;
-            return Math.min(dataMov.dia, maxDiaDet) === dia;
-        }).sort((x,y) => String(x.pessoa||'').localeCompare(String(y.pessoa||'')) || String(x.desc||'').localeCompare(String(y.desc||'')));
+            if((p.dataRef || p.data.substring(0,7)) !== mesStr || (fP !== 'TODOS' && p.pessoa !== fP)) return false;
+            let pDia = p.data && p.data.includes('-') ? parseInt(p.data.split('-')[2]) : 1;
+            return Math.min(pDia, maxDiaDet) === dia;
+        }).sort((x, y) => x.pessoa.localeCompare(y.pessoa) || String(x.desc || '').localeCompare(String(y.desc || '')));
+        
         let html = '';
         despDia.forEach(d => {
-            let i = formatarInfoItem(d, false); let v = getValorAjustadoEmprestimo(d); const dataEvento = dataEventoDespesaCalendario(d);
-            html += `<div class="t-row" onclick="abrirEdicao(${d.id}, 'desp')"><div class="t-desc"><strong>${i.descLimp} ${i.badgeP}</strong><span>👤 ${escHtml(d.pessoa||'')} | 💳 ${escHtml(d.cartao||'💲')} · ${escHtml(rotuloEventoCalendario(d,dataEvento))}</span></div><div class="t-val desp">${brl(v)}</div></div>`;
+            let i = formatarInfoItem(d, false); let v = getValorAjustadoEmprestimo(d);
+            html += `<div class="t-row" onclick="abrirEdicao(${d.id}, 'desp')"><div class="t-desc"><strong>${i.descLimp} ${i.badgeP}</strong><span>👤 ${d.pessoa} | 💳 ${d.cartao||'💲'}</span></div><div class="t-val desp">${brl(v)}</div></div>`;
         });
-        pagDia.forEach(pg => { let i = formatarInfoItem(pg, true); html += `<div class="t-row" onclick="abrirEdicao(${pg.id}, 'pag')"><div class="t-desc"><strong>${i.descLimp} ${i.badgeP}</strong><span>👤 ${escHtml(pg.pessoa||'')} | 💰 Recebido ${fmtDM(pg.data)}</span></div><div class="t-val pag">+ ${brl(pg.valor)}</div></div>`; });
+        pagDia.forEach(pg => {
+            let i = formatarInfoItem(pg, true);
+            html += `<div class="t-row" onclick="abrirEdicao(${pg.id}, 'pag')"><div class="t-desc"><strong>${i.descLimp} ${i.badgeP}</strong><span>👤 ${pg.pessoa} | 💰 Recebido</span></div><div class="t-val pag">+ ${brl(pg.valor)}</div></div>`;
+        });
+        
         document.getElementById('cal-dia-titulo').innerText = `DIA ${dia}`;
         document.getElementById('cal-dia-lista').innerHTML = html || '<p style="color:var(--text-light); text-align:center;">Sem movimentos detalhados.</p>';
         document.getElementById('cal-dia-detalhe').classList.add('open');
