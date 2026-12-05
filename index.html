@@ -1216,27 +1216,6 @@
         }
         /* Fim do acabamento Diplomata. */
 
-
-        /* 3.2.13 — filtros unificados no padrão visual do calendário */
-        .gc-period-control{display:flex;flex-direction:column;gap:8px;margin:3px 0 10px}
-        .gc-period-nav{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:7px 46px;border-radius:15px;background:var(--gc215-soft);border:1px solid color-mix(in srgb,var(--primary) 20%,var(--border))}
-        .gc-period-nav button{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:11px;background:var(--surface);color:var(--primary);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.07)}
-        .gc-period-nav button:first-child{left:6px}.gc-period-nav button:last-child{right:6px}
-        .gc-period-month{font-size:.94rem;font-weight:950;letter-spacing:.035em;color:var(--primary);text-transform:uppercase;text-align:center;cursor:pointer;white-space:nowrap}
-        .gc-period-actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
-        .gc-period-actions button{border:1px solid var(--border);border-radius:11px;padding:7px 12px;background:var(--surface);color:var(--primary);font-size:.65rem;font-weight:900;letter-spacing:.04em}
-        .gc-period-actions button.active{background:var(--primary);border-color:var(--primary);color:#fff}
-        .gc-period-dates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-        .gc-period-dates label{display:block;color:var(--text-light);font-size:.58rem;font-weight:900;letter-spacing:.07em}
-        .gc-period-dates input{width:100%;margin-top:4px;min-height:40px;padding:7px 8px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font:inherit;font-size:.78rem}
-        .gc-filter-block{margin:7px 0 9px}.gc-filter-caption{display:block;margin:0 0 5px 2px;color:var(--text-light);font-size:.59rem;font-weight:950;letter-spacing:.08em}
-        .gc-filter-chips{display:flex;flex-wrap:wrap;gap:6px}
-        .gc-filter-chip{border:1px solid var(--border);border-radius:999px;padding:7px 10px;background:var(--surface);color:var(--text-light);font-size:.66rem;font-weight:800;line-height:1.1}
-        .gc-filter-chip.active{background:var(--gc215-soft);border-color:var(--primary);color:var(--primary);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 18%,transparent)}
-        #tela-dashboard .dash-tabs .dash-tab-btn{font-size:clamp(.95rem,3.8vw,1.22rem)!important;font-weight:950!important;}
-        .gc215-filters{display:block!important}.gc215-filter-chips{max-height:110px;overflow:auto;padding:1px 1px 4px}
-        @media(max-width:390px){.gc-period-month{font-size:.82rem}.gc-filter-chip{padding:6px 8px;font-size:.62rem}}
-
 </style>
 <style>
 
@@ -1322,11 +1301,6 @@
 #tela-extrato .gc323-extrato-acoes>button .material-icons-outlined{font-size:16px!important;line-height:1!important;flex:0 0 auto!important}
 #tela-extrato .gc323-extrato-acoes>button span:last-child{display:inline-block!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
 @media(max-width:360px){#tela-extrato .gc323-extrato-acoes{gap:5px!important}#tela-extrato .gc323-extrato-acoes>button{gap:3px!important;font-size:9px!important}}
-</style>
-<style id="gc3213-final-filter-fixes">
-/* 3.2.13 — títulos das abas com a mesma hierarquia dos números dos cards */
-#tela-dashboard .gc216-people-panel .dash-tabs .dash-tab-btn{font-size:clamp(.94rem,4.1vw,1.12rem)!important;font-weight:950!important;line-height:1.05!important;min-height:36px!important;padding:5px 4px!important;}
-@media(max-width:390px){#tela-dashboard .gc216-people-panel .dash-tabs .dash-tab-btn{font-size:.94rem!important;}}
 </style>
 </head>
 <body>
@@ -1613,11 +1587,12 @@
 
         <!-- TELA 1: DASHBOARD -->
         <div id="tela-dashboard" class="tela" style="display: block;">
-            <div class="gc-period-control" id="dash-period-control">
-                <div class="gc-period-nav"><button type="button" onclick="mudarMesFiltroDash(-1)" aria-label="Mês anterior"><span class="material-icons-outlined">chevron_left</span></button><div class="gc-period-month" id="dash-month-label" onclick="document.getElementById('dash-month-picker').showPicker()">MÊS</div><input type="month" id="dash-month-picker" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" onchange="selecionarMesFiltroDash()"><button type="button" onclick="mudarMesFiltroDash(1)" aria-label="Próximo mês"><span class="material-icons-outlined">chevron_right</span></button></div>
-                <div class="gc-period-actions"><button type="button" id="dash-custom-toggle" onclick="alternarPeriodoPersonalizadoDash()">PERÍODO PERSONALIZADO</button></div>
-                <div id="dash-custom-dates" class="gc-period-dates" style="display:none"><div><label>INÍCIO</label><input type="date" id="dash-dt-ini" onchange="atualizarSaldos()"></div><div><label>FIM</label><input type="date" id="dash-dt-fim" onchange="atualizarSaldos()"></div></div>
-                <select id="dash-filtro-global" style="display:none" aria-hidden="true"><option value="MES_ESPECIFICO">MÊS</option><option value="PERSONALIZADO">PERSONALIZADO</option><option value="TUDO">TUDO</option></select>
+            <div class="form-group">
+                <select id="dash-filtro-global" class="form-input up-text" style="font-weight: 900; color: var(--primary); border-color: var(--primary); font-size: 0.95rem; padding: 10px;" onchange="mudouFiltroDash()"></select>
+            </div>
+            <div id="dash-custom-dates" class="date-custom-grid" style="display:none;">
+                <div><label>INÍCIO</label><input type="date" id="dash-dt-ini" onchange="atualizarSaldos()"></div>
+                <div><label>FIM</label><input type="date" id="dash-dt-fim" onchange="atualizarSaldos()"></div>
             </div>
             <div class="metric-grid gc216-metrics">
                 <div class="metric"><small>Lançado</small><strong id="metric-despesas">R$&nbsp;0,00</strong></div>
@@ -1642,16 +1617,7 @@
                     <div class="gc215-head-actions"><button type="button" class="gc215-visibility-btn" id="gc215-toggle" onclick="gc215AlternarVisibilidade()" aria-label="Ocultar gestão em tempo real" title="Ocultar gestão em tempo real"><span class="material-icons-outlined" aria-hidden="true">visibility_off</span></button><button type="button" class="gc215-open-analysis" onclick="gc215AbrirAnalise()" aria-label="Abrir análise financeira"><span class="material-icons-outlined">query_stats</span></button></div>
                 </div>
                 <div id="gc215-intel-content">
-                  <div class="gc215-filters">
-                    <div class="gc-period-control">
-                      <div class="gc-period-nav"><button type="button" onclick="gc215MudarMes(-1)" aria-label="Mês anterior"><span class="material-icons-outlined">chevron_left</span></button><div class="gc-period-month" id="gc215-month-label" onclick="document.getElementById('gc215-month-picker').showPicker()">MÊS</div><input type="month" id="gc215-month-picker" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" onchange="gc215SelecionarMes()"><button type="button" onclick="gc215MudarMes(1)" aria-label="Próximo mês"><span class="material-icons-outlined">chevron_right</span></button></div>
-                      <div class="gc-period-actions"><button type="button" id="gc215-custom-toggle" onclick="gc215AlternarPersonalizado()">PERÍODO PERSONALIZADO</button></div>
-                      <div id="gc215-custom-dates" class="gc-period-dates" style="display:none"><div><label>INÍCIO</label><input type="date" id="gc215-dt-ini" onchange="gc215RenderInteligencia()"></div><div><label>FIM</label><input type="date" id="gc215-dt-fim" onchange="gc215RenderInteligencia()"></div></div>
-                      <select id="gc215-filter-period" style="display:none"><option value="MES">MÊS</option><option value="PERSONALIZADO">PERSONALIZADO</option></select>
-                    </div>
-                    <div class="gc-filter-block"><span class="gc-filter-caption">CATEGORIAS</span><div id="gc215-filter-category" class="gc-filter-chips gc215-filter-chips"></div></div>
-                    <div class="gc-filter-block"><span class="gc-filter-caption">PESSOAS</span><div id="gc215-filter-person" class="gc-filter-chips gc215-filter-chips"></div></div>
-                  </div>
+                  <div class="gc215-filters"><label>PERÍODO<select id="gc215-filter-period" onchange="gc215RenderInteligencia()"><option value="3">3 MESES</option><option value="6" selected>6 MESES</option><option value="12">12 MESES</option><option value="0">TODO O HISTÓRICO</option></select></label><label>CATEGORIA<select id="gc215-filter-category" multiple size="2" aria-label="Selecionar várias categorias" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label><label>PESSOA<select id="gc215-filter-person" multiple size="2" aria-label="Selecionar várias pessoas" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label></div>
                   <div class="gc215-chart-shell"><div class="gc215-chart-meta"><span>EVOLUÇÃO DAS COMPRAS</span><strong id="gc215-total-periodo">R$ 0,00</strong></div><div id="gc215-chart" class="gc215-chart" aria-live="polite"></div></div>
                   <div class="gc215-intel-bottom"><div><span class="gc215-mini-label">MAIOR CATEGORIA</span><strong id="gc215-top-category">Aguardando dados</strong><small id="gc215-top-category-value">—</small></div><div class="gc215-mini-separator"></div><div><span class="gc215-mini-label">MÉDIA MENSAL</span><strong id="gc215-average">R$ 0,00</strong><small>no período exibido</small></div></div>
                   <div id="gc215-insight-note" class="gc215-insight-note"><span class="material-icons-outlined">lightbulb</span><span>Os indicadores serão atualizados conforme seus lançamentos.</span></div>
@@ -2000,7 +1966,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.13'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.2.12'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -2834,12 +2800,10 @@
     /* ================= SELECTS GERAIS ================= */
     function montarFiltrosGlobais() {
         let selectOptions = `<option value="MES_ATUAL">MÊS ATUAL</option><option value="MES_ANTERIOR">MÊS ANTERIOR</option><option value="MES_SEGUINTE">MÊS SEGUINTE</option><option value="ULTIMOS_3">ÚLTIMOS 3 MESES</option><option value="ANO_ATUAL">ESTE ANO</option><option value="TUDO">TUDO</option><option value="PERSONALIZADO">PERSONALIZADO...</option>`;
-        document.getElementById('dash-filtro-global').innerHTML = selectOptions + `<option value="MES_ESPECIFICO">MÊS SELECIONADO</option>`; document.getElementById('extrato-filtro-global').innerHTML = selectOptions;
-        const hj = new Date(); const mesPadrao = new Date(hj.getFullYear(), hj.getMonth() - (hj.getDate() <= 10 ? 1 : 0), 1); const mesKey = `${mesPadrao.getFullYear()}-${String(mesPadrao.getMonth()+1).padStart(2,'0')}`;
-        document.getElementById('dash-filtro-global').value = 'MES_ESPECIFICO'; document.getElementById('dash-month-picker').value = mesKey; atualizarRotuloMesDash();
-        const periodoPadrao = hj.getDate() <= 10 ? 'MES_ANTERIOR' : 'MES_ATUAL'; document.getElementById('extrato-filtro-global').value = periodoPadrao;
-        document.getElementById('gc215-month-picker').value = mesKey; atualizarRotuloMesGc215();
-        document.getElementById('cal-seletor-mes').value = `${hj.getFullYear()}-${String(hj.getMonth()+1).padStart(2,'0')}`;
+        document.getElementById('dash-filtro-global').innerHTML = selectOptions; document.getElementById('extrato-filtro-global').innerHTML = selectOptions;
+        const periodoPadrao = new Date().getDate() <= 10 ? 'MES_ANTERIOR' : 'MES_ATUAL'; // até o dia 10 o foco ainda é o mês que fechou; é só escolher o mês atual se quiser
+        document.getElementById('dash-filtro-global').value = periodoPadrao; document.getElementById('extrato-filtro-global').value = periodoPadrao;
+        let hj = new Date(); document.getElementById('cal-seletor-mes').value = `${hj.getFullYear()}-${String(hj.getMonth()+1).padStart(2,'0')}`;
     }
 
     function carregarSelectsGerais() {
@@ -2865,15 +2829,12 @@
         cAtivos.forEach(c => { let n = c.nome||c; cSelect += `<option value="${n}">${n}</option>`; });
         document.getElementById('cartao').innerHTML = cSelect; document.getElementById('edit-cartao').innerHTML = cSelect;
         
-        let chipsCal = '', chipsExt = '';
+        let chipsHtml = '';
         cAtivos.forEach(c => {
-            let n = c.nome||c; const nomeJs = JSON.stringify(n);
-            let actCal = cartoesSelCal.includes(n) || cartoesSelCal.length === 0 ? 'active' : '';
-            let actExt = cartoesSelExt.includes(n) || cartoesSelExt.length === 0 ? 'active' : '';
-            chipsCal += `<div class="chip-filtro ${actCal}" onclick='toggleChip(${nomeJs})'>${escHtml(n)}</div>`;
-            chipsExt += `<div class="chip-filtro ${actExt}" onclick='toggleChip(${nomeJs})'>${escHtml(n)}</div>`;
+            let n = c.nome||c; let act = cartoesSelCal.includes(n) || cartoesSelCal.length === 0 ? 'active' : '';
+            chipsHtml += `<div class="chip-filtro ${act}" onclick="toggleChip('${n}')">${n}</div>`;
         });
-        document.getElementById('cal-cartoes-chips').innerHTML = chipsCal; document.getElementById('ext-cartoes-chips').innerHTML = chipsExt;
+        document.getElementById('cal-cartoes-chips').innerHTML = chipsHtml; document.getElementById('ext-cartoes-chips').innerHTML = chipsHtml;
 
         // Categorias
         let catSelect = `<option value="" disabled selected>SELECIONE...</option>`;
@@ -2886,7 +2847,7 @@
     }
 
     function toggleChip(nome) {
-        if(telaAtualId === 'calendario' || document.getElementById('tela-calendario').style.display === 'block') {
+        if(document.getElementById('tela-calendario').style.display === 'block') {
             if(cartoesSelCal.includes(nome)) cartoesSelCal = cartoesSelCal.filter(n => n !== nome); else cartoesSelCal.push(nome);
             carregarSelectsGerais(); renderizarCalendario();
         } else {
@@ -2916,7 +2877,6 @@
         let val = document.getElementById(idSelect).value;
         let hj = new Date(); let y = hj.getFullYear(); let m = hj.getMonth() + 1; let pad = n => String(n).padStart(2,'0');
         if (val === 'TUDO') return null;
-        if (val === 'MES_ESPECIFICO') { const k=document.getElementById('dash-month-picker')?.value || ''; if(/^\d{4}-\d{2}$/.test(k)){const [yy,mm]=k.split('-').map(Number);const fim=new Date(yy,mm,0).getDate();return {ini:k+'-01',fim:k+'-'+pad(fim)};} return null; }
         if (val === 'PERSONALIZADO') {
             let i = document.getElementById(idIni).value; let f = document.getElementById(idFim).value;
             if(i && !f) f = i; if(!i && f) i = f;
@@ -3042,10 +3002,6 @@
         return { descLimp, badgeP, textData, cat, compIcon };
     }
 
-    function atualizarRotuloMesDash(){const k=document.getElementById('dash-month-picker')?.value||'';const el=document.getElementById('dash-month-label');if(el&&k){const [y,m]=k.split('-').map(Number);el.textContent=new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).toUpperCase();}}
-    function mudarMesFiltroDash(delta){const el=document.getElementById('dash-month-picker');if(!el)return;const [y,m]=el.value.split('-').map(Number);const d=new Date(y,m-1+delta,1);el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');selecionarMesFiltroDash();}
-    function selecionarMesFiltroDash(){document.getElementById('dash-filtro-global').value='MES_ESPECIFICO';document.getElementById('dash-custom-dates').style.display='none';document.getElementById('dash-custom-toggle').classList.remove('active');atualizarRotuloMesDash();atualizarSaldos();}
-    function alternarPeriodoPersonalizadoDash(){const ativo=document.getElementById('dash-filtro-global').value==='PERSONALIZADO';if(ativo){selecionarMesFiltroDash();return;}document.getElementById('dash-filtro-global').value='PERSONALIZADO';document.getElementById('dash-custom-dates').style.display='grid';document.getElementById('dash-custom-toggle').classList.add('active');if(!document.getElementById('dash-dt-ini').value){const k=document.getElementById('dash-month-picker').value;document.getElementById('dash-dt-ini').value=k+'-01';const [y,m]=k.split('-').map(Number);document.getElementById('dash-dt-fim').value=k+'-'+String(new Date(y,m,0).getDate()).padStart(2,'0');}atualizarSaldos();}
     function mudouFiltroDash() { document.getElementById('dash-custom-dates').style.display = document.getElementById('dash-filtro-global').value === 'PERSONALIZADO' ? 'grid' : 'none'; atualizarSaldos(); }
     
     function atualizarSaldos() {
@@ -4754,9 +4710,7 @@
         const barra = document.getElementById('extrato-barra-sel'); if (barra) barra.style.display = m === 'receb' ? 'none' : 'flex'; const chips = document.getElementById('ext-cartoes-chips'); if (chips) chips.style.display = m === 'receb' ? 'none' : ''; renderizarExtrato();
     }
     function abrirRecebidos() { // atalho da Visão: leva o mesmo período para o Extrato, só com os recebimentos
-        const g = id => document.getElementById(id); const filtroDash=g('dash-filtro-global').value;
-        if(filtroDash==='MES_ESPECIFICO'){const k=g('dash-month-picker').value;const [y,m]=k.split('-').map(Number);g('extrato-filtro-global').value='PERSONALIZADO';g('extrato-dt-ini').value=k+'-01';g('extrato-dt-fim').value=k+'-'+String(new Date(y,m,0).getDate()).padStart(2,'0');}
-        else {g('extrato-filtro-global').value=filtroDash;g('extrato-dt-ini').value=g('dash-dt-ini').value;g('extrato-dt-fim').value=g('dash-dt-fim').value;}
+        const g = id => document.getElementById(id); g('extrato-filtro-global').value = g('dash-filtro-global').value; g('extrato-dt-ini').value = g('dash-dt-ini').value; g('extrato-dt-fim').value = g('dash-dt-fim').value;
         g('extrato-custom-dates').style.display = g('extrato-filtro-global').value === 'PERSONALIZADO' ? 'grid' : 'none'; g('extrato-pessoa').value = 'TODOS'; extratoModo = 'receb'; mudarTela('extrato', 'Extrato'); mudarModoExtrato('receb');
     }
     function renderizarRecebidos(lista) {
@@ -5189,40 +5143,28 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
     const icon=btn.querySelector('.material-icons-outlined'); if(icon)icon.textContent=oculto?'visibility_off':'visibility';
     btn.setAttribute('aria-label',oculto?'Ocultar gestão em tempo real':'Mostrar gestão em tempo real'); btn.title=oculto?'Ocultar gestão em tempo real':'Mostrar gestão em tempo real';
   };
-  let gc215CatsSel=new Set(), gc215PeopleSel=new Set();
-  function gc215MesInicial(){const h=new Date();const d=new Date(h.getFullYear(),h.getMonth()-(h.getDate()<=10?1:0),1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
-  function atualizarRotuloMesGc215(){const k=document.getElementById('gc215-month-picker')?.value||'';const el=document.getElementById('gc215-month-label');if(el&&k){const [y,m]=k.split('-').map(Number);el.textContent=new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).toUpperCase();}}
-  window.gc215MudarMes=function(delta){const el=document.getElementById('gc215-month-picker');if(!el)return;const [y,m]=el.value.split('-').map(Number);const d=new Date(y,m-1+delta,1);el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');gc215SelecionarMes();};
-  window.gc215SelecionarMes=function(){document.getElementById('gc215-filter-period').value='MES';document.getElementById('gc215-custom-dates').style.display='none';document.getElementById('gc215-custom-toggle').classList.remove('active');atualizarRotuloMesGc215();window.gc215RenderInteligencia();};
-  window.gc215AlternarPersonalizado=function(){const el=document.getElementById('gc215-filter-period'),ativo=el.value==='PERSONALIZADO';if(ativo){gc215SelecionarMes();return;}el.value='PERSONALIZADO';document.getElementById('gc215-custom-dates').style.display='grid';document.getElementById('gc215-custom-toggle').classList.add('active');const k=document.getElementById('gc215-month-picker').value;if(!document.getElementById('gc215-dt-ini').value){document.getElementById('gc215-dt-ini').value=k+'-01';const [y,m]=k.split('-').map(Number);document.getElementById('gc215-dt-fim').value=k+'-'+String(new Date(y,m,0).getDate()).padStart(2,'0');}window.gc215RenderInteligencia();};
   window.gc215RenderInteligencia=function(){
-    const host=document.getElementById('gc215-chart');if(!host||typeof db==='undefined'||!db)return;
-    let despesas=[];try{despesas=typeof obterDespesasPermitidas==='function'?obterDespesasPermitidas():(db.despesas||[]);}catch(e){despesas=db.despesas||[];}
-    const monthEl=document.getElementById('gc215-month-picker'),periodEl=document.getElementById('gc215-filter-period');
-    if(monthEl&&!monthEl.value)monthEl.value=gc215MesInicial();atualizarRotuloMesGc215();
-    const cats=[...new Set(despesas.map(d=>String(d.categoria||'Sem categoria')))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
-    const people=[...new Set(despesas.map(d=>String(d.pessoa||'Sem pessoa')))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
-    const drawChips=(id,values,set,kind)=>{const el=document.getElementById(id);if(!el)return;const all=set.size===0;el.innerHTML=values.map(v=>`<button type="button" class="gc-filter-chip ${all||set.has(v)?'active':''}" onclick="gc215AlternarFiltro('${kind}',decodeURIComponent('${encodeURIComponent(v)}'))">${String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</button>`).join('');};
-    gc215CatsSel=new Set([...gc215CatsSel].filter(v=>cats.includes(v)));gc215PeopleSel=new Set([...gc215PeopleSel].filter(v=>people.includes(v)));
-    drawChips('gc215-filter-category',cats,gc215CatsSel,'categoria');drawChips('gc215-filter-person',people,gc215PeopleSel,'pessoa');
-    const personal=periodEl&&periodEl.value==='PERSONALIZADO';let ini='',fim='';
-    if(personal){ini=document.getElementById('gc215-dt-ini').value;fim=document.getElementById('gc215-dt-fim').value;if(ini&&!fim)fim=ini;if(fim&&!ini)ini=fim;}
-    const month=monthEl?.value||gc215MesInicial();
-    const filtered=despesas.filter(d=>{const c=String(d.categoria||'Sem categoria'),p=String(d.pessoa||'Sem pessoa');if(gc215CatsSel.size&&!gc215CatsSel.has(c))return false;if(gc215PeopleSel.size&&!gc215PeopleSel.has(p))return false;if(personal){if(!ini||!fim)return false;return typeof dentroDoPeriodo==='function'?dentroDoPeriodo(d,{ini,fim}):((d.dataRef||d.dataCompra||'')>=ini.substring(0,7)&&(d.dataRef||d.dataCompra||'')<=fim.substring(0,7));}return String(d.dataRef||d.dataCompra||d.data||'').substring(0,7)===month;});
-    let keys=[];if(personal&&ini&&fim){let cur=ini.substring(0,7),last=fim.substring(0,7);while(cur<=last&&keys.length<36){keys.push(cur);const [y,m]=cur.split('-').map(Number),d=new Date(y,m,1);cur=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}}else keys=[month];
-    const monthKey=d=>String(d.dataRef||d.dataCompra||d.data||'').substring(0,7);
-    const value=d=>(typeof getValorAjustadoEmprestimo==='function'?getValorAjustadoEmprestimo(d):(Number(d.valor)||0));
-    const serie=keys.map(m=>({m,v:filtered.filter(d=>monthKey(d)===m).reduce((a,d)=>a+value(d),0)}));
-    const total=filtered.reduce((a,d)=>a+value(d),0),max=Math.max(1,...serie.map(x=>x.v));
+    const host=document.getElementById('gc215-chart'); if(!host || typeof db==='undefined' || !db) return;
+    let despesas=[]; try{despesas=typeof obterDespesasPermitidas==='function'?obterDespesasPermitidas():(db.despesas||[]);}catch(e){despesas=db.despesas||[];}
+    const hoje=new Date(), periodEl=document.getElementById('gc215-filter-period'), catEl=document.getElementById('gc215-filter-category'), personEl=document.getElementById('gc215-filter-person');
+    const period=periodEl?Number(periodEl.value||6):6;
+    const selected=el=>el?Array.from(el.selectedOptions||[]).map(o=>o.value).filter(v=>v!=='TODAS'):[];
+    const fill=(el,values)=>{if(!el)return;const keep=selected(el),all=keep.length===0;const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');el.innerHTML=['<option value="TODAS">TODAS</option>',...values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`)].join('');Array.from(el.options).forEach(o=>{o.selected=o.value==='TODAS'?all:keep.includes(o.value);});};
+    fill(catEl,[...new Set(despesas.map(d=>String(d.categoria||'Sem categoria')))].sort((a,b)=>a.localeCompare(b,'pt-BR')));
+    fill(personEl,[...new Set(despesas.map(d=>String(d.pessoa||'Sem pessoa')))].sort((a,b)=>a.localeCompare(b,'pt-BR')));
+    const cats=selected(catEl),people=selected(personEl),meses=period===0?[]:Array.from({length:period},(_,i)=>shift(hoje,-period+1+i));
+    const filtered=despesas.filter(d=>{const m=monthKey(d.dataRef||d.dataCompra||d.data),c=String(d.categoria||'Sem categoria'),p=String(d.pessoa||'Sem pessoa');return (!period||meses.includes(m))&&(!cats.length||cats.includes(c))&&(!people.length||people.includes(p));});
+    const keys=period?meses:[...new Set(filtered.map(d=>monthKey(d.dataRef||d.dataCompra||d.data)).filter(Boolean))].sort();
+    const serie=keys.map(m=>({m,v:filtered.filter(d=>monthKey(d.dataRef||d.dataCompra||d.data)===m).reduce((a,d)=>a+(typeof getValorAjustadoEmprestimo==='function'?getValorAjustadoEmprestimo(d):(Number(d.valor)||0)),0)}));
+    const total=serie.reduce((a,x)=>a+x.v,0),max=Math.max(1,...serie.map(x=>x.v));
     const moneyShort=v=>v>=10000?'R$'+(v/1000).toFixed(0)+'k':v>=1000?'R$'+(v/1000).toFixed(1).replace('.',',')+'k':v>0?'R$'+Math.round(v):'—';
-    host.innerHTML=serie.length?`<div class="gc215-bars">${serie.map(x=>`<div class="gc215-bar-col ${x.m===month?'current':''}" title="${label(x.m)}: ${money(x.v)}"><span class="gc215-bar-value">${moneyShort(x.v)}</span><span class="gc215-bar-track"><i class="gc215-bar-fill" style="height:${x.v?Math.max(5,x.v/max*100):3}%"></i></span><span class="gc215-bar-month">${label(x.m)}</span></div>`).join('')}</div>`:'<div class="gc215-empty">SEM LANÇAMENTOS PARA OS FILTROS SELECIONADOS</div>';
-    const totalEl=document.getElementById('gc215-total-periodo');if(totalEl)totalEl.textContent=money(total);
-    const catTotals={};filtered.forEach(d=>{const c=d.categoria||'Sem categoria';catTotals[c]=(catTotals[c]||0)+value(d);});
+    host.innerHTML=serie.length?`<div class="gc215-bars">${serie.map(x=>`<div class="gc215-bar-col ${x.m===shift(hoje,0)?'current':''}" title="${label(x.m)}: ${money(x.v)}"><span class="gc215-bar-value">${moneyShort(x.v)}</span><span class="gc215-bar-track"><i class="gc215-bar-fill" style="height:${x.v?Math.max(5,x.v/max*100):3}%"></i></span><span class="gc215-bar-month">${label(x.m)}</span></div>`).join('')}</div>`:'<div class="gc215-empty">SEM LANÇAMENTOS PARA OS FILTROS SELECIONADOS</div>';
+    const totalEl=document.getElementById('gc215-total-periodo'); if(totalEl)totalEl.textContent=money(total);
+    const catTotals={};filtered.forEach(d=>{const c=d.categoria||'Sem categoria';catTotals[c]=(catTotals[c]||0)+(typeof getValorAjustadoEmprestimo==='function'?getValorAjustadoEmprestimo(d):(Number(d.valor)||0));});
     const top=Object.entries(catTotals).sort((a,b)=>b[1]-a[1])[0],topName=document.getElementById('gc215-top-category'),topValue=document.getElementById('gc215-top-category-value'),avg=document.getElementById('gc215-average');
-    if(topName)topName.textContent=top?top[0]:'Sem lançamentos';if(topValue)topValue.textContent=top?money(top[1])+' no período':'—';if(avg)avg.textContent=money(total/Math.max(1,keys.length));
-    const note=document.querySelector('#gc215-insight-note span:last-child');if(note){if(!filtered.length)note.textContent='Não há lançamentos para a combinação de filtros selecionada.';else if(top)note.textContent=`${top[0]} concentra ${total?Math.round(top[1]/total*100):0}% dos gastos exibidos. Use esse dado como ponto de partida para revisar seu orçamento.`;else note.textContent='Seus indicadores estão atualizados com os lançamentos disponíveis.';}
+    if(topName)topName.textContent=top?top[0]:'Sem lançamentos'; if(topValue)topValue.textContent=top?money(top[1])+' no período':'—'; if(avg)avg.textContent=money(total/Math.max(1,keys.length));
+    const note=document.querySelector('#gc215-insight-note span:last-child'); if(note){if(!filtered.length)note.textContent='Não há lançamentos para a combinação de filtros selecionada.';else if(top)note.textContent=`${top[0]} concentra ${total?Math.round(top[1]/total*100):0}% dos gastos exibidos. Use esse dado como ponto de partida para revisar seu orçamento.`;else note.textContent='Seus indicadores estão atualizados com os lançamentos disponíveis.';}
   };
-  window.gc215AlternarFiltro=function(tipo,valor){const set=tipo==='categoria'?gc215CatsSel:gc215PeopleSel;if(set.has(valor))set.delete(valor);else set.add(valor);window.gc215RenderInteligencia();};
   window.gc215AbrirAnalise=function(){if(typeof abrirAjuste==='function')abrirAjuste();setTimeout(()=>{const c=document.getElementById('gc209-analise-card');if(c){c.classList.add('open');c.scrollIntoView({behavior:'smooth',block:'start'});if(typeof gc209RenderAnalise==='function')gc209RenderAnalise();}},180);};
   if(typeof window.atualizarSaldos==='function'){
     const original=window.atualizarSaldos;
