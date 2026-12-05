@@ -1216,7 +1216,23 @@
         }
         /* Fim do acabamento Diplomata. */
 
-</style>
+
+        /* 3.2.15 — Visão: rótulos maiores e linhas mais compactas, mantendo o seletor de período. */
+        #tela-dashboard .gc216-people-panel .dash-tab-btn { font-size:clamp(.88rem,3.4vw,1rem)!important; font-weight:950!important; letter-spacing:0!important; min-height:34px!important; padding:4px 5px!important; }
+        #tela-dashboard .tree-card { margin-bottom:1px!important; }
+        #tela-dashboard .tree-header { min-height:30px!important; padding:3px 8px!important; gap:6px!important; }
+        #tela-dashboard .tree-body { padding:0 4px 2px!important; }
+        #tela-dashboard .sub-tree-card { margin-top:1px!important; }
+        #tela-dashboard .sub-tree-header { min-height:25px!important; padding:2px 6px!important; }
+        #tela-dashboard .sub-tree-body { padding:0 3px!important; }
+        #tela-dashboard .sub-tree-body .t-row { padding:1px 3px!important; min-height:0!important; }
+        #tela-dashboard .sub-tree-body .t-desc strong { line-height:1.05!important; }
+        #tela-dashboard .sub-tree-body .t-desc span { line-height:1.05!important; margin-top:0!important; }
+        #tela-extrato #ext-cartoes-chips, #tela-calendario #cal-cartoes-chips { display:flex; flex-wrap:nowrap!important; gap:6px; overflow-x:auto; overflow-y:hidden; white-space:nowrap; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:2px 1px 6px; margin:2px 0 5px!important; }
+        #tela-extrato #ext-cartoes-chips::-webkit-scrollbar, #tela-calendario #cal-cartoes-chips::-webkit-scrollbar { display:none; }
+        #dash-filtro-global { min-height:38px!important; height:38px!important; padding:4px 10px!important; font-size:1.05rem!important; font-weight:950!important; letter-spacing:.02em; }
+
+    </style>
 <style>
 
 /* GestCard 3.1 Executive — organização real do Ajuste + densidade legível */
@@ -1301,6 +1317,16 @@
 #tela-extrato .gc323-extrato-acoes>button .material-icons-outlined{font-size:16px!important;line-height:1!important;flex:0 0 auto!important}
 #tela-extrato .gc323-extrato-acoes>button span:last-child{display:inline-block!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
 @media(max-width:360px){#tela-extrato .gc323-extrato-acoes{gap:5px!important}#tela-extrato .gc323-extrato-acoes>button{gap:3px!important;font-size:9px!important}}
+</style>
+
+<style id="gc-month-navigation-3218">
+.gc-month-control{display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:3px 0 10px!important}
+.gc-month-picker{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;min-height:44px}
+.gc-month-picker button{height:40px;border:1px solid color-mix(in srgb,var(--primary) 30%,var(--border));border-radius:12px;background:var(--surface);color:var(--primary);font-size:1.75rem;font-weight:800;line-height:1;cursor:pointer}
+.gc-month-picker strong{display:block;text-align:center;color:var(--primary);font-size:1.08rem;font-weight:950;letter-spacing:.035em;line-height:1.1}
+.gc-period-toggle{align-self:center;border:0;background:transparent;color:var(--primary);font-size:.69rem;font-weight:850;letter-spacing:.035em;padding:4px 9px;cursor:pointer}
+#tela-extrato .gc-month-control{margin:0 0 8px!important}
+#tela-dashboard .gc-month-control{margin:0 0 8px!important}
 </style>
 </head>
 <body>
@@ -1587,8 +1613,14 @@
 
         <!-- TELA 1: DASHBOARD -->
         <div id="tela-dashboard" class="tela" style="display: block;">
-            <div class="form-group">
-                <select id="dash-filtro-global" class="form-input up-text" style="font-weight: 900; color: var(--primary); border-color: var(--primary); font-size: 0.95rem; padding: 10px;" onchange="mudouFiltroDash()"></select>
+            <div class="gc-month-control" id="dash-month-control">
+                <div class="gc-month-picker">
+                    <button type="button" aria-label="Mês anterior" onclick="navegarMesFiltro('dash',-1)">‹</button>
+                    <strong id="dash-month-label">—</strong>
+                    <button type="button" aria-label="Próximo mês" onclick="navegarMesFiltro('dash',1)">›</button>
+                </div>
+                <button type="button" class="gc-period-toggle" onclick="abrirPeriodoFiltro('dash')">PERSONALIZAR PERÍODO</button>
+                <select id="dash-filtro-global" class="form-input up-text" style="display:none" onchange="mudouFiltroDash()"></select>
             </div>
             <div id="dash-custom-dates" class="date-custom-grid" style="display:none;">
                 <div><label>INÍCIO</label><input type="date" id="dash-dt-ini" onchange="atualizarSaldos()"></div>
@@ -1682,7 +1714,15 @@
         <div id="tela-extrato" class="tela" style="display: none;">
             <div class="card" style="padding: 10px;">
                 <div class="dash-tabs" style="margin-bottom: 8px;"><button class="dash-tab-btn active" id="ext-modo-tudo" onclick="mudarModoExtrato('tudo')">TUDO</button><button class="dash-tab-btn" id="ext-modo-compras" onclick="mudarModoExtrato('compras')">🛒 COMPRAS</button><button class="dash-tab-btn" id="ext-modo-receb" onclick="mudarModoExtrato('receb')">💰 RECEBIDOS</button></div>
-                <div class="form-group" style="margin-bottom: 8px;"><select id="extrato-filtro-global" class="form-input up-text" style="font-weight: 800; padding: 10px;" onchange="mudouFiltroExtrato()"></select></div>
+                <div class="gc-month-control gc-month-control-extrato" id="extrato-month-control">
+                    <div class="gc-month-picker">
+                        <button type="button" aria-label="Mês anterior" onclick="navegarMesFiltro('extrato',-1)">‹</button>
+                        <strong id="extrato-month-label">—</strong>
+                        <button type="button" aria-label="Próximo mês" onclick="navegarMesFiltro('extrato',1)">›</button>
+                    </div>
+                    <button type="button" class="gc-period-toggle" onclick="abrirPeriodoFiltro('extrato')">PERSONALIZAR PERÍODO</button>
+                    <select id="extrato-filtro-global" class="form-input up-text" style="display:none" onchange="mudouFiltroExtrato()"></select>
+                </div>
                 <div id="extrato-custom-dates" class="date-custom-grid" style="display:none;"><div><label>INÍCIO</label><input type="date" id="extrato-dt-ini" onchange="renderizarExtrato()"></div><div><label>FIM</label><input type="date" id="extrato-dt-fim" onchange="renderizarExtrato()"></div></div>
                 <div class="form-group" style="margin-bottom: 8px;"><select id="extrato-pessoa" class="form-input up-text" style="padding:10px; color: var(--primary); border-color: var(--primary);" onchange="renderizarExtrato()"></select></div>
                 <div class="form-group" style="margin-bottom: 8px;"><input type="search" id="extrato-busca" class="form-input" placeholder="🔍 Buscar descrição, pessoa, cartão ou valor..." oninput="renderizarExtrato()" style="padding:10px;"></div>
@@ -1966,7 +2006,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.12'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.2.18'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -2797,13 +2837,67 @@
         if (avisar) toast(msgs[motivo] || 'Sem acesso à nuvem.', 'erro');
     }
 
+    // Navegação mensal independente para Visão e Extrato. Mantém os selects
+    // originais como fonte do filtro, sem compartilhar estado entre as telas.
+    const gcMesFiltro = { dash: null, extrato: null };
+    function gcFormatarMesFiltro(ym) {
+        const [ano, mes] = ym.split('-').map(Number);
+        const nomes = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+        return `${nomes[mes-1]}/${String(ano).slice(-2)}`;
+    }
+    function gcMesYM(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}`; }
+    function gcDefinirMesFiltro(tipo, ym, executar=true) {
+        const id = tipo === 'dash' ? 'dash-filtro-global' : 'extrato-filtro-global';
+        const select = document.getElementById(id); if (!select) return;
+        gcMesFiltro[tipo] = ym;
+        let opt = Array.from(select.options).find(o => o.value === `MES:${ym}`);
+        if (!opt) { opt = document.createElement('option'); opt.value = `MES:${ym}`; opt.textContent = gcFormatarMesFiltro(ym); select.appendChild(opt); }
+        select.value = `MES:${ym}`;
+        const label = document.getElementById(tipo === 'dash' ? 'dash-month-label' : 'extrato-month-label');
+        if (label) label.textContent = gcFormatarMesFiltro(ym);
+        if (executar) { if (tipo === 'dash') mudouFiltroDash(); else mudouFiltroExtrato(); }
+    }
+    function navegarMesFiltro(tipo, deslocamento) {
+        let atual = gcMesFiltro[tipo];
+        if (!atual) { const hj = new Date(); atual = gcMesYM(new Date(hj.getFullYear(), hj.getMonth(), 1)); }
+        const [a,m] = atual.split('-').map(Number);
+        const proximo = new Date(a, m - 1 + deslocamento, 1);
+        gcDefinirMesFiltro(tipo, gcMesYM(proximo), true);
+    }
+    function abrirPeriodoFiltro(tipo) {
+        const id = tipo === 'dash' ? 'dash-filtro-global' : 'extrato-filtro-global';
+        const select = document.getElementById(id); if (!select) return;
+        select.value = 'PERSONALIZADO';
+        if (tipo === 'dash') mudouFiltroDash(); else mudouFiltroExtrato();
+    }
+
     /* ================= SELECTS GERAIS ================= */
     function montarFiltrosGlobais() {
-        let selectOptions = `<option value="MES_ATUAL">MÊS ATUAL</option><option value="MES_ANTERIOR">MÊS ANTERIOR</option><option value="MES_SEGUINTE">MÊS SEGUINTE</option><option value="ULTIMOS_3">ÚLTIMOS 3 MESES</option><option value="ANO_ATUAL">ESTE ANO</option><option value="TUDO">TUDO</option><option value="PERSONALIZADO">PERSONALIZADO...</option>`;
-        document.getElementById('dash-filtro-global').innerHTML = selectOptions; document.getElementById('extrato-filtro-global').innerHTML = selectOptions;
+        const agora = new Date();
+        // Visão: mostra o mês/ano real no seletor, sem os rótulos relativos
+        // "MÊS ATUAL", "MÊS ANTERIOR" ou "MÊS SEGUINTE". Os valores internos
+        // permanecem iguais para preservar os filtros e os cálculos existentes.
+        const rotuloMesVisao = (deslocamento) => {
+            const d = new Date(agora.getFullYear(), agora.getMonth() + deslocamento, 1);
+            const meses = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+            return `${meses[d.getMonth()]}/${String(d.getFullYear()).slice(-2)}`;
+        };
+        const opcoesVisao = `<option value="MES_ATUAL">${rotuloMesVisao(0)}</option><option value="MES_ANTERIOR">${rotuloMesVisao(-1)}</option><option value="MES_SEGUINTE">${rotuloMesVisao(1)}</option><option value="ULTIMOS_3">ÚLTIMOS 3 MESES</option><option value="ANO_ATUAL">ESTE ANO</option><option value="TUDO">TUDO</option><option value="PERSONALIZADO">PERSONALIZAR DATAS</option>`;
+        const rotuloMesExtrato = (deslocamento) => {
+            const d = new Date(agora.getFullYear(), agora.getMonth() + deslocamento, 1);
+            const meses = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+            return `${meses[d.getMonth()]}/${String(d.getFullYear()).slice(-2)}`;
+        };
+        const opcoesExtrato = `<option value="MES_ATUAL">${rotuloMesExtrato(0)}</option><option value="MES_ANTERIOR">${rotuloMesExtrato(-1)}</option><option value="MES_SEGUINTE">${rotuloMesExtrato(1)}</option><option value="ULTIMOS_3">ÚLTIMOS 3 MESES</option><option value="ANO_ATUAL">ESTE ANO</option><option value="TUDO">TUDO</option><option value="PERSONALIZADO">PERSONALIZAR DATAS</option>`;
+        document.getElementById('dash-filtro-global').innerHTML = opcoesVisao;
+        document.getElementById('extrato-filtro-global').innerHTML = opcoesExtrato;
         const periodoPadrao = new Date().getDate() <= 10 ? 'MES_ANTERIOR' : 'MES_ATUAL'; // até o dia 10 o foco ainda é o mês que fechou; é só escolher o mês atual se quiser
         document.getElementById('dash-filtro-global').value = periodoPadrao; document.getElementById('extrato-filtro-global').value = periodoPadrao;
-        let hj = new Date(); document.getElementById('cal-seletor-mes').value = `${hj.getFullYear()}-${String(hj.getMonth()+1).padStart(2,'0')}`;
+        let hj = new Date();
+        const mesInicial = new Date(hj.getFullYear(), hj.getMonth() + (periodoPadrao === 'MES_ANTERIOR' ? -1 : 0), 1);
+        const ymInicial = gcMesYM(mesInicial);
+        gcDefinirMesFiltro('dash', ymInicial, false); gcDefinirMesFiltro('extrato', ymInicial, false);
+        document.getElementById('cal-seletor-mes').value = `${hj.getFullYear()}-${String(hj.getMonth()+1).padStart(2,'0')}`;
     }
 
     function carregarSelectsGerais() {
@@ -2829,12 +2923,18 @@
         cAtivos.forEach(c => { let n = c.nome||c; cSelect += `<option value="${n}">${n}</option>`; });
         document.getElementById('cartao').innerHTML = cSelect; document.getElementById('edit-cartao').innerHTML = cSelect;
         
-        let chipsHtml = '';
+        let chipsHtmlExt = '', chipsHtmlCal = '';
         cAtivos.forEach(c => {
-            let n = c.nome||c; let act = cartoesSelCal.includes(n) || cartoesSelCal.length === 0 ? 'active' : '';
-            chipsHtml += `<div class="chip-filtro ${act}" onclick="toggleChip('${n}')">${n}</div>`;
+            let n = c.nome||c;
+            let actExt = cartoesSelExt.includes(n) || cartoesSelExt.length === 0 ? 'active' : '';
+            let actCal = cartoesSelCal.includes(n) || cartoesSelCal.length === 0 ? 'active' : '';
+            chipsHtmlExt += `<div class="chip-filtro ${actExt}" onclick="toggleChip('${n}')">${n}</div>`;
+            chipsHtmlCal += `<div class="chip-filtro ${actCal}" onclick="toggleChipCal('${n}')">${n}</div>`;
         });
-        document.getElementById('cal-cartoes-chips').innerHTML = chipsHtml; document.getElementById('ext-cartoes-chips').innerHTML = chipsHtml;
+        const chipsExtrato = document.getElementById('ext-cartoes-chips');
+        const chipsCalendario = document.getElementById('cal-cartoes-chips');
+        if (chipsExtrato) chipsExtrato.innerHTML = chipsHtmlExt;
+        if (chipsCalendario) chipsCalendario.innerHTML = chipsHtmlCal;
 
         // Categorias
         let catSelect = `<option value="" disabled selected>SELECIONE...</option>`;
@@ -2847,13 +2947,16 @@
     }
 
     function toggleChip(nome) {
-        if(document.getElementById('tela-calendario').style.display === 'block') {
-            if(cartoesSelCal.includes(nome)) cartoesSelCal = cartoesSelCal.filter(n => n !== nome); else cartoesSelCal.push(nome);
-            carregarSelectsGerais(); renderizarCalendario();
-        } else {
-            if(cartoesSelExt.includes(nome)) cartoesSelExt = cartoesSelExt.filter(n => n !== nome); else cartoesSelExt.push(nome);
-            carregarSelectsGerais(); renderizarExtrato();
-        }
+        if(cartoesSelExt.includes(nome)) cartoesSelExt = cartoesSelExt.filter(n => n !== nome);
+        else cartoesSelExt.push(nome);
+        carregarSelectsGerais();
+        renderizarExtrato();
+    }
+    function toggleChipCal(nome) {
+        if(cartoesSelCal.includes(nome)) cartoesSelCal = cartoesSelCal.filter(n => n !== nome);
+        else cartoesSelCal.push(nome);
+        carregarSelectsGerais();
+        renderizarCalendario();
     }
 
     function mudarTela(id, titulo) {
@@ -2877,6 +2980,8 @@
         let val = document.getElementById(idSelect).value;
         let hj = new Date(); let y = hj.getFullYear(); let m = hj.getMonth() + 1; let pad = n => String(n).padStart(2,'0');
         if (val === 'TUDO') return null;
+        const mesLivre = /^MES:(\d{4})-(\d{2})$/.exec(val);
+        if (mesLivre) { const ano = Number(mesLivre[1]), mes = Number(mesLivre[2]); const ultimoDia = new Date(ano, mes, 0).getDate(); return { ini: `${mesLivre[1]}-${mesLivre[2]}-01`, fim: `${mesLivre[1]}-${mesLivre[2]}-${String(ultimoDia).padStart(2,'0')}` }; }
         if (val === 'PERSONALIZADO') {
             let i = document.getElementById(idIni).value; let f = document.getElementById(idFim).value;
             if(i && !f) f = i; if(!i && f) i = f;
