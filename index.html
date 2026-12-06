@@ -1328,6 +1328,14 @@
 #tela-extrato .gc-month-control{margin:0 0 8px!important}
 #tela-dashboard .gc-month-control{margin:0 0 8px!important}
 </style>
+
+<style id="gc-central-filter-and-visao-labels-32319">
+#tela-dashboard .gc216-people-panel .dash-tab-btn{font-size:clamp(.92rem,3.8vw,1.08rem)!important;font-weight:950!important;text-transform:uppercase!important;letter-spacing:.015em!important;min-height:38px!important;padding:6px 5px!important;line-height:1.05!important}
+#tela-analises .gc-month-control{margin:0 0 10px!important}
+#tela-analises .gc-month-control .gc-month-picker{min-height:44px}
+#tela-analises .gc-month-control .gc-period-toggle{font-size:.72rem}
+#tela-analises .date-custom-grid{margin:0 0 10px}
+</style>
 </head>
 <body>
 
@@ -1643,13 +1651,26 @@
 
         <!-- TELA 2: CENTRAL DE INTELIGÊNCIA — módulo novo, somente leitura -->
         <div id="tela-analises" class="tela" style="display:none;">
+            <div class="gc-month-control" id="analises-month-control">
+                <div class="gc-month-picker">
+                    <button type="button" aria-label="Mês anterior" onclick="navegarMesFiltro('analises',-1)">‹</button>
+                    <strong id="analises-month-label">—</strong>
+                    <button type="button" aria-label="Próximo mês" onclick="navegarMesFiltro('analises',1)">›</button>
+                </div>
+                <button type="button" class="gc-period-toggle" onclick="abrirPeriodoFiltro('analises')">PERSONALIZAR PERÍODO</button>
+                <select id="analises-filtro-global" class="form-input up-text" style="display:none" onchange="mudouFiltroAnalises()"></select>
+            </div>
+            <div id="analises-custom-dates" class="date-custom-grid" style="display:none;">
+                <div><label>INÍCIO</label><input type="date" id="analises-dt-ini" onchange="mudouFiltroAnalises()"></div>
+                <div><label>FIM</label><input type="date" id="analises-dt-fim" onchange="mudouFiltroAnalises()"></div>
+            </div>
             <section class="gc215-intelligence" id="gc215-intelligence" aria-label="Gestão em tempo real — Central de Inteligência">
                 <div class="gc215-intel-head">
                     <div><span class="gc215-eyebrow">GESTÃO EM TEMPO REAL</span><h3>Seu dinheiro, em perspectiva</h3><p>Uma leitura dos lançamentos, ajustável pelos filtros.</p></div>
                     <div class="gc215-head-actions"><button type="button" class="gc215-visibility-btn" id="gc215-toggle" onclick="gc215AlternarVisibilidade()" aria-label="Ocultar gestão em tempo real" title="Ocultar gestão em tempo real"><span class="material-icons-outlined" aria-hidden="true">visibility_off</span></button><button type="button" class="gc215-open-analysis" onclick="gc215AbrirAnalise()" aria-label="Abrir análise financeira"><span class="material-icons-outlined">query_stats</span></button></div>
                 </div>
                 <div id="gc215-intel-content">
-                  <div class="gc215-filters"><label>PERÍODO<select id="gc215-filter-period" onchange="gc215RenderInteligencia()"><option value="3">3 MESES</option><option value="6" selected>6 MESES</option><option value="12">12 MESES</option><option value="0">TODO O HISTÓRICO</option></select></label><label>CATEGORIA<select id="gc215-filter-category" multiple size="2" aria-label="Selecionar várias categorias" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label><label>PESSOA<select id="gc215-filter-person" multiple size="2" aria-label="Selecionar várias pessoas" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label></div>
+                  <div class="gc215-filters"><label>CATEGORIA<select id="gc215-filter-category" multiple size="2" aria-label="Selecionar várias categorias" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label><label>PESSOA<select id="gc215-filter-person" multiple size="2" aria-label="Selecionar várias pessoas" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label></div>
                   <div class="gc215-chart-shell"><div class="gc215-chart-meta"><span>EVOLUÇÃO DAS COMPRAS</span><strong id="gc215-total-periodo">R$ 0,00</strong></div><div id="gc215-chart" class="gc215-chart" aria-live="polite"></div></div>
                   <div class="gc215-intel-bottom"><div><span class="gc215-mini-label">MAIOR CATEGORIA</span><strong id="gc215-top-category">Aguardando dados</strong><small id="gc215-top-category-value">—</small></div><div class="gc215-mini-separator"></div><div><span class="gc215-mini-label">MÉDIA MENSAL</span><strong id="gc215-average">R$ 0,00</strong><small>no período exibido</small></div></div>
                   <div id="gc215-insight-note" class="gc215-insight-note"><span class="material-icons-outlined">lightbulb</span><span>Os indicadores serão atualizados conforme seus lançamentos.</span></div>
@@ -1659,7 +1680,7 @@
                 <div class="gc30-kicker">GESTCARD 3.0 TURBO · INTELIGÊNCIA FINANCEIRA</div>
                 <h3>Entenda seus números. Decida melhor.</h3>
                 <p>Leitura consolidada dos lançamentos e recebimentos existentes. Nenhum dado é gravado ou alterado aqui.</p>
-                <div class="gc30-filter"><label for="gc30-periodo">PERÍODO DE ANÁLISE</label><select id="gc30-periodo" class="form-input" onchange="gc30RenderAnalises()"><option value="3">Últimos 3 meses</option><option value="6" selected>Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="0">Todo o histórico</option></select></div>
+                
             </section>
             <div class="gc30-kpis">
                 <article class="gc30-kpi"><span>LANÇADO NO PERÍODO</span><strong id="gc30-lancado">R$ 0,00</strong><small id="gc30-lancado-sub">—</small></article>
@@ -2006,7 +2027,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.18'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.2.19'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -2837,9 +2858,9 @@
         if (avisar) toast(msgs[motivo] || 'Sem acesso à nuvem.', 'erro');
     }
 
-    // Navegação mensal independente para Visão e Extrato. Mantém os selects
+    // Navegação mensal independente para Visão, Extrato e Central. Mantém os selects
     // originais como fonte do filtro, sem compartilhar estado entre as telas.
-    const gcMesFiltro = { dash: null, extrato: null };
+    const gcMesFiltro = { dash: null, extrato: null, analises: null };
     function gcFormatarMesFiltro(ym) {
         const [ano, mes] = ym.split('-').map(Number);
         const nomes = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
@@ -2847,15 +2868,16 @@
     }
     function gcMesYM(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}`; }
     function gcDefinirMesFiltro(tipo, ym, executar=true) {
-        const id = tipo === 'dash' ? 'dash-filtro-global' : 'extrato-filtro-global';
-        const select = document.getElementById(id); if (!select) return;
+        const ids = { dash: 'dash-filtro-global', extrato: 'extrato-filtro-global', analises: 'analises-filtro-global' };
+        const id = ids[tipo]; const select = id && document.getElementById(id); if (!select) return;
         gcMesFiltro[tipo] = ym;
         let opt = Array.from(select.options).find(o => o.value === `MES:${ym}`);
         if (!opt) { opt = document.createElement('option'); opt.value = `MES:${ym}`; opt.textContent = gcFormatarMesFiltro(ym); select.appendChild(opt); }
         select.value = `MES:${ym}`;
-        const label = document.getElementById(tipo === 'dash' ? 'dash-month-label' : 'extrato-month-label');
+        const labels = { dash: 'dash-month-label', extrato: 'extrato-month-label', analises: 'analises-month-label' };
+        const label = document.getElementById(labels[tipo]);
         if (label) label.textContent = gcFormatarMesFiltro(ym);
-        if (executar) { if (tipo === 'dash') mudouFiltroDash(); else mudouFiltroExtrato(); }
+        if (executar) { if (tipo === 'dash') mudouFiltroDash(); else if (tipo === 'extrato') mudouFiltroExtrato(); else mudouFiltroAnalises(); }
     }
     function navegarMesFiltro(tipo, deslocamento) {
         let atual = gcMesFiltro[tipo];
@@ -2865,10 +2887,10 @@
         gcDefinirMesFiltro(tipo, gcMesYM(proximo), true);
     }
     function abrirPeriodoFiltro(tipo) {
-        const id = tipo === 'dash' ? 'dash-filtro-global' : 'extrato-filtro-global';
-        const select = document.getElementById(id); if (!select) return;
+        const ids = { dash: 'dash-filtro-global', extrato: 'extrato-filtro-global', analises: 'analises-filtro-global' };
+        const id = ids[tipo]; const select = id && document.getElementById(id); if (!select) return;
         select.value = 'PERSONALIZADO';
-        if (tipo === 'dash') mudouFiltroDash(); else mudouFiltroExtrato();
+        if (tipo === 'dash') mudouFiltroDash(); else if (tipo === 'extrato') mudouFiltroExtrato(); else mudouFiltroAnalises();
     }
 
     /* ================= SELECTS GERAIS ================= */
@@ -2891,12 +2913,13 @@
         const opcoesExtrato = `<option value="MES_ATUAL">${rotuloMesExtrato(0)}</option><option value="MES_ANTERIOR">${rotuloMesExtrato(-1)}</option><option value="MES_SEGUINTE">${rotuloMesExtrato(1)}</option><option value="ULTIMOS_3">ÚLTIMOS 3 MESES</option><option value="ANO_ATUAL">ESTE ANO</option><option value="TUDO">TUDO</option><option value="PERSONALIZADO">PERSONALIZAR DATAS</option>`;
         document.getElementById('dash-filtro-global').innerHTML = opcoesVisao;
         document.getElementById('extrato-filtro-global').innerHTML = opcoesExtrato;
+        document.getElementById('analises-filtro-global').innerHTML = opcoesVisao;
         const periodoPadrao = new Date().getDate() <= 10 ? 'MES_ANTERIOR' : 'MES_ATUAL'; // até o dia 10 o foco ainda é o mês que fechou; é só escolher o mês atual se quiser
-        document.getElementById('dash-filtro-global').value = periodoPadrao; document.getElementById('extrato-filtro-global').value = periodoPadrao;
+        document.getElementById('dash-filtro-global').value = periodoPadrao; document.getElementById('extrato-filtro-global').value = periodoPadrao; document.getElementById('analises-filtro-global').value = periodoPadrao;
         let hj = new Date();
         const mesInicial = new Date(hj.getFullYear(), hj.getMonth() + (periodoPadrao === 'MES_ANTERIOR' ? -1 : 0), 1);
         const ymInicial = gcMesYM(mesInicial);
-        gcDefinirMesFiltro('dash', ymInicial, false); gcDefinirMesFiltro('extrato', ymInicial, false);
+        gcDefinirMesFiltro('dash', ymInicial, false); gcDefinirMesFiltro('extrato', ymInicial, false); gcDefinirMesFiltro('analises', ymInicial, false);
         document.getElementById('cal-seletor-mes').value = `${hj.getFullYear()}-${String(hj.getMonth()+1).padStart(2,'0')}`;
     }
 
@@ -2969,7 +2992,7 @@
         document.getElementById('btn-ajuste').classList.toggle('ativo', id === 'config');
         
         if(id === 'dashboard') atualizarSaldos();
-        if(id === 'analises') gc30RenderAnalises();
+        if(id === 'analises') { gc30RenderAnalises(); if (typeof window.gc215RenderInteligencia === 'function') window.gc215RenderInteligencia(); }
         if(id === 'calendario') renderizarCalendario();
         if(id === 'extrato') renderizarExtrato();
         if(id === 'config') { renderizarListaParcelamentos(); renderizarListaTransferencia(); carregarAjusteForm(); carregarPerfilForm(); carregarSnapshotsLista(); atualizarCardVersao(); if (ehAdminEfetivo()) carregarConfigAdmin(); atualizarStatusBackup(); atualizarStatusDados(); }
@@ -3108,6 +3131,13 @@
     }
 
     function mudouFiltroDash() { document.getElementById('dash-custom-dates').style.display = document.getElementById('dash-filtro-global').value === 'PERSONALIZADO' ? 'grid' : 'none'; atualizarSaldos(); }
+    function mudouFiltroAnalises() {
+        const select = document.getElementById('analises-filtro-global');
+        const custom = document.getElementById('analises-custom-dates');
+        if (custom && select) custom.style.display = select.value === 'PERSONALIZADO' ? 'grid' : 'none';
+        if (typeof gc30RenderAnalises === 'function') gc30RenderAnalises();
+        if (typeof window.gc215RenderInteligencia === 'function') window.gc215RenderInteligencia();
+    }
     
     function atualizarSaldos() {
         let range = getFiltroRange('dash-filtro-global', 'dash-dt-ini', 'dash-dt-fim');
@@ -4685,17 +4715,19 @@
     function gc30ValorDesp(d){ try { return Number(typeof getValorAjustadoEmprestimo==='function' ? getValorAjustadoEmprestimo(d) : d.valor)||0; } catch(e){ return Number(d.valor)||0; } }
     function gc30RenderAnalises(){
         if(!currentUser || !db) return;
-        const meses=Number(document.getElementById('gc30-periodo')?.value||6), hoje=new Date(), atual=hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0');
+        const hoje=new Date(), atual=hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0');
+        const range=getFiltroRange('analises-filtro-global','analises-dt-ini','analises-dt-fim');
         const despesas=Array.isArray(db.despesas)?db.despesas:[], pagamentos=Array.isArray(db.pagamentos)?db.pagamentos:[];
-        const inicio=meses?gc30AddMes(atual,-meses+1):null;
-        const ds=despesas.filter(d=>{const k=gc30MesKey(d.dataRef||d.dataCompra);return k&&(!inicio||k>=inicio)&&k<=atual;});
-        const ps=pagamentos.filter(p=>{const k=gc30MesKey(p.dataRef||p.data);return k&&(!inicio||k>=inicio)&&k<=atual;});
+        const ds=despesas.filter(d=>gc30MesKey(d.dataRef||d.dataCompra)&&dentroDoPeriodo(d,range));
+        const ps=pagamentos.filter(p=>gc30MesKey(p.dataRef||p.data)&&dentroDoPeriodo(p,range));
         const totalD=ds.reduce((a,d)=>a+gc30ValorDesp(d),0), totalP=ps.reduce((a,p)=>a+(Number(p.valor)||0),0);
         const geralD=despesas.reduce((a,d)=>a+gc30ValorDesp(d),0), geralP=pagamentos.reduce((a,p)=>a+(Number(p.valor)||0),0), aberto=geralD-geralP;
         const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
         put('gc30-lancado',gc30BRL(totalD)); put('gc30-recebido',gc30BRL(totalP)); put('gc30-aberto',gc30BRL(aberto)); put('gc30-indice',(totalD>0?Math.min(999,totalP/totalD*100):0).toFixed(1).replace('.',',')+'%');
         put('gc30-lancado-sub',ds.length+' lançamento(s)'); put('gc30-recebido-sub',ps.length+' recebimento(s)'); put('gc30-indice-sub',totalP>totalD?'Recebimentos incluem saldo anterior':'Recebido ÷ lançado no período');
-        const chaves=[]; if(meses){for(let i=meses-1;i>=0;i--)chaves.push(gc30AddMes(atual,-i));}else{const all=[...despesas.map(d=>gc30MesKey(d.dataRef||d.dataCompra)),...pagamentos.map(p=>gc30MesKey(p.dataRef||p.data))].filter(Boolean).sort();const first=all[0]||atual;let k=first;while(k<=atual&&chaves.length<24){chaves.push(k);k=gc30AddMes(k,1);}}
+        const chaves=[];
+        if(range){let k=String(range.ini||'').slice(0,7), fim=String(range.fim||'').slice(0,7);if(k&&fim){while(k<=fim&&chaves.length<120){chaves.push(k);k=gc30AddMes(k,1);}}}
+        else{const all=[...despesas.map(d=>gc30MesKey(d.dataRef||d.dataCompra)),...pagamentos.map(p=>gc30MesKey(p.dataRef||p.data))].filter(Boolean).sort();const first=all[0]||atual;let k=first;while(k<=atual&&chaves.length<120){chaves.push(k);k=gc30AddMes(k,1);}}
         const serie=chaves.map(k=>({k,d:ds.filter(x=>gc30MesKey(x.dataRef||x.dataCompra)===k).reduce((a,x)=>a+gc30ValorDesp(x),0),p:ps.filter(x=>gc30MesKey(x.dataRef||x.data)===k).reduce((a,x)=>a+(Number(x.valor)||0),0)}));
         const max=Math.max(1,...serie.flatMap(x=>[x.d,x.p]));
         const bars=serie.map(x=>`<div class="gc30-month"><div class="gc30-columns"><i class="gc30-bar" style="height:${Math.max(2,x.d/max*100)}%" title="Lançado ${gc30BRL(x.d)}"></i><i class="gc30-bar receb" style="height:${Math.max(2,x.p/max*100)}%" title="Recebido ${gc30BRL(x.p)}"></i></div><b>${gc30Label(x.k)}</b><small>${gc30BRL(x.d)}</small></div>`).join('');
@@ -5251,15 +5283,17 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
   window.gc215RenderInteligencia=function(){
     const host=document.getElementById('gc215-chart'); if(!host || typeof db==='undefined' || !db) return;
     let despesas=[]; try{despesas=typeof obterDespesasPermitidas==='function'?obterDespesasPermitidas():(db.despesas||[]);}catch(e){despesas=db.despesas||[];}
-    const hoje=new Date(), periodEl=document.getElementById('gc215-filter-period'), catEl=document.getElementById('gc215-filter-category'), personEl=document.getElementById('gc215-filter-person');
-    const period=periodEl?Number(periodEl.value||6):6;
+    const hoje=new Date(), catEl=document.getElementById('gc215-filter-category'), personEl=document.getElementById('gc215-filter-person');
+    const range=typeof getFiltroRange==='function'?getFiltroRange('analises-filtro-global','analises-dt-ini','analises-dt-fim'):null;
     const selected=el=>el?Array.from(el.selectedOptions||[]).map(o=>o.value).filter(v=>v!=='TODAS'):[];
     const fill=(el,values)=>{if(!el)return;const keep=selected(el),all=keep.length===0;const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');el.innerHTML=['<option value="TODAS">TODAS</option>',...values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`)].join('');Array.from(el.options).forEach(o=>{o.selected=o.value==='TODAS'?all:keep.includes(o.value);});};
     fill(catEl,[...new Set(despesas.map(d=>String(d.categoria||'Sem categoria')))].sort((a,b)=>a.localeCompare(b,'pt-BR')));
     fill(personEl,[...new Set(despesas.map(d=>String(d.pessoa||'Sem pessoa')))].sort((a,b)=>a.localeCompare(b,'pt-BR')));
-    const cats=selected(catEl),people=selected(personEl),meses=period===0?[]:Array.from({length:period},(_,i)=>shift(hoje,-period+1+i));
-    const filtered=despesas.filter(d=>{const m=monthKey(d.dataRef||d.dataCompra||d.data),c=String(d.categoria||'Sem categoria'),p=String(d.pessoa||'Sem pessoa');return (!period||meses.includes(m))&&(!cats.length||cats.includes(c))&&(!people.length||people.includes(p));});
-    const keys=period?meses:[...new Set(filtered.map(d=>monthKey(d.dataRef||d.dataCompra||d.data)).filter(Boolean))].sort();
+    const cats=selected(catEl),people=selected(personEl);
+    const filtered=despesas.filter(d=>{const m=monthKey(d.dataRef||d.dataCompra||d.data),c=String(d.categoria||'Sem categoria'),p=String(d.pessoa||'Sem pessoa');return (!range||dentroDoPeriodo(d,range))&&(!cats.length||cats.includes(c))&&(!people.length||people.includes(p));});
+    let keys=[];
+    if(range){let k=String(range.ini||'').slice(0,7),fim=String(range.fim||'').slice(0,7);if(k&&fim){while(k<=fim&&keys.length<120){keys.push(k);k=shift(new Date(Number(k.slice(0,4)),Number(k.slice(5,7))-1,1),1);}}}
+    else keys=[...new Set(filtered.map(d=>monthKey(d.dataRef||d.dataCompra||d.data)).filter(Boolean))].sort();
     const serie=keys.map(m=>({m,v:filtered.filter(d=>monthKey(d.dataRef||d.dataCompra||d.data)===m).reduce((a,d)=>a+(typeof getValorAjustadoEmprestimo==='function'?getValorAjustadoEmprestimo(d):(Number(d.valor)||0)),0)}));
     const total=serie.reduce((a,x)=>a+x.v,0),max=Math.max(1,...serie.map(x=>x.v));
     const moneyShort=v=>v>=10000?'R$'+(v/1000).toFixed(0)+'k':v>=1000?'R$'+(v/1000).toFixed(1).replace('.',',')+'k':v>0?'R$'+Math.round(v):'—';
