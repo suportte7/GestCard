@@ -1023,6 +1023,10 @@
         .t-desc strong { font-size:.78rem!important;line-height:1.25; }
         .t-desc span { font-size:.63rem!important;line-height:1.3; }
         .t-val { font-size:.82rem!important;font-weight:900!important;white-space:nowrap; }
+        .gc215-filters { position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px; }
+        .gc215-filters label { min-width:0;display:flex;flex-direction:column;gap:4px;color:var(--text-light);font-size:.58rem;font-weight:900;letter-spacing:.06em; }
+        .gc215-filters select { width:100%;min-width:0;min-height:54px;padding:5px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:.68rem;letter-spacing:normal; }
+        @media(max-width:390px){.gc215-filters{gap:5px}.gc215-filters select{font-size:.61rem;padding:4px;}}
         .gc215-intelligence { position:relative;overflow:hidden;margin:0 0 14px;padding:17px;border-radius:24px;border:1px solid color-mix(in srgb,var(--primary) 25%,var(--border));background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 96%,var(--primary)),var(--surface) 55%,color-mix(in srgb,var(--surface) 88%,#0b1220));box-shadow:0 18px 38px rgba(0,0,0,.17); }
         .gc215-intelligence:before { content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-95px;top:-125px;background:color-mix(in srgb,var(--primary) 15%,transparent);filter:blur(2px);pointer-events:none; }
         .gc215-intel-head { position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px; }
@@ -1651,26 +1655,21 @@
 
         <!-- TELA 2: CENTRAL DE INTELIGÊNCIA — módulo novo, somente leitura -->
         <div id="tela-analises" class="tela" style="display:none;">
-            <div class="gc-month-control" id="analises-month-control">
-                <div class="gc-month-picker">
-                    <button type="button" aria-label="Mês anterior" onclick="navegarMesFiltro('analises',-1)">‹</button>
-                    <strong id="analises-month-label">—</strong>
-                    <button type="button" aria-label="Próximo mês" onclick="navegarMesFiltro('analises',1)">›</button>
-                </div>
-                <button type="button" class="gc-period-toggle" onclick="abrirPeriodoFiltro('analises')">PERSONALIZAR PERÍODO</button>
-                <select id="analises-filtro-global" class="form-input up-text" style="display:none" onchange="mudouFiltroAnalises()"></select>
-            </div>
-            <div id="analises-custom-dates" class="date-custom-grid" style="display:none;">
-                <div><label>INÍCIO</label><input type="date" id="analises-dt-ini" onchange="mudouFiltroAnalises()"></div>
-                <div><label>FIM</label><input type="date" id="analises-dt-fim" onchange="mudouFiltroAnalises()"></div>
-            </div>
+            <!-- A Central de Inteligência permanece sem seletor de período visível.
+                 O select oculto é mantido por compatibilidade com os painéis existentes. -->
+            <select id="analises-filtro-global" class="form-input up-text" style="display:none" onchange="mudouFiltroAnalises()"></select>
+            <div id="analises-custom-dates" style="display:none"><input type="date" id="analises-dt-ini"><input type="date" id="analises-dt-fim"></div>
             <section class="gc215-intelligence" id="gc215-intelligence" aria-label="Gestão em tempo real — Central de Inteligência">
                 <div class="gc215-intel-head">
                     <div><span class="gc215-eyebrow">GESTÃO EM TEMPO REAL</span><h3>Seu dinheiro, em perspectiva</h3><p>Uma leitura dos lançamentos, ajustável pelos filtros.</p></div>
                     <div class="gc215-head-actions"><button type="button" class="gc215-visibility-btn" id="gc215-toggle" onclick="gc215AlternarVisibilidade()" aria-label="Ocultar gestão em tempo real" title="Ocultar gestão em tempo real"><span class="material-icons-outlined" aria-hidden="true">visibility_off</span></button><button type="button" class="gc215-open-analysis" onclick="gc215AbrirAnalise()" aria-label="Abrir análise financeira"><span class="material-icons-outlined">query_stats</span></button></div>
                 </div>
                 <div id="gc215-intel-content">
-                  <div class="gc215-filters"><label>CATEGORIA<select id="gc215-filter-category" multiple size="2" aria-label="Selecionar várias categorias" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label><label>PESSOA<select id="gc215-filter-person" multiple size="2" aria-label="Selecionar várias pessoas" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label></div>
+                  <div class="gc215-filters" aria-label="Filtros da Gestão em Tempo Real">
+                    <label>CARTÃO<select id="gc215-filter-card" multiple size="2" aria-label="Selecionar vários cartões" onchange="gc215RenderInteligencia()"><option value="TODOS">TODOS</option></select></label>
+                    <label>PESSOA<select id="gc215-filter-person" multiple size="2" aria-label="Selecionar várias pessoas" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label>
+                    <label>CATEGORIA<select id="gc215-filter-category" multiple size="2" aria-label="Selecionar várias categorias" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label>
+                  </div>
                   <div class="gc215-chart-shell"><div class="gc215-chart-meta"><span>EVOLUÇÃO DAS COMPRAS</span><strong id="gc215-total-periodo">R$ 0,00</strong></div><div id="gc215-chart" class="gc215-chart" aria-live="polite"></div></div>
                   <div class="gc215-intel-bottom"><div><span class="gc215-mini-label">MAIOR CATEGORIA</span><strong id="gc215-top-category">Aguardando dados</strong><small id="gc215-top-category-value">—</small></div><div class="gc215-mini-separator"></div><div><span class="gc215-mini-label">MÉDIA MENSAL</span><strong id="gc215-average">R$ 0,00</strong><small>no período exibido</small></div></div>
                   <div id="gc215-insight-note" class="gc215-insight-note"><span class="material-icons-outlined">lightbulb</span><span>Os indicadores serão atualizados conforme seus lançamentos.</span></div>
@@ -2027,7 +2026,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.19'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.2.20'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -2915,11 +2914,11 @@
         document.getElementById('extrato-filtro-global').innerHTML = opcoesExtrato;
         document.getElementById('analises-filtro-global').innerHTML = opcoesVisao;
         const periodoPadrao = new Date().getDate() <= 10 ? 'MES_ANTERIOR' : 'MES_ATUAL'; // até o dia 10 o foco ainda é o mês que fechou; é só escolher o mês atual se quiser
-        document.getElementById('dash-filtro-global').value = periodoPadrao; document.getElementById('extrato-filtro-global').value = periodoPadrao; document.getElementById('analises-filtro-global').value = periodoPadrao;
+        document.getElementById('dash-filtro-global').value = periodoPadrao; document.getElementById('extrato-filtro-global').value = periodoPadrao; document.getElementById('analises-filtro-global').value = 'TUDO';
         let hj = new Date();
         const mesInicial = new Date(hj.getFullYear(), hj.getMonth() + (periodoPadrao === 'MES_ANTERIOR' ? -1 : 0), 1);
         const ymInicial = gcMesYM(mesInicial);
-        gcDefinirMesFiltro('dash', ymInicial, false); gcDefinirMesFiltro('extrato', ymInicial, false); gcDefinirMesFiltro('analises', ymInicial, false);
+        gcDefinirMesFiltro('dash', ymInicial, false); gcDefinirMesFiltro('extrato', ymInicial, false); // Central sem filtro mensal visível: histórico completo por padrão.
         document.getElementById('cal-seletor-mes').value = `${hj.getFullYear()}-${String(hj.getMonth()+1).padStart(2,'0')}`;
     }
 
@@ -5283,17 +5282,15 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
   window.gc215RenderInteligencia=function(){
     const host=document.getElementById('gc215-chart'); if(!host || typeof db==='undefined' || !db) return;
     let despesas=[]; try{despesas=typeof obterDespesasPermitidas==='function'?obterDespesasPermitidas():(db.despesas||[]);}catch(e){despesas=db.despesas||[];}
-    const hoje=new Date(), catEl=document.getElementById('gc215-filter-category'), personEl=document.getElementById('gc215-filter-person');
-    const range=typeof getFiltroRange==='function'?getFiltroRange('analises-filtro-global','analises-dt-ini','analises-dt-fim'):null;
-    const selected=el=>el?Array.from(el.selectedOptions||[]).map(o=>o.value).filter(v=>v!=='TODAS'):[];
+    const hoje=new Date(), catEl=document.getElementById('gc215-filter-category'), personEl=document.getElementById('gc215-filter-person'), cardEl=document.getElementById('gc215-filter-card');
+    const selected=el=>el?Array.from(el.selectedOptions||[]).map(o=>o.value).filter(v=>v!=='TODAS'&&v!=='TODOS'):[];
     const fill=(el,values)=>{if(!el)return;const keep=selected(el),all=keep.length===0;const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');el.innerHTML=['<option value="TODAS">TODAS</option>',...values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`)].join('');Array.from(el.options).forEach(o=>{o.selected=o.value==='TODAS'?all:keep.includes(o.value);});};
-    fill(catEl,[...new Set(despesas.map(d=>String(d.categoria||'Sem categoria')))].sort((a,b)=>a.localeCompare(b,'pt-BR')));
+    fill(cardEl,[...new Set(despesas.map(d=>String(d.cartao||'Sem cartão')))].sort((a,b)=>a.localeCompare(b,'pt-BR')));
     fill(personEl,[...new Set(despesas.map(d=>String(d.pessoa||'Sem pessoa')))].sort((a,b)=>a.localeCompare(b,'pt-BR')));
-    const cats=selected(catEl),people=selected(personEl);
-    const filtered=despesas.filter(d=>{const m=monthKey(d.dataRef||d.dataCompra||d.data),c=String(d.categoria||'Sem categoria'),p=String(d.pessoa||'Sem pessoa');return (!range||dentroDoPeriodo(d,range))&&(!cats.length||cats.includes(c))&&(!people.length||people.includes(p));});
-    let keys=[];
-    if(range){let k=String(range.ini||'').slice(0,7),fim=String(range.fim||'').slice(0,7);if(k&&fim){while(k<=fim&&keys.length<120){keys.push(k);k=shift(new Date(Number(k.slice(0,4)),Number(k.slice(5,7))-1,1),1);}}}
-    else keys=[...new Set(filtered.map(d=>monthKey(d.dataRef||d.dataCompra||d.data)).filter(Boolean))].sort();
+    fill(catEl,[...new Set(despesas.map(d=>String(d.categoria||'Sem categoria')))].sort((a,b)=>a.localeCompare(b,'pt-BR')));
+    const cards=selected(cardEl),cats=selected(catEl),people=selected(personEl);
+    const filtered=despesas.filter(d=>{const c=String(d.categoria||'Sem categoria'),p=String(d.pessoa||'Sem pessoa'),card=String(d.cartao||'Sem cartão');return (!cards.length||cards.includes(card))&&(!cats.length||cats.includes(c))&&(!people.length||people.includes(p));});
+    const keys=[...new Set(filtered.map(d=>monthKey(d.dataRef||d.dataCompra||d.data)).filter(Boolean))].sort();
     const serie=keys.map(m=>({m,v:filtered.filter(d=>monthKey(d.dataRef||d.dataCompra||d.data)===m).reduce((a,d)=>a+(typeof getValorAjustadoEmprestimo==='function'?getValorAjustadoEmprestimo(d):(Number(d.valor)||0)),0)}));
     const total=serie.reduce((a,x)=>a+x.v,0),max=Math.max(1,...serie.map(x=>x.v));
     const moneyShort=v=>v>=10000?'R$'+(v/1000).toFixed(0)+'k':v>=1000?'R$'+(v/1000).toFixed(1).replace('.',',')+'k':v>0?'R$'+Math.round(v):'—';
