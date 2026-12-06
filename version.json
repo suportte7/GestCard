@@ -1,8 +1,8 @@
 {
-  "versao": "3.2.21",
+  "versao": "3.2.22",
   "data": "2026-12-06",
   "notas": [
-    "GestCard 3.2.21 — Laboratório de Faturas concluído como simulador automático por cartão: carrega cartões ativos e lançamentos do mês escolhido; permite ajustar dia de corte e competência após o corte por cartão; compara ATUAL × TESTE e mantém regras de teste isoladas no aparelho. Não altera datas cadastradas, lançamentos, parcelas, faturas, banco ou sincronização.",
+    "GestCard 3.2.22 — Laboratório comparativo hierárquico: abre automaticamente com todos os cartões ativos e dados reais; comparação ATUAL × TESTE em duas colunas por cartão, fatura e compra; permite ajustar dia de corte e regra após o corte; preserva o intervalo mensal das parcelas. Simulação isolada, sem alterar banco, lançamentos, datas reais ou sincronização.",
     "GestCard 3.2.20 — adiciona Laboratório de Faturas em Ajuste para simular, sem persistência ou sincronização, o mês de referência separado das datas de fechamento e vencimento. A regra atual permanece intacta; modo experimental desativado por padrão.",
     "GestCard 3.2.19 — Central de Inteligência passa a usar a mesma navegação mensal por setas e período personalizado da Visão/Extrato; o filtro de período é compartilhado por todos os painéis da Central, mantendo filtros de categoria e pessoa. Na Visão, POR PESSOA e POR CARTÃO ficam maiores e em maiúsculas. Banco, dados, cálculos de lançamentos/recebimentos e backend preservados.",
     "GestCard 3.2.18 — somente os seletores de mês da Visão e do Extrato foram reorganizados: mês/ano entre setas para navegar por qualquer mês, com personalização de período logo abaixo. Estados independentes e IDs dos filtros originais preservados. Nenhuma outra tela, filtro, cartão, pessoa, cálculo, banco ou backend alterado.",
