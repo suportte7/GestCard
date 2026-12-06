@@ -2027,7 +2027,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.20'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.2.21'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -5317,97 +5317,65 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
 
 
 <script>
-/* GestCard 3.2.20 — Laboratório isolado de competência de faturas (somente simulação; não grava dados). */
+/* GestCard 3.2.21 — Laboratório de regras de competência por cartão.
+   Simulação isolada: lê db.cartoes/db.despesas, não altera db, não salva nem sincroniza lançamentos. */
 (function(){
-  function instalarLaboratorioFaturas(){
-    const root=document.getElementById('tela-config');
-    if(!root || root.querySelector('#gc320-lab-card')) return;
-    const label=document.createElement('div'); label.className='section-label'; label.textContent='🧪 Laboratório experimental';
-    const card=document.createElement('div'); card.className='card acc-card'; card.id='gc320-lab-card';
-    card.innerHTML=`<div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">science</span><span class="acc-title">Laboratório de Faturas <small style="display:block;font-size:.68rem;color:var(--text-light);font-weight:600;">Simulações sem alterar lançamentos reais</small></span><span class="material-icons-outlined acc-chev">expand_more</span></div>
+  const STORE='gc321_lab_regras_v1';
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pad=n=>String(n).padStart(2,'0');
+  const addMonth=(ym,n)=>{let [y,m]=ym.split('-').map(Number);m+=n;while(m>12){m-=12;y++;}while(m<1){m+=12;y--;}return `${y}-${pad(m)}`;};
+  const monthLabel=ym=>{if(!/^\d{4}-\d{2}$/.test(ym||''))return '—';const [y,m]=ym.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});};
+  const money=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const getCards=()=>typeof db!=='undefined'&&Array.isArray(db.cartoes)?db.cartoes.filter(c=>{const n=typeof c==='string'?c:c?.nome;return !!n&&!((db.cartoesInativos||[]).includes(n));}).map(c=>typeof c==='string'?{nome:c,fechamento:0,vencimento:0}:c):[];
+  const getRules=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){return {};}};
+  const saveRules=r=>{try{localStorage.setItem(STORE,JSON.stringify(r));}catch(e){}};
+  const getPurchaseDate=d=>String(d?.dataCompra||d?.data||'').slice(0,10);
+  const monthDiff=(a,b)=>{const [ay,am]=a.split('-').map(Number),[by,bm]=b.split('-').map(Number);return (by-ay)*12+(bm-am);};
+  function install(){
+    const root=document.getElementById('tela-config');if(!root||root.querySelector('#gc321-lab-card'))return;
+    const label=document.createElement('div');label.className='section-label';label.textContent='🧪 Laboratório experimental';
+    const card=document.createElement('div');card.className='card acc-card';card.id='gc321-lab-card';
+    card.innerHTML=`<div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">science</span><span class="acc-title">Laboratório de Faturas <small style="display:block;font-size:.68rem;color:var(--text-light);font-weight:600;">Configuração de teste por cartão · sem alterar dados reais</small></span><span class="material-icons-outlined acc-chev">expand_more</span></div>
       <div class="acc-body">
-        <p class="helper">Teste como identificar o mês da fatura quando o fechamento e o vencimento atravessam a virada do mês. Os resultados ficam somente nesta tela: nada é salvo, sincronizado ou aplicado às compras reais.</p>
-        <label style="display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--border);border-radius:10px;margin:8px 0 12px;"><input id="gc320-lab-on" type="checkbox" style="width:19px;height:19px;accent-color:var(--primary);" onchange="gc320LabToggle(this.checked)"><span><strong>Ativar modo experimental</strong><small style="display:block;color:var(--text-light);font-size:.72rem;">Desativado por padrão; pode desligar a qualquer momento.</small></span></label>
-        <div id="gc320-lab-area" style="display:none;">
-          <div class="form-group"><label>Cartão</label><select id="gc320-lab-card-select" class="form-input" onchange="gc320LabCarregarCartao()"></select></div>
-          <div class="form-group"><label>Data da compra simulada</label><input id="gc320-lab-date" class="form-input" type="date" onchange="gc320LabAtualizar()"></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <div class="form-group"><label>Fechamento (dia)</label><input id="gc320-lab-close" class="form-input" type="number" min="1" max="31" value="5" onchange="gc320LabAtualizar()"></div>
-            <div class="form-group"><label>Vencimento (dia)</label><input id="gc320-lab-due" class="form-input" type="number" min="1" max="31" value="13" onchange="gc320LabAtualizar()"></div>
-          </div>
-          <div class="form-group"><label>Mês que você considera como referência</label><input id="gc320-lab-ref" class="form-input" type="month" onchange="gc320LabAtualizar()"></div>
-          <button class="btn btn-primary" style="width:100%;" onclick="gc320LabAtualizar()"><span class="material-icons-outlined">compare_arrows</span> COMPARAR RESULTADOS</button>
-          <div id="gc320-lab-result" style="margin-top:12px;"><p class="helper">Preencha os dados para comparar a regra atual com a referência experimental.</p></div>
+        <p class="helper">O Laboratório considera automaticamente todos os cartões ativos e as compras/parcelas lançadas no mês escolhido. As datas cadastradas de fechamento e vencimento são apenas consultadas. Você ajusta somente a regra de competência do TESTE; os resultados não são aplicados às faturas reais.</p>
+        <label style="display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--border);border-radius:10px;margin:8px 0 12px;"><input id="gc321-lab-on" type="checkbox" style="width:19px;height:19px;accent-color:var(--primary);" onchange="gc321LabToggle(this.checked)"><span><strong>Ativar Laboratório</strong><small style="display:block;color:var(--text-light);font-size:.72rem;">Ative para carregar todos os cartões e comparar ATUAL × TESTE.</small></span></label>
+        <div id="gc321-lab-area" style="display:none;">
+          <div class="form-group"><label>MÊS DAS COMPRAS PARA ANALISAR</label><input id="gc321-lab-month" class="form-input" type="month" onchange="gc321LabRender()"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 6px;"><strong style="font-size:.82rem;">REGRAS DE TESTE POR CARTÃO</strong><button type="button" class="btn-small" onclick="gc321LabReset()">RESTAURAR SUGESTÕES</button></div>
+          <p class="helper">O corte inicial usa o melhor dia cadastrado (ou o dia seguinte ao fechamento). Depois do corte, escolha se a compra continua no mês em que foi feita ou passa para o mês seguinte. Fechamento e vencimento não são modificados.</p>
+          <div id="gc321-lab-rules"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px;"><strong style="font-size:.9rem;">MINI GESTCARD · ATUAL × TESTE</strong><span class="badge" style="font-size:.65rem;">SIMULAÇÃO</span></div>
+          <div id="gc321-lab-summary"></div>
+          <div id="gc321-lab-result" style="margin-top:10px;"></div>
+          <p class="helper" style="margin-top:10px;">As regras que você ajustar ficam guardadas somente neste aparelho, separadas do banco do GestCard. Não são enviadas à nuvem e não alteram compras, parcelas, faturas, datas ou cálculos oficiais.</p>
         </div>
-        <div id="gc320-lab-off" class="helper" style="padding:10px;background:var(--bg);border-radius:9px;">Laboratório desligado. O GestCard continua usando integralmente a regra atual.</div>
+        <div id="gc321-lab-off" class="helper" style="padding:10px;background:var(--bg);border-radius:9px;">Laboratório desligado. O GestCard continua usando a regra oficial sem qualquer alteração.</div>
       </div>`;
     root.append(label,card);
-    const today=new Date(), iso=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-    const date=card.querySelector('#gc320-lab-date'), ref=card.querySelector('#gc320-lab-ref'); date.value=iso; ref.value=iso.slice(0,7);
-    const sel=card.querySelector('#gc320-lab-card-select');
-    const cards=(typeof db!=='undefined' && Array.isArray(db.cartoes))?db.cartoes:[];
-    sel.innerHTML='<option value="">Selecione um cartão</option>'+cards.map(c=>{const n=typeof c==='string'?c:(c.nome||'');return n?`<option value="${String(n).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}">${String(n).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</option>`:''}).join('');
-    if(cards.length===1)sel.selectedIndex=1;
+    const now=new Date();card.querySelector('#gc321-lab-month').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}`;
   }
-  window.gc320LabCarregarCartao=function(){const nome=document.getElementById('gc320-lab-card-select').value;const c=(typeof db!=='undefined'&&Array.isArray(db.cartoes)?db.cartoes:[]).find(x=>(x.nome||x)===nome)||{};if(c.fechamento)document.getElementById('gc320-lab-close').value=c.fechamento;if(c.vencimento)document.getElementById('gc320-lab-due').value=c.vencimento;gc320LabAtualizar();};
-  window.gc320LabToggle=function(on){const a=document.getElementById('gc320-lab-area'),o=document.getElementById('gc320-lab-off');if(a)a.style.display=on?'block':'none';if(o)o.style.display=on?'none':'block';if(on)gc320LabAtualizar();};
-  window.gc320LabAtualizar=function(){
-    const g=id=>document.getElementById('gc320-lab-'+id),out=g('result'); if(!out)return;
-    const nome=g('card-select').value, iso=g('date').value, ref=g('ref').value, f=Number(g('close').value),v=Number(g('due').value);
-    if(!nome||!iso||!/^\d{4}-\d{2}$/.test(ref)||!(f>=1&&f<=31)||!(v>=1&&v<=31)){out.innerHTML='<p class="helper">Selecione um cartão e confira a data, o fechamento, o vencimento e o mês de referência.</p>';return;}
-    const c=(typeof db!=='undefined'&&Array.isArray(db.cartoes)?db.cartoes:[]).find(x=>(x.nome||x)===nome)||{};
-    const original=viradaDaCompra(nome,iso), atual=(original&&original.sugerido)?original.sugerido:iso.slice(0,7);
-    const [yy,mm,dd]=iso.split('-').map(Number), diaMelhor=(typeof cartaoMelhorDia==='function'?(cartaoMelhorDia({...c,fechamento:f})||f):f);
-    const closeMonth=(diaMelhor>=f && dd>=diaMelhor)?mesMais(iso.slice(0,7),1):iso.slice(0,7);
-    const closeDate=dataNoMes(closeMonth,f), dueDate=v>f?dataNoMes(closeMonth,v):dataNoMes(mesMais(closeMonth,1),v);
-    const fmt=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
-    const monthLabel=x=>{const [a,m]=x.split('-').map(Number);return new Date(a,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});};
-    out.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg);"><strong style="font-size:.72rem;color:var(--text-light);">REGRA ATUAL</strong><div style="font-weight:900;color:var(--primary);margin:6px 0;">${monthLabel(atual)}</div><small>Referência sugerida hoje pelo GestCard</small></div>
-      <div style="border:1px solid var(--success);border-radius:10px;padding:10px;background:rgba(16,185,129,.07);"><strong style="font-size:.72rem;color:var(--success);">SUA SIMULAÇÃO</strong><div style="font-weight:900;color:var(--success);margin:6px 0;">${monthLabel(ref)}</div><small>Mês que você quer avaliar</small></div>
-      </div><div style="margin-top:9px;padding:10px;border:1px solid var(--border);border-radius:10px;"><strong>Datas do ciclo simulado</strong><div style="font-size:.82rem;margin-top:6px;">Fechamento estimado: <b>${fmt(closeDate)}</b><br>Vencimento estimado: <b>${fmt(dueDate)}</b></div><p class="helper" style="margin:8px 0 0;">A simulação separa o nome do mês de referência das datas reais de fechamento e vencimento. Nenhuma dessas escolhas é aplicada ao cartão cadastrado.</p></div>`;
+  window.gc321LabToggle=function(on){const a=document.getElementById('gc321-lab-area'),o=document.getElementById('gc321-lab-off');if(a)a.style.display=on?'block':'none';if(o)o.style.display=on?'none':'block';if(on)gc321LabRender();};
+  window.gc321LabReset=function(){if(!confirm('Restaurar as sugestões iniciais de todos os cartões neste Laboratório?'))return;saveRules({});gc321LabRender();};
+  window.gc321LabSet=function(name,key,value){const r=getRules();r[name]=r[name]||{};r[name][key]=value;saveRules(r);gc321LabRender();};
+  window.gc321LabRender=function(){
+    const rulesEl=document.getElementById('gc321-lab-rules'),summaryEl=document.getElementById('gc321-lab-summary'),out=document.getElementById('gc321-lab-result'),month=document.getElementById('gc321-lab-month')?.value;
+    if(!rulesEl||!summaryEl||!out)return;
+    const cards=getCards(),saved=getRules(),expenses=typeof db!=='undefined'&&Array.isArray(db.despesas)?db.despesas:[];
+    if(!cards.length){rulesEl.innerHTML='<p class="helper">Nenhum cartão ativo cadastrado.</p>';summaryEl.innerHTML='';out.innerHTML='';return;}
+    rulesEl.innerHTML=cards.map(c=>{const n=c.nome,close=Number(c.fechamento)||0,due=Number(c.vencimento)||0,auto=Number(c.melhorDia)||(close>0?(close<31?close+1:1):1),r=saved[n]||{},cut=Math.max(1,Math.min(31,Number(r.corte)||auto)),after=r.depois||'next';return `<div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin:7px 0;background:var(--bg);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><strong>${esc(n)}</strong><small style="color:var(--text-light);">Fecha ${close||'—'} · vence ${due||'—'}</small></div><div style="display:grid;grid-template-columns:.8fr 1.5fr;gap:8px;margin-top:8px;"><div><label style="font-size:.68rem;">DIA DE CORTE</label><input class="form-input" type="number" min="1" max="31" value="${cut}" onchange="gc321LabSet(${JSON.stringify(n).replace(/&/g,'&amp;').replace(/\"/g,'&quot;').replace(/</g,'&lt;')},'corte',this.value)" style="padding:8px;"></div><div><label style="font-size:.68rem;">APÓS O CORTE, A COMPRA VAI PARA</label><select class="form-input" onchange="gc321LabSet(${JSON.stringify(n).replace(/&/g,'&amp;').replace(/\"/g,'&quot;').replace(/</g,'&lt;')},'depois',this.value)" style="padding:8px;"><option value="same" ${after==='same'?'selected':''}>Mês da compra</option><option value="next" ${after==='next'?'selected':''}>Mês seguinte</option></select></div></div><small style="display:block;color:var(--text-light);margin-top:5px;">Antes do corte: mês da compra · No dia do corte ou depois: opção escolhida acima</small></div>`;}).join('');
+    if(!/^\d{4}-\d{2}$/.test(month||'')){summaryEl.innerHTML='';out.innerHTML='<p class="helper">Escolha um mês válido.</p>';return;}
+    const cardMap=new Map(cards.map(c=>[c.nome,c])),rows=[],firstRefs=new Map();
+    const groupKey=d=>[d.cartao||'',d.pessoa||'',String(d.desc||'').replace(/\s*\(\d+\/\d+\)\s*$/,''),getPurchaseDate(d),(Number(d.valor)||0).toFixed(2)].join('|');
+    expenses.forEach(d=>{const ref=String(d.dataRef||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(ref))return;const k=groupKey(d),old=firstRefs.get(k);if(!old||ref<old)firstRefs.set(k,ref);});
+    expenses.forEach(d=>{const name=d.cartao,card=cardMap.get(name),purchase=getPurchaseDate(d);if(!card||!purchase||purchase.slice(0,7)!==month)return;const rule=saved[name]||{},close=Number(card.fechamento)||0,auto=Number(card.melhorDia)||(close>0?(close<31?close+1:1):1),cut=Math.max(1,Math.min(31,Number(rule.corte)||auto)),day=Number(purchase.slice(8,10)),base=day>=cut?(rule.depois==='same'?month:addMonth(month,1)):month;const current=String(d.dataRef||month).slice(0,7),offset=monthDiff(firstRefs.get(groupKey(d))||month,current),test=addMonth(base,offset);rows.push({name,purchase,desc:d.desc||'Compra',person:d.pessoa||'—',amount:Number(d.valor)||0,current,test,id:d.id});});
+    rows.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')||a.purchase.localeCompare(b.purchase)||a.person.localeCompare(b.person,'pt-BR'));
+    const sum=rows.reduce((s,x)=>s+x.amount,0),affected=rows.filter(x=>x.current!==x.test).length,byCard=cards.map(c=>{const rr=rows.filter(x=>x.name===c.nome);return {name:c.nome,count:rr.length,total:rr.reduce((s,x)=>s+x.amount,0),changed:rr.filter(x=>x.current!==x.test).length};}).filter(x=>x.count);
+    summaryEl.innerHTML=`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;"><div style="padding:10px;border:1px solid var(--border);border-radius:10px;"><small style="color:var(--text-light);font-weight:800;">LANÇAMENTOS</small><div style="font-size:1.35rem;font-weight:900;">${rows.length}</div></div><div style="padding:10px;border:1px solid var(--border);border-radius:10px;"><small style="color:var(--text-light);font-weight:800;">TOTAL ANALISADO</small><div style="font-size:1.1rem;font-weight:900;">${money(sum)}</div></div><div style="padding:10px;border:1px solid var(--border);border-radius:10px;"><small style="color:var(--text-light);font-weight:800;">CARTÕES COM MOVIMENTO</small><div style="font-size:1.35rem;font-weight:900;">${byCard.length}</div></div><div style="padding:10px;border:1px solid var(--border);border-radius:10px;"><small style="color:var(--text-light);font-weight:800;">REFERÊNCIAS DIFERENTES</small><div style="font-size:1.35rem;font-weight:900;">${affected}</div></div></div>`+(byCard.length?byCard.map(x=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid var(--border);font-size:.78rem;"><span><strong>${esc(x.name)}</strong><br><small style="color:var(--text-light);">${x.count} lançamento(s) · ${x.changed} referência(s) alterada(s) no teste</small></span><strong>${money(x.total)}</strong></div>`).join(''):'');
+    if(!rows.length){out.innerHTML=`<p class="helper">Não encontrei compras de cartão com data real em ${esc(monthLabel(month))}. Confira se há lançamentos nesse mês.</p>`;return;}
+    out.innerHTML=`<div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px;background:var(--bg);"><strong style="font-size:.74rem;color:var(--primary);">ATUAL · DATA SALVA</strong><strong style="font-size:.74rem;color:var(--success);">TESTE · NOVA REGRA</strong></div>${rows.map(x=>`<div style="padding:9px;border-top:1px solid var(--border);"><div style="font-size:.78rem;font-weight:800;">${esc(x.name)} · ${esc(x.desc)}</div><small style="color:var(--text-light);">${esc(x.person)} · compra ${x.purchase.split('-').reverse().join('/')} · ${money(x.amount)}</small><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;"><div style="font-size:.8rem;padding:7px;border-radius:7px;background:var(--bg);">${esc(monthLabel(x.current))}</div><div style="font-size:.8rem;padding:7px;border-radius:7px;background:rgba(16,185,129,.08);color:var(--success);font-weight:800;">${esc(monthLabel(x.test))}</div></div></div>`).join('')}</div><p class="helper" style="margin-top:8px;">Cada parcela mantém seu deslocamento mensal original em relação à compra; o teste altera apenas a competência simulada. Nenhuma referência real foi regravada.</p>`;
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',instalarLaboratorioFaturas,{once:true});else instalarLaboratorioFaturas();
-  setTimeout(instalarLaboratorioFaturas,650);
-})();
-
-/* GestCard 3.1 Executive — transforma as categorias atuais do Ajuste em navegação por painéis.
-   Reaproveita os elementos originais, IDs e handlers; não recria nem altera dados. */
-(function(){
-  function montarAjustesExecutive(){
-    const root=document.getElementById('tela-config');
-    if(!root || root.dataset.gc31Ready==='1') return;
-    const original=Array.from(root.children), groups=[]; let labels=[], items=[];
-    const flush=()=>{if(items.length){const visible=(labels.filter(Boolean).slice(-1)[0]||'Ferramentas').replace(/^[^\p{L}\p{N}]+/u,'').trim();groups.push({title:visible||'Ferramentas',context:labels.length>1?labels[0]:'',items:items.slice()});} labels=[];items=[];};
-    original.forEach(el=>{
-      if(el.classList && el.classList.contains('section-label')){if(items.length)flush();const t=(el.textContent||'').replace(/\s+/g,' ').trim();if(t)labels.push(t);el.remove();}
-      else items.push(el);
-    });
-    flush();
-    if(!groups.length) return;
-    const home=document.createElement('section');home.className='gc31-settings-home';
-    home.innerHTML='<div class="gc31-home-head"><strong>Central de Ajustes</strong><small>Escolha uma área</small></div><div class="gc31-category-grid" role="tablist" aria-label="Categorias de ajustes"></div>';
-    const grid=home.querySelector('.gc31-category-grid');
-    const panels=document.createElement('div');panels.className='gc31-panels';
-    const icons=[
-      ['auditoria','verified_user'],['histórico','history'],['gestão avançada','dashboard'],['gestão financeira','account_balance_wallet'],['relatórios','summarize'],['administração','admin_panel_settings'],['perfil','manage_accounts'],['cadastros','folder_shared'],['ferramentas','build'],['nuvem','cloud_sync'],['personalização','tune'],['inteligência','insights']
-    ];
-    const pickIcon=t=>{const x=t.toLocaleLowerCase('pt-BR');for(const [k,v] of icons)if(x.includes(k))return v;return 'settings';};
-    groups.forEach((g,i)=>{
-      const id='gc31-panel-'+i, icon=pickIcon(g.title+' '+g.context);
-      const btn=document.createElement('button');btn.type='button';btn.className='gc31-category'+(i===0?' active':'');btn.setAttribute('role','tab');btn.setAttribute('aria-selected',i===0?'true':'false');btn.setAttribute('aria-controls',id);
-      btn.innerHTML=`<span class="gc31-category-icon"><span class="material-icons-outlined">${icon}</span></span><span class="gc31-category-label"></span><span class="gc31-category-count">${g.items.filter(x=>x.classList&&x.classList.contains('acc-card')).length} ferramentas</span>`;
-      btn.querySelector('.gc31-category-label').textContent=g.title;btn.addEventListener('click',()=>ativar(i));grid.appendChild(btn);
-      const panel=document.createElement('section');panel.id=id;panel.className='gc31-category-panel'+(i===0?' active':'');panel.setAttribute('role','tabpanel');
-      const head=document.createElement('div');head.className='gc31-panel-head';head.innerHTML=`<span class="gc31-panel-icon"><span class="material-icons-outlined">${icon}</span></span><span><strong></strong><small></small></span>`;
-      head.querySelector('strong').textContent=g.title;head.querySelector('small').textContent='Ferramentas desta categoria';panel.appendChild(head);
-      g.items.forEach(el=>panel.appendChild(el));panels.appendChild(panel);
-    });
-    function ativar(index){grid.querySelectorAll('.gc31-category').forEach((b,j)=>{const on=j===index;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});panels.querySelectorAll('.gc31-category-panel').forEach((p,j)=>p.classList.toggle('active',j===index));}
-    root.insertBefore(panels,root.firstChild);root.insertBefore(home,panels);root.dataset.gc31Ready='1';
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',montarAjustesExecutive,{once:true});else montarAjustesExecutive();
-  setTimeout(montarAjustesExecutive,500);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+  setTimeout(install,700);
 })();
 </script>
 
