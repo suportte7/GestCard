@@ -1,7 +1,9 @@
 {
-  "versao": "3.2.18",
-  "data": "2026-12-05",
+  "versao": "3.2.20",
+  "data": "2026-12-06",
   "notas": [
+    "GestCard 3.2.20 — ajuste pontual dos filtros da Central de Inteligência: removida a barra visível de navegação mensal/período da Central, restaurando a apresentação anterior sem filtro de período na página. A ferramenta Gestão em Tempo Real passa a ter filtros independentes e multisseleção de CARTÃO, PESSOA e CATEGORIA, mantendo o botão de ocultar/mostrar. A análise da ferramenta considera o histórico completo quando nenhum filtro está selecionado.",
+    "Mantidos os filtros de período da Visão e do Extrato, a regra padrão até o dia 10, os cálculos, dados, banco, IDs, backend, sincronização, faturas, parcelas, temas e demais funções. Alteração restrita à interface e ao filtro local da Gestão em Tempo Real.",
     "GestCard 3.2.18 — somente os seletores de mês da Visão e do Extrato foram reorganizados: mês/ano entre setas para navegar por qualquer mês, com personalização de período logo abaixo. Estados independentes e IDs dos filtros originais preservados. Nenhuma outra tela, filtro, cartão, pessoa, cálculo, banco ou backend alterado.",
     "GestCard 3.2.17 — única alteração: seletor da Visão passa a exibir explicitamente os nomes dos três meses (ex.: DEZ/26, NOV/26, JAN/27), mantendo os valores internos, o padrão de seleção, o período personalizado e todos os demais filtros e telas sem alteração.",
     "GestCard 3.2.16 — ajuste fino solicitado: Visão mantém o layout do seletor, exibe mês/ano (ex.: DEZ/26) com fonte destacada e mantém período personalizado; filtro de cartões restaurado no Calendário com seleção independente; cartões do Extrato em faixa horizontal de rolagem lateral; linhas da Visão compactadas. Preservados filtros, regra de dataRef do Calendário, banco, lançamentos, cálculos e backend.",
