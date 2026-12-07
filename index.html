@@ -3883,7 +3883,7 @@
         document.getElementById('tab-emp').classList.toggle('active', aba === 'emp');
     }
 
-    function atualizarMesRefCompra() { let dt = document.getElementById('data-compra-exata').value; if(dt) document.getElementById('data-compra-ref').value = dt.substring(0, 7); avaliarViradaCompra(); }
+    function atualizarMesRefCompra() { /* A data real não substitui a competência escolhida pelo usuário. */ avaliarViradaCompra(); }
     
     function mudarTipoLancamentoGlobal(sel, classHideShow) {
         let box = sel.parentElement.parentElement.querySelector('.' + classHideShow);
@@ -3930,8 +3930,9 @@
         const descGlobal = document.getElementById('desc').value.trim(); const cartao = document.getElementById('cartao').value;
         const cat = document.getElementById('categoria-compra').value; const sub = canonSub(cat, document.getElementById('subcategoria-compra').value); const dtReal = document.getElementById('data-compra-exata').value; let dtRef = document.getElementById('data-compra-ref').value;
         if(!cartao || !cat || !dtRef || !dtReal) return toast('Preencha os campos gerais (Cartão, Categoria, Datas).', 'erro');
-        const av = viradaDaCompra(cartao, dtReal); // sugestão informativa: a escolha confirmada pelo usuário continua editável
-        if (av && av.virou && !av.semConferir && dtRef !== av.sugerido && confirm(`${cartao} — CONFERÊNCIA DO MÊS DE REFERÊNCIA\nFechamento do cartão: dia ${av.f}.\n\nData real da compra: ${dtReal.split('-').reverse().join('/')}.\nMês sugerido para a fatura: ${formatarMesAno(av.sugerido)}.\nMês que você selecionou: ${formatarMesAno(dtRef)}.\n\nATENÇÃO: o mês de referência define em qual fatura e nos controles financeiros esta compra será considerada. O calendário seguirá a mesma competência da Visão e exibirá o lançamento na data calculada pelo vencimento do cartão.\n\nOK = aceitar o mês sugerido (${formatarMesAno(av.sugerido)}).\nCancelar = manter o mês que você selecionou (${formatarMesAno(dtRef)}).\n\nConfira antes de salvar. Se precisar, você poderá corrigir o mês de referência na edição do lançamento.`)) { dtRef = av.sugerido; document.getElementById('data-compra-ref').value = dtRef; }
+        // A sugestão automática nunca substitui a competência selecionada. Só o botão
+        // explícito "USAR [mês sugerido]" pode alterar o campo antes de salvar.
+        avaliarViradaCompra();
 
         const blocos = document.querySelectorAll('.pagador-block');
         if(blocos.length === 0) return toast('Adicione pelo menos um pagador.', 'erro');
