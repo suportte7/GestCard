@@ -1,0 +1,13 @@
+GESTCARD 3.5.0 — INSTALAÇÃO
+
+1. Faça backup da pasta publicada e dos dados antes de atualizar.
+2. Extraia o ZIP mantendo todos os arquivos na mesma pasta.
+3. Publique/substitua os arquivos do pacote no mesmo endereço do GestCard.
+4. Não apague, recrie ou migre a planilha/base, pessoas, cartões, compras ou pagamentos.
+5. Abra o app com internet e aguarde a atualização do Service Worker. Se necessário, feche e abra novamente.
+
+REGRA DE CICLO
+- Referência NOV/2026, fechamento 26, vencimento 02: fecha 26/11/2026 e vence 02/12/2026.
+- Referência NOV/2026, fechamento 05, vencimento 13: fecha 05/12/2026 e vence 13/12/2026.
+
+A referência e os valores gravados não são reescritos por esta correção. Os painéis de Ajustes começam recolhidos. Consulte RELATORIO_TECNICO_3.5.0.md para o escopo e limites dos testes.
