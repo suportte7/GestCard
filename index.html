@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="GestCard">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    
     <meta name="theme-color" content="#000000">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23f59e0b' rx='20'/%3E%3Ctext x='50' y='65' font-size='45' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ECC%3C/text%3E%3C/svg%3E">
@@ -1317,29 +1317,6 @@
 #tela-extrato .gc323-extrato-acoes>button .material-icons-outlined{font-size:16px!important;line-height:1!important;flex:0 0 auto!important}
 #tela-extrato .gc323-extrato-acoes>button span:last-child{display:inline-block!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
 @media(max-width:360px){#tela-extrato .gc323-extrato-acoes{gap:5px!important}#tela-extrato .gc323-extrato-acoes>button{gap:3px!important;font-size:9px!important}}
-/* 3.2.24 — visualizações configuráveis do menu Ajustes */
-#tela-config .gc323-layout-switch{display:flex;gap:6px;overflow-x:auto;padding:8px;margin:0 0 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface);scrollbar-width:none}
-#tela-config .gc323-layout-switch button{flex:1;min-width:65px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text-light);padding:7px 4px;font-size:.62rem;font-weight:850;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap}
-#tela-config .gc323-layout-switch button .material-icons-outlined{font-size:19px}
-#tela-config .gc323-layout-switch button.active{background:color-mix(in srgb,var(--primary) 12%,var(--surface));border-color:var(--primary);color:var(--primary)}
-#tela-config[data-gc323-layout="mini"]>.acc-card{display:inline-block;vertical-align:top;width:calc(50% - 5px);margin-right:5px!important}
-#tela-config[data-gc323-layout="mini"]>.acc-card.open{width:100%}
-#tela-config[data-gc323-layout="mini"]>.acc-card:not(.open) .acc-head{min-height:76px!important;display:flex;flex-wrap:wrap;align-content:center;gap:6px!important;padding:10px!important}
-#tela-config[data-gc323-layout="mini"]>.acc-card:not(.open) .acc-head>.material-icons-outlined:first-child{font-size:1.65rem!important;width:100%;text-align:center}
-#tela-config[data-gc323-layout="mini"]>.acc-card:not(.open) .acc-title{font-size:.68rem!important;text-align:center;line-height:1.15}
-#tela-config[data-gc323-layout="lista"]>.acc-card{display:block;width:100%;margin:0 0 5px!important}
-#tela-config[data-gc323-layout="lista"]>.acc-card .acc-head{min-height:39px!important;padding:6px 9px!important}
-#tela-config[data-gc323-layout="lista"]>.acc-card .acc-head>.material-icons-outlined:first-child{font-size:1.15rem!important}
-#tela-config[data-gc323-layout="detalhe"]>.acc-card{display:block;width:100%;margin:0 0 9px!important}
-#tela-config[data-gc323-layout="detalhe"]>.acc-card .acc-head{min-height:58px!important;padding:11px 13px!important}
-#tela-config[data-gc323-layout="detalhe"]>.acc-card .acc-title{font-size:.86rem!important}
-#tela-config[data-gc323-layout="icones"]>.acc-card{display:inline-block;vertical-align:top;width:calc(33.333% - 5px);margin-right:5px!important}
-#tela-config[data-gc323-layout="icones"]>.acc-card.open{width:100%}
-#tela-config[data-gc323-layout="icones"]>.acc-card:not(.open) .acc-head{min-height:92px!important;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px 4px!important;gap:5px!important}
-#tela-config[data-gc323-layout="icones"]>.acc-card:not(.open) .acc-head>.material-icons-outlined:first-child{font-size:1.8rem!important}
-#tela-config[data-gc323-layout="icones"]>.acc-card:not(.open) .acc-title{font-size:.59rem!important;line-height:1.1!important}
-#tela-config[data-gc323-layout="icones"]>.acc-card:not(.open) .acc-chev{display:none}
-@media(max-width:380px){#tela-config[data-gc323-layout="icones"]>.acc-card{width:calc(33.333% - 4px);margin-right:3px!important}#tela-config[data-gc323-layout="mini"]>.acc-card{width:calc(50% - 4px);margin-right:3px!important}}
 </style>
 
 <style id="gc-month-navigation-3218">
@@ -1562,7 +1539,9 @@
             <div class="form-group" style="flex:1; margin:0;"><label>VENCE (DIA)</label><input type="number" id="ec-vence" class="form-input" min="1" max="31" inputmode="numeric" style="padding:10px;"></div>
             <div class="form-group" style="flex:1; margin:0;"><label>MELHOR DIA</label><input type="number" id="ec-melhor" class="form-input" min="1" max="31" inputmode="numeric" placeholder="auto" style="padding:10px;"></div>
         </div>
-        <p class="helper">Melhor dia vazio = dia seguinte ao fechamento. Se o banco mudar as datas, é só editar aqui: os avisos sempre usam o valor atual.</p>
+        <div class="form-group"><label>MÊS DO VENCIMENTO EM RELAÇÃO À REFERÊNCIA</label><select id="ec-venc-offset" class="form-input"><option value="">Não configurado — conferir ciclo</option><option value="0">Mesmo mês da referência</option><option value="1">Mês seguinte à referência</option></select></div>
+        <div class="form-group"><label>INÍCIO DA VIGÊNCIA DESTE CICLO</label><input type="date" id="ec-ciclo-inicio" class="form-input"></div>
+        <p class="helper">A referência (dataRef) dos lançamentos não é alterada ao editar o cartão. Configure explicitamente se o vencimento ocorre no mesmo mês ou no seguinte. Para histórico, informe a data de início da vigência; ciclos anteriores ficam preservados. Sem configuração, o vencimento fica sinalizado para conferência.</p>
         <button class="btn btn-primary" onclick="salvarCartaoEditado()">SALVAR CARTÃO</button>
     </div>
 
@@ -2050,7 +2029,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.24'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.2.25'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -2444,8 +2423,6 @@
 
     const MESES_ABREV = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
     function formatarMesAno(mesStr) { if(!mesStr || !mesStr.includes('-')) return mesStr; let [ano, mes] = mesStr.split('-'); return `${MESES_ABREV[parseInt(mes)-1]}/${ano}`; }
-    // Identificação visual da fatura pelo mês de pagamento; não altera dataRef nem datas salvas.
-    function gcMesFaturaVisual(ref) { return ref && /^\d{4}-\d{2}$/.test(ref) ? mesMais(ref, 1) : ref; }
     function getIniciais(nome) { if(!nome) return '?'; let partes = nome.replace(/[^a-zA-ZÀ-ÿ\s]/g, '').trim().split(' '); if(partes.length === 1) return partes[0].substring(0, 2).toUpperCase(); return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase(); }
 
     /* ================= IMPORTAÇÃO DE BACKUP PROTEGIDA ================= */
@@ -3044,17 +3021,18 @@
     }
 
     function calcularDataVirtual(d) {
-        if (d.cartao) { 
-            let c = db.cartoes.find(x => (x.nome||x) === d.cartao); let venc = c && c.vencimento ? c.vencimento : 10;
-            return d.dataRef + "-" + String(venc).padStart(2, '0');
-        } else {
-            let ref = d.dataRef || (d.data ? d.data.substring(0,7) : ""); return ref ? ref + "-01" : d.data; 
+        if (d.cartao) {
+            const c = dadosCartao(d.cartao);
+            const dt = c && d.dataRef ? datasFatura(c, d.dataRef).venc : null;
+            return dt ? `${dt.getFullYear()}-${pushPad(dt.getMonth()+1)}-${pushPad(dt.getDate())}` : null;
         }
+        const ref = d.dataRef || (d.data ? d.data.substring(0,7) : "");
+        return ref ? ref + "-01" : d.data;
     }
 
     function dentroDoPeriodo(obj, range) {
         if (!range) return true;
-        let dataStr = calcularDataVirtual(obj); return dataStr >= range.ini && dataStr <= range.fim;
+        let dataStr = calcularDataVirtual(obj); return !!dataStr && dataStr >= range.ini && dataStr <= range.fim;
     }
 
     // Acordo com juros. VENCIMENTO = o dia da "Data Inicial" no mês da parcela. PRAZO sem juros: 30, 60, 90... dias contam como 1, 2, 3 MESES
@@ -3421,7 +3399,7 @@
                 const dt = configurado ? datasFatura(c, ref) : null;
                 const paga = !!(c && (c.pagas || []).includes(ref));
                 const vencida = !!(dt && dt.venc < hoje && !paga);
-                return { ref, itens, total, paga, vencida, fecha: dt && dt.fecha, venc: dt && dt.venc, configurado };
+                return { ref, itens, total, paga, vencida, fecha: dt && dt.fecha, venc: dt && dt.venc, configurado, requerConferencia: !!(dt && dt.requerConferencia) };
             });
             const total = somaDesp(itensCartao);
             const todasPagas = faturas.length > 0 && faturas.every(f => f.paga);
@@ -3435,7 +3413,7 @@
         const cartoesAlertas = (db.cartoes || []).filter(c => typeof c === 'object' && !(db.cartoesInativos || []).includes(c.nome) && diaValido(c.fechamento) && diaValido(c.vencimento));
         cartoesAlertas.forEach(c => faturasDoCartao(c, hoje, despesasAlertas).forEach(f => {
             if (f.vencida) vencido += f.total;
-            else if (diasEntre(f.venc, hoje) <= 30) em30 += f.total;
+            else if (f.venc && diasEntre(f.venc, hoje) <= 30) em30 += f.total;
         }));
 
         let html = `<div class="fat-resumo-box">
@@ -3483,18 +3461,18 @@
                 }).join('');
 
                 const detalheData = f.configurado
-                    ? `fechada em ${fmtDM(f.fecha)} · vencimento ${String(c.vencimento).padStart(2,'0')}/${String(gcMesFaturaVisual(f.ref)).slice(5,7)}`
+                    ? linhaFatura({ fecha: f.fecha, venc: f.venc, fechada: !!f.fecha && f.fecha < hoje, vencida: f.vencida, requerConferencia: f.requerConferencia }, hoje)
                     : 'Fechamento e vencimento não configurados neste cartão';
                 const status = f.paga
                     ? '<span style="color:var(--success);">· PAGA</span>'
-                    : (f.vencida ? '<span style="color:var(--danger);">· VENCIDA</span>' : '<span style="color:#f5b324;">· EM ABERTO</span>');
+                    : (f.vencida ? '<span style="color:var(--danger);">· VENCIDA</span>' : (f.requerConferencia ? '<span style="color:var(--primary);">· CONFERIR CICLO</span>' : '<span style="color:#f5b324;">· EM ABERTO</span>'));
                 const acao = f.paga
                     ? `<button type="button" class="fat-btn-status" data-n="${escHtml(nome)}" data-r="${f.ref}" onclick="desfazerFaturaPaga(this.dataset.n, this.dataset.r)">↩ desfazer</button>`
                     : `<button type="button" class="fat-btn-status marcar" data-n="${escHtml(nome)}" data-r="${f.ref}" onclick="marcarFaturaPaga(this.dataset.n, this.dataset.r)">✔ marcar paga</button>`;
 
                 return `<div class="fat-fatura-bloco">
                     <div style="padding:3px 2px 2px; font-size:0.74rem; display:flex; justify-content:space-between; align-items:center; gap:6px; font-weight:800;">
-                        <span>Fatura ${formatarMesAno(gcMesFaturaVisual(f.ref))} <span style="font-size:0.64rem;font-weight:600;color:var(--text-light);">· Ref. ${formatarMesAno(f.ref)}</span> ${status}</span>
+                        <span>Fatura ${formatarMesAno(f.ref)} ${status}</span>
                         <span style="white-space:nowrap; display:inline-flex; align-items:center; gap:6px;">${brl(f.total)} ${acao}</span>
                     </div>
                     <div class="fat-sub" style="padding:0 2px 4px;">${detalheData}</div>
@@ -3885,7 +3863,7 @@
         document.getElementById('tab-emp').classList.toggle('active', aba === 'emp');
     }
 
-    function atualizarMesRefCompra() { /* A data real não substitui a competência escolhida pelo usuário. */ avaliarViradaCompra(); }
+    function atualizarMesRefCompra() { let dt = document.getElementById('data-compra-exata').value; if(dt) document.getElementById('data-compra-ref').value = dt.substring(0, 7); avaliarViradaCompra(); }
     
     function mudarTipoLancamentoGlobal(sel, classHideShow) {
         let box = sel.parentElement.parentElement.querySelector('.' + classHideShow);
@@ -3932,9 +3910,8 @@
         const descGlobal = document.getElementById('desc').value.trim(); const cartao = document.getElementById('cartao').value;
         const cat = document.getElementById('categoria-compra').value; const sub = canonSub(cat, document.getElementById('subcategoria-compra').value); const dtReal = document.getElementById('data-compra-exata').value; let dtRef = document.getElementById('data-compra-ref').value;
         if(!cartao || !cat || !dtRef || !dtReal) return toast('Preencha os campos gerais (Cartão, Categoria, Datas).', 'erro');
-        // A sugestão automática nunca substitui a competência selecionada. Só o botão
-        // explícito "USAR [mês sugerido]" pode alterar o campo antes de salvar.
-        avaliarViradaCompra();
+        // dataRef selecionada pelo usuário é soberana. A virada é apenas uma sugestão visual; nunca substitui a referência.
+        const av = viradaDaCompra(cartao, dtReal);
 
         const blocos = document.querySelectorAll('.pagador-block');
         if(blocos.length === 0) return toast('Adicione pelo menos um pagador.', 'erro');
@@ -4218,6 +4195,8 @@
         document.getElementById('ec-nome-orig').value = nome; document.getElementById('ec-nome').value = nome;
         document.getElementById('ec-fecha').value = o.fechamento || ''; document.getElementById('ec-vence').value = o.vencimento || '';
         document.getElementById('ec-melhor').value = o.melhorDia || '';
+        document.getElementById('ec-venc-offset').value = o.mesVencimentoOffset === 0 || o.mesVencimentoOffset === 1 ? String(o.mesVencimentoOffset) : '';
+        document.getElementById('ec-ciclo-inicio').value = o.cicloVigenteDesde || new Date().toISOString().slice(0,10);
         document.getElementById('modal-overlay').classList.add('open'); document.getElementById('modal-cartao').classList.add('open');
     }
     function salvarCartaoEditado() {
@@ -4237,7 +4216,20 @@
             cartoesSelCal = cartoesSelCal.map(x => x === orig ? nome : x); cartoesSelExt = cartoesSelExt.map(x => x === orig ? nome : x);
             const cfg = pushCfg(currentUser); if (Array.isArray(cfg.listaCartoes)) { cfg.listaCartoes = cfg.listaCartoes.map(x => x === orig ? nome : x); localStorage.setItem('gc_push_cfg_' + currentUser.id, JSON.stringify(cfg)); }
         }
+        const novoOffsetTxt = document.getElementById('ec-venc-offset').value;
+        const novoOffset = novoOffsetTxt === '' ? null : Number(novoOffsetTxt);
+        const inicioCiclo = document.getElementById('ec-ciclo-inicio').value;
+        if (c.mesVencimentoOffset !== undefined && c.mesVencimentoOffset !== null && inicioCiclo) {
+            const mudou = Number(c.fechamento) !== f || Number(c.vencimento) !== v || Number(c.mesVencimentoOffset) !== novoOffset;
+            if (mudou) {
+                c.ciclosFatura = Array.isArray(c.ciclosFatura) ? c.ciclosFatura : [];
+                const fimAnterior = new Date(inicioCiclo + 'T00:00:00'); fimAnterior.setDate(fimAnterior.getDate()-1);
+                c.ciclosFatura.push({ inicio: c.cicloVigenteDesde || '1900-01-01', fim: fimAnterior.toISOString().slice(0,10), fechamento: c.fechamento, vencimento: c.vencimento, mesVencimentoOffset: c.mesVencimentoOffset });
+            }
+        }
         c.nome = nome; c.fechamento = f; c.vencimento = v; c.melhorDia = m; c.conferido = true;
+        c.mesVencimentoOffset = novoOffset;
+        c.cicloVigenteDesde = inicioCiclo || null;
         salvarDB(); fecharModais(); carregarSelectsGerais(); atualizarTelaAtual(); sincronizarManual(true); toast('Cartão atualizado!');
     }
     function toggleAtivoCartao(c) { if(!db.cartoesInativos) db.cartoesInativos = []; if(db.cartoesInativos.includes(c)) db.cartoesInativos = db.cartoesInativos.filter(x => x !== c); else db.cartoesInativos.push(c); salvarDB(); carregarSelectsGerais(); }
@@ -4335,7 +4327,7 @@
     }
     function pushNotificar(titulo, corpo) {
         if (!('Notification' in window) || Notification.permission !== 'granted') return;
-        const opts = { body: corpo, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'cc-' + titulo };
+        const opts = { body: corpo, tag: 'cc-' + titulo };
         const direto = () => { try { new Notification(titulo, opts); } catch (e) {} };
         if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) navigator.serviceWorker.getRegistration().then(reg => reg && reg.showNotification ? reg.showNotification(titulo, opts) : direto()).catch(direto);
         else direto();
@@ -4917,13 +4909,28 @@
     }
     function usarMesSugerido(ym) { document.getElementById('data-compra-ref').value = ym; avaliarViradaCompra(); }
 
-    // Fatura cujo mês de referência é "ym" (o mês em que ela FECHA): fecha no dia do fechamento; vence no mesmo mês se o vencimento é depois do fechamento, senão no mês seguinte
-    function datasFatura(c, ym) { const f = diaValido(c.fechamento), v = diaValido(c.vencimento); return { fecha: dataNoMes(ym, f), venc: v > f ? dataNoMes(ym, v) : dataNoMes(mesMais(ym, 1), v) }; }
+    // dataRef define a referência. O mês de pagamento é configurado por cartão/ciclo;
+    // não inferimos a virada comparando apenas os dias de fechamento e vencimento.
+    function cicloFaturaParaReferencia(c, ym) {
+        const diaFechamento = diaValido(c && c.fechamento) || 1;
+        const inicioRef = `${ym}-${pushPad(Math.min(diaFechamento, new Date(Number(ym.slice(0,4)), Number(ym.slice(5,7)), 0).getDate()))}`;
+        const historico = Array.isArray(c && c.ciclosFatura) ? c.ciclosFatura : [];
+        const hist = historico.find(x => inicioRef >= String(x.inicio || '0000-01-01') && inicioRef <= String(x.fim || '9999-12-31'));
+        if (hist) return { ...hist, confiavel: hist.mesVencimentoOffset === 0 || hist.mesVencimentoOffset === 1 };
+        if (c && c.cicloVigenteDesde && inicioRef < c.cicloVigenteDesde) return { fechamento: null, vencimento: null, mesVencimentoOffset: null, confiavel: false };
+        return { fechamento: c && c.fechamento, vencimento: c && c.vencimento, mesVencimentoOffset: c && c.mesVencimentoOffset, confiavel: !!c && (c.mesVencimentoOffset === 0 || c.mesVencimentoOffset === 1) };
+    }
+    function datasFatura(c, ym) {
+        const ciclo = cicloFaturaParaReferencia(c, ym), f = diaValido(ciclo.fechamento), v = diaValido(ciclo.vencimento);
+        const fecha = f ? dataNoMes(ym, f) : null;
+        const venc = ciclo.confiavel && v ? dataNoMes(ciclo.mesVencimentoOffset === 0 ? ym : mesMais(ym, 1), v) : null;
+        return { fecha, venc, confiavel: !!venc, requerConferencia: !venc, mesPagamento: venc ? `${venc.getFullYear()}-${pushPad(venc.getMonth()+1)}` : null };
+    }
     function faturasDoCartao(c, hoje, despesas) {
         const mesAtual = `${hoje.getFullYear()}-${pushPad(hoje.getMonth() + 1)}`, pagas = c.pagas || [], pend = [], jaPagas = [];
         for (let k = -8; k <= 2; k++) {
             const ref = mesMais(mesAtual, k), dt = datasFatura(c, ref), itens = despesas.filter(d => d.cartao === c.nome && d.dataRef === ref);
-            const f = { ref, fecha: dt.fecha, venc: dt.venc, itens, total: itens.reduce((s, d) => s + getValorAjustadoEmprestimo(d), 0), fechada: dt.fecha < hoje, vencida: dt.venc < hoje };
+            const f = { ref, fecha: dt.fecha, venc: dt.venc, requerConferencia: dt.requerConferencia, itens, total: itens.reduce((s, d) => s + getValorAjustadoEmprestimo(d), 0), fechada: !!dt.fecha && dt.fecha < hoje, vencida: !!dt.venc && dt.venc < hoje };
             if (pagas.includes(ref)) { if (itens.length) jaPagas.push(f); continue; }
             if (f.vencida && (ref < '2026-09' || !itens.length)) continue; // fatura vencida e em aberto: de set/26 em diante e com lançamentos (igual ao acordo)
             pend.push(f);
@@ -4935,9 +4942,9 @@
     function marcarFaturaPaga(nome, ref) { const c = dadosCartao(nome); if (!c) return; c.pagas = [...new Set([...(c.pagas || []), ref])].sort(); salvarDB(); atualizarSaldos(); sincronizarManual(true); toast(`✔ Fatura de ${formatarMesAno(ref)} do ${nome} marcada como paga.`); }
     function desfazerFaturaPaga(nome, ref) { const c = dadosCartao(nome); if (!c || !c.pagas) return; c.pagas = c.pagas.filter(x => x !== ref); if (!c.pagas.length) delete c.pagas; salvarDB(); atualizarSaldos(); sincronizarManual(true); toast(`Fatura de ${formatarMesAno(ref)} do ${nome} voltou para em aberto.`); }
     function linhaFatura(f, hoje) {
-        const dFecha = diasEntre(f.fecha, hoje), dVenc = diasEntre(f.venc, hoje);
-        const fecha = f.fechada ? 'fechada em ' + fmtDM(f.fecha) : 'fecha ' + fmtDM(f.fecha) + ' (' + textoDias(dFecha) + ')';
-        const venc = f.vencida ? `<span style="color:var(--danger); font-weight:800;">VENCIDA há ${-dVenc} dia${dVenc === -1 ? '' : 's'}</span> (venceu ${fmtDM(f.venc)})` : `vence ${fmtDM(f.venc)} (${textoDias(dVenc)})`;
+        const dFecha = f.fecha ? diasEntre(f.fecha, hoje) : null, dVenc = f.venc ? diasEntre(f.venc, hoje) : null;
+        const fecha = !f.fecha ? 'fechamento não configurado' : f.fechada ? 'fechada em ' + fmtDM(f.fecha) : 'fecha ' + fmtDM(f.fecha) + ' (' + textoDias(dFecha) + ')';
+        const venc = f.requerConferencia ? `<span style="color:var(--primary);font-weight:800;">vencimento a conferir (ciclo não configurado)</span>` : f.vencida ? `<span style="color:var(--danger); font-weight:800;">VENCIDA há ${-dVenc} dia${dVenc === -1 ? '' : 's'}</span> (venceu ${fmtDM(f.venc)})` : `vence ${fmtDM(f.venc)} (${textoDias(dVenc)})`;
         return `${fecha} · ${venc}`;
     }
     function acordosEmAlerta(hoje) {
@@ -5148,8 +5155,8 @@ function gc20Din(v){return brl(Number(v)||0);}
 function gc20Resumo(mes){const ds=(db.despesas||[]).filter(x=>String(x.dataRef||x.dataCompra||'').slice(0,7)===mes),ps=(db.pagamentos||[]).filter(x=>String(x.dataRef||x.data||'').slice(0,7)===mes);const compras=ds.reduce((a,x)=>a+(Number(x.valor)||0),0),receb=ps.reduce((a,x)=>a+(Number(x.valor)||0),0);return {mes,compras,receb,diferenca:compras-receb,qtdCompras:ds.length,qtdReceb:ps.length};}
 function gc20RenderTudo(){if(!currentUser)return;const mes=document.getElementById('gc20-mes')?.value||gc20MesAtual(),r=gc20Resumo(mes),el=document.getElementById('gc20-resumo');if(el)el.innerHTML=`<div class="metric"><small>Compras / faturas ref.</small><strong>${gc20Din(r.compras)}</strong></div><div class="metric"><small>Recebimentos ref.</small><strong style="color:var(--success)">${gc20Din(r.receb)}</strong></div><div class="metric"><small>Diferença de fluxo</small><strong style="color:${r.diferenca>0?'var(--danger)':'var(--success)'}">${gc20Din(r.diferenca)}</strong></div><div class="metric"><small>Movimentações</small><strong>${r.qtdCompras+r.qtdReceb}</strong></div>`;gc20RenderComparativo(mes);gc20RenderAlertas();gc20RenderFechamentos();gc20RenderInadimplencia();gc20LixeiraRender();gc20RenderPermissoes();}
 function gc20RenderComparativo(mes){const el=document.getElementById('gc20-comparativo');if(!el)return;const [a,m]=mes.split('-').map(Number),prev=new Date(a,m-2,1),pm=`${prev.getFullYear()}-${String(prev.getMonth()+1).padStart(2,'0')}`,r=gc20Resumo(mes),p=gc20Resumo(pm),max=Math.max(r.compras,r.receb,p.compras,p.receb,1);const bar=(label,v)=>`<div style="margin:7px 0;"><div style="display:flex;justify-content:space-between;font-size:.75rem"><span>${label}</span><strong>${gc20Din(v)}</strong></div><div style="height:9px;background:var(--border);border-radius:8px;overflow:hidden"><div style="height:100%;width:${Math.max(1,v/max*100)}%;background:var(--primary);border-radius:8px"></div></div></div>`;el.innerHTML=`<strong>Comparativo: ${formatarMesAno(pm)} × ${formatarMesAno(mes)}</strong>${bar('Compras — mês selecionado',r.compras)}${bar('Compras — mês anterior',p.compras)}${bar('Recebimentos — mês selecionado',r.receb)}${bar('Recebimentos — mês anterior',p.receb)}`;}
-function gc20RenderAlertas(){const el=document.getElementById('gc20-alertas');if(!el)return;const hoje=new Date();hoje.setHours(0,0,0,0);let vencidas=0,proximas=0;for(const d of db.despesas||[]){const c=dadosCartao(d.cartao);if(!c||!d.dataRef)continue;try{const dt=datasFatura(c,d.dataRef).venc;dt.setHours(0,0,0,0);if(dt<hoje)vencidas++;else if((dt-hoje)/86400000<=7)proximas++;}catch(e){}}const pend=localStorage.getItem(chavePendente())==='1';const snap=currentUser?Number(localStorage.getItem('gc_snap_ts_'+currentUser.id)||0):0;const backupAntigo=!snap||Date.now()-snap>7*86400000;const itens=[];if(vencidas)itens.push(`⚠️ ${vencidas} parcela(s) com vencimento estimado ultrapassado`);if(proximas)itens.push(`📅 ${proximas} parcela(s) com vencimento nos próximos 7 dias`);if(pend)itens.push('☁️ Existem alterações aguardando sincronização');if(backupAntigo)itens.push('💾 Não há ponto de restauração recente detectado neste aparelho');el.innerHTML=`<strong>Central de notificações</strong><div class="helper" style="margin-top:5px">${itens.length?itens.map(gc20Esc).join('<br>'):'✓ Nenhum alerta local identificado.'}</div>`;}
-function gc20RenderInadimplencia(){const el=document.getElementById('gc20-inadimplencia');if(!el)return;const hoje=new Date();hoje.setHours(0,0,0,0);const atras=[];for(const d of db.despesas||[]){const c=dadosCartao(d.cartao);if(!c||!d.dataRef)continue;try{const venc=datasFatura(c,d.dataRef).venc;venc.setHours(0,0,0,0);if(venc<hoje)atras.push({d,venc});}catch(e){}}atras.sort((a,b)=>a.venc-b.venc);el.innerHTML=atras.length?`<div class="helper">${atras.length} parcela(s) com vencimento estimado ultrapassado · total bruto ${gc20Din(atras.reduce((s,x)=>s+(Number(x.d.valor)||0),0))}</div>`+atras.slice(0,100).map(x=>`<div class="aj-linha" style="display:block;padding:8px 0"><strong>${gc20Esc(x.d.pessoa||'Sem pessoa')} — ${gc20Din(x.d.valor)}</strong><div class="helper">${gc20Esc(x.d.desc||'Compra')} · ${gc20Esc(x.d.cartao)} · referência ${gc20Esc(x.d.dataRef)} · vencimento ${x.venc.toLocaleDateString('pt-BR')}</div></div>`).join(''):'<div class="helper" style="color:var(--success)">Nenhuma parcela com vencimento estimado ultrapassado foi encontrada.</div>';}
+function gc20RenderAlertas(){const el=document.getElementById('gc20-alertas');if(!el)return;const hoje=new Date();hoje.setHours(0,0,0,0);let vencidas=0,proximas=0;for(const d of db.despesas||[]){const c=dadosCartao(d.cartao);if(!c||!d.dataRef)continue;try{const dt=datasFatura(c,d.dataRef).venc;if(!dt)continue;dt.setHours(0,0,0,0);if(dt<hoje)vencidas++;else if((dt-hoje)/86400000<=7)proximas++;}catch(e){}}const pend=localStorage.getItem(chavePendente())==='1';const snap=currentUser?Number(localStorage.getItem('gc_snap_ts_'+currentUser.id)||0):0;const backupAntigo=!snap||Date.now()-snap>7*86400000;const itens=[];if(vencidas)itens.push(`⚠️ ${vencidas} parcela(s) com vencimento estimado ultrapassado`);if(proximas)itens.push(`📅 ${proximas} parcela(s) com vencimento nos próximos 7 dias`);if(pend)itens.push('☁️ Existem alterações aguardando sincronização');if(backupAntigo)itens.push('💾 Não há ponto de restauração recente detectado neste aparelho');el.innerHTML=`<strong>Central de notificações</strong><div class="helper" style="margin-top:5px">${itens.length?itens.map(gc20Esc).join('<br>'):'✓ Nenhum alerta local identificado.'}</div>`;}
+function gc20RenderInadimplencia(){const el=document.getElementById('gc20-inadimplencia');if(!el)return;const hoje=new Date();hoje.setHours(0,0,0,0);const atras=[];for(const d of db.despesas||[]){const c=dadosCartao(d.cartao);if(!c||!d.dataRef)continue;try{const venc=datasFatura(c,d.dataRef).venc;if(!venc)continue;venc.setHours(0,0,0,0);if(venc<hoje)atras.push({d,venc});}catch(e){}}atras.sort((a,b)=>a.venc-b.venc);el.innerHTML=atras.length?`<div class="helper">${atras.length} parcela(s) com vencimento estimado ultrapassado · total bruto ${gc20Din(atras.reduce((s,x)=>s+(Number(x.d.valor)||0),0))}</div>`+atras.slice(0,100).map(x=>`<div class="aj-linha" style="display:block;padding:8px 0"><strong>${gc20Esc(x.d.pessoa||'Sem pessoa')} — ${gc20Din(x.d.valor)}</strong><div class="helper">${gc20Esc(x.d.desc||'Compra')} · ${gc20Esc(x.d.cartao)} · referência ${gc20Esc(x.d.dataRef)} · vencimento ${x.venc.toLocaleDateString('pt-BR')}</div></div>`).join(''):'<div class="helper" style="color:var(--success)">Nenhuma parcela com vencimento estimado ultrapassado foi encontrada.</div>';}
 function gc20FecharMes(){if(!currentUser)return;const mes=document.getElementById('gc20-mes').value||gc20MesAtual(),r=gc20Resumo(mes);const ja=db.gc20Fechamentos.find(x=>x.mes===mes);if(ja&&!ehAdminEfetivo())return toast('Este mês já possui fechamento. Somente administrador pode reabrir.', 'erro');if(ja){if(!confirm('Este mês já foi fechado. Deseja substituir a fotografia do fechamento?'))return;db.gc20Fechamentos=db.gc20Fechamentos.filter(x=>x.mes!==mes);}if(!confirm(`Confirmar fechamento de ${formatarMesAno(mes)}?\nCompras: ${gc20Din(r.compras)}\nRecebimentos: ${gc20Din(r.receb)}\nDiferença de fluxo: ${gc20Din(r.diferenca)}\n\nNenhum lançamento será bloqueado ou alterado.`))return;db.gc20Fechamentos.push({...r,fechadoEm:new Date().toISOString(),fechadoPor:currentUser.nome||'Usuário'});salvarDB();gc20RenderFechamentos();toast('Fechamento registrado.');}
 function gc20ReabrirMes(mes){if(!ehAdminEfetivo())return toast('Apenas administrador pode reabrir fechamento.','erro');if(!confirm('Reabrir o fechamento de '+formatarMesAno(mes)+'? O registro histórico será preservado na auditoria.'))return;const f=db.gc20Fechamentos.find(x=>x.mes===mes);if(f){f.reabertoEm=new Date().toISOString();f.reabertoPor=currentUser.nome;f.status='reaberto';}salvarDB();gc20RenderFechamentos();}
 function gc20RenderFechamentos(){const el=document.getElementById('gc20-fechamentos-lista');if(!el)return;const mes=document.getElementById('gc20-mes')?.value||gc20MesAtual(),r=gc20Resumo(mes),f=db.gc20Fechamentos.find(x=>x.mes===mes);const resumo=document.getElementById('gc20-fechamento-resumo');if(resumo)resumo.innerHTML=f?`Fechado em ${new Date(f.fechadoEm).toLocaleString('pt-BR')} por ${gc20Esc(f.fechadoPor)}. ${Math.abs(f.compras-r.compras)>.009||Math.abs(f.receb-r.receb)>.009?'⚠️ Existem diferenças em relação à fotografia salva.':'✓ Totais conferem com a fotografia salva.'}`:`Mês ainda não fechado. Compras: ${gc20Din(r.compras)} · Recebimentos: ${gc20Din(r.receb)}.`;el.innerHTML=(db.gc20Fechamentos||[]).slice().sort((a,b)=>b.mes.localeCompare(a.mes)).map(x=>`<div class="aj-linha" style="display:flex;justify-content:space-between;gap:8px"><span><strong>${formatarMesAno(x.mes)}</strong><br><small>${gc20Esc(x.status||'Fechado')} · ${gc20Din(x.compras)}</small></span>${x.status==='reaberto'?'':`<button class="btn-small" onclick="gc20ReabrirMes('${x.mes}')">REABRIR</button>`}</div>`).join('')||'<p class="helper">Nenhum mês fechado ainda.</p>';}
@@ -5196,26 +5203,19 @@ function gc32GerarFaturaA4(){
   const cartoes=Object.keys(porCartao).sort((a,b)=>a.localeCompare(b,'pt-BR'));
   let totalGeral=0;
   const blocos=cartoes.map(cartao=>{
-    const itensCartao=porCartao[cartao];
-    const totalCartao=itensCartao.reduce((acc,d)=>acc+(Number(d.valor)||0),0);
-    totalGeral+=totalCartao;
-    const refs=[...new Set(itensCartao.map(d=>String(d.dataRef||'')).filter(Boolean))].sort();
-    const secoes=refs.map(ref=>{
-      const itens=itensCartao.filter(d=>String(d.dataRef||'')===ref).slice().sort((a,b)=>{
-        const da=String(a.dataCompra||a.dataRef||'');const db=String(b.dataCompra||b.dataRef||'');
-        return da.localeCompare(db)||String(a.pessoa||'').localeCompare(String(b.pessoa||''),'pt-BR')||String(a.desc||'').localeCompare(String(b.desc||''),'pt-BR');
-      });
-      const totalRef=itens.reduce((acc,d)=>acc+(Number(d.valor)||0),0);
-      const linhas=itens.map(d=>{
-        const descricao=String(d.desc||'Compra');
-        const mp=descricao.match(/\((\d+)\s*\/\s*(\d+)\)\s*$/);
-        const descricaoLimpa=mp?descricao.replace(/\s*\(\d+\s*\/\s*\d+\)\s*$/,'').trim():descricao;
-        const parcela=mp?`${mp[1]}/${mp[2]}`:'—';
-        return `<tr><td class="date">${brData(d.dataCompra||d.dataRef)}</td><td>${esc(d.pessoa||'NÃO IDENTIFICADA')}</td><td>${esc(descricaoLimpa||'Compra')}</td><td class="installment">${parcela}</td><td class="money">${gc20Din(d.valor)}</td></tr>`;
-      }).join('');
-      return `<div class="invoice-group"><div class="invoice-label"><strong>FATURA ${esc(formatarMesAno(gcMesFaturaVisual(ref)))}</strong><span>Referência: ${esc(formatarMesAno(ref))}</span></div><table><thead><tr><th class="date">DATA</th><th>PESSOA</th><th>DESCRIÇÃO</th><th class="installment">PARCELA</th><th class="money">VALOR</th></tr></thead><tbody>${linhas}</tbody><tfoot><tr><td colspan="4">TOTAL DA FATURA · REF. ${esc(formatarMesAno(ref))}</td><td class="money">${gc20Din(totalRef)}</td></tr></tfoot></table></div>`;
+    const itens=porCartao[cartao].slice().sort((a,b)=>{
+      const da=String(a.dataCompra||a.dataRef||'');const db=String(b.dataCompra||b.dataRef||'');
+      return da.localeCompare(db)||String(a.pessoa||'').localeCompare(String(b.pessoa||''),'pt-BR')||String(a.desc||'').localeCompare(String(b.desc||''),'pt-BR');
+    });
+    const totalCartao=itens.reduce((acc,d)=>acc+(Number(d.valor)||0),0);totalGeral+=totalCartao;
+    const linhas=itens.map(d=>{
+      const descricao=String(d.desc||'Compra');
+      const mp=descricao.match(/\((\d+)\s*\/\s*(\d+)\)\s*$/);
+      const descricaoLimpa=mp?descricao.replace(/\s*\(\d+\s*\/\s*\d+\)\s*$/,'').trim():descricao;
+      const parcela=mp?`${mp[1]}/${mp[2]}`:'—';
+      return `<tr><td class="date">${brData(d.dataCompra||d.dataRef)}</td><td>${esc(d.pessoa||'NÃO IDENTIFICADA')}</td><td>${esc(descricaoLimpa||'Compra')}</td><td class="installment">${parcela}</td><td class="money">${gc20Din(d.valor)}</td></tr>`;
     }).join('');
-    return `<section class="card"><div class="card-head"><div><small>CARTÃO</small><h2>${esc(cartao)}</h2></div><div class="card-total"><small>TOTAL DO CARTÃO</small><strong>${gc20Din(totalCartao)}</strong></div></div>${secoes}</section>`;
+    return `<section class="card"><div class="card-head"><div><small>CARTÃO</small><h2>${esc(cartao)}</h2></div><div class="card-total"><small>TOTAL DO CARTÃO</small><strong>${gc20Din(totalCartao)}</strong></div></div><table><thead><tr><th class="date">DATA</th><th>PESSOA</th><th>DESCRIÇÃO</th><th class="installment">PARCELA</th><th class="money">VALOR</th></tr></thead><tbody>${linhas}</tbody><tfoot><tr><td colspan="4">TOTAL DO CARTÃO · ${esc(cartao)}</td><td class="money">${gc20Din(totalCartao)}</td></tr></tfoot></table></section>`;
   }).join('');
   // A janela é aberta diretamente pelo toque no botão; ao carregar, abre a impressão/PDF sem etapa intermediária.
   const w=window.open('','_blank');
@@ -5224,7 +5224,7 @@ function gc32GerarFaturaA4(){
   const pessoaTexto=pessoaFiltro==='TODOS'?'TODAS AS PESSOAS':pessoaFiltro;
   w.document.open();
   w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fatura GestCard · ${esc(periodoTexto)}</title><style>
-  @page{size:A4 portrait;margin:11mm}*{box-sizing:border-box}body{font:10px Arial,Helvetica,sans-serif;color:#172033;margin:0;background:#fff}header{border-bottom:2px solid #243b63;padding-bottom:9px;margin-bottom:11px}.brand{font-size:20px;font-weight:900;letter-spacing:-.7px;color:#172b4d}.brand span{color:#3976c8}header h1{font-size:15px;margin:7px 0 3px}header p{margin:2px 0;color:#596579;font-size:8.5px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:9px 0 12px}.summary div{border:1px solid #d8deea;border-radius:5px;padding:6px}.summary small{display:block;color:#657189;font-size:7px;font-weight:700}.summary strong{display:block;font-size:12px;margin-top:2px}.invoice-group{margin:7px 0 10px}.invoice-label{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 7px;background:#eef3fa;border:1px solid #d8e1ee;border-bottom:0;border-radius:5px 5px 0 0;color:#172b4d}.invoice-label strong{font-size:9px}.invoice-label span{font-size:8px;color:#596579}.invoice-group table{border:1px solid #d8e1ee}.card{border:1px solid #cfd6e2;border-radius:6px;margin:0 0 10px;padding:7px;break-inside:auto}.card-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfe4ec;padding-bottom:6px;margin-bottom:5px;break-after:avoid}.card-head small{font-size:7px;letter-spacing:1px;color:#64748b;font-weight:800}.card-head h2{font-size:12px;margin:2px 0 0}.card-total{text-align:right}.card-total strong{font-size:13px}table{width:100%;border-collapse:collapse;table-layout:fixed}th{font-size:7px;letter-spacing:.3px;color:#58657a;background:#f1f4f8;text-align:left}td,th{padding:5px 5px;border-bottom:1px solid #e5e9f0;vertical-align:top}td{font-size:8.5px;overflow-wrap:anywhere}.date{width:15%;white-space:nowrap}.installment{width:13%;text-align:center;white-space:nowrap}.money{width:19%;text-align:right;white-space:nowrap}tfoot td{font-weight:800;background:#fafbfd;border-bottom:0}.grand{display:flex;justify-content:space-between;align-items:center;background:#172b4d;color:#fff;border-radius:6px;padding:10px 11px;margin-top:10px;break-inside:avoid}.grand span{font-size:9px;font-weight:800;letter-spacing:.4px}.grand strong{font-size:16px}.note{font-size:7.5px;color:#667085;line-height:1.4;margin-top:9px}.card thead{display:table-header-group}tr{break-inside:avoid} @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  @page{size:A4 portrait;margin:11mm}*{box-sizing:border-box}body{font:10px Arial,Helvetica,sans-serif;color:#172033;margin:0;background:#fff}header{border-bottom:2px solid #243b63;padding-bottom:9px;margin-bottom:11px}.brand{font-size:20px;font-weight:900;letter-spacing:-.7px;color:#172b4d}.brand span{color:#3976c8}header h1{font-size:15px;margin:7px 0 3px}header p{margin:2px 0;color:#596579;font-size:8.5px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:9px 0 12px}.summary div{border:1px solid #d8deea;border-radius:5px;padding:6px}.summary small{display:block;color:#657189;font-size:7px;font-weight:700}.summary strong{display:block;font-size:12px;margin-top:2px}.card{border:1px solid #cfd6e2;border-radius:6px;margin:0 0 10px;padding:7px;break-inside:auto}.card-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfe4ec;padding-bottom:6px;margin-bottom:5px;break-after:avoid}.card-head small{font-size:7px;letter-spacing:1px;color:#64748b;font-weight:800}.card-head h2{font-size:12px;margin:2px 0 0}.card-total{text-align:right}.card-total strong{font-size:13px}table{width:100%;border-collapse:collapse;table-layout:fixed}th{font-size:7px;letter-spacing:.3px;color:#58657a;background:#f1f4f8;text-align:left}td,th{padding:5px 5px;border-bottom:1px solid #e5e9f0;vertical-align:top}td{font-size:8.5px;overflow-wrap:anywhere}.date{width:15%;white-space:nowrap}.installment{width:13%;text-align:center;white-space:nowrap}.money{width:19%;text-align:right;white-space:nowrap}tfoot td{font-weight:800;background:#fafbfd;border-bottom:0}.grand{display:flex;justify-content:space-between;align-items:center;background:#172b4d;color:#fff;border-radius:6px;padding:10px 11px;margin-top:10px;break-inside:avoid}.grand span{font-size:9px;font-weight:800;letter-spacing:.4px}.grand strong{font-size:16px}.note{font-size:7.5px;color:#667085;line-height:1.4;margin-top:9px}.card thead{display:table-header-group}tr{break-inside:avoid} @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
   </style></head><body><header><div class="brand">Gest<span>Card</span></div><h1>FATURA DE CONFERÊNCIA</h1><p>Período: ${esc(periodoTexto)}</p><p>Pessoa: ${esc(pessoaTexto)} · Cartões: ${cartoes.map(esc).join(', ')}</p><p>Responsável: ${esc(currentUser.nome||'Usuário')} · Emitida em ${esc(emitido)}</p></header><div class="summary"><div><small>CARTÕES</small><strong>${cartoes.length}</strong></div><div><small>LANÇAMENTOS</small><strong>${compras.length}</strong></div><div><small>TOTAL GERAL</small><strong>${gc20Din(totalGeral)}</strong></div></div>${blocos}<div class="grand"><span>TOTAL GERAL DA FATURA GESTCARD</span><strong>${gc20Din(totalGeral)}</strong></div><p class="note"><strong>IMPORTANTE:</strong> Demonstrativo interno para conferência com a fatura oficial da administradora. Inclui somente compras registradas no GestCard que correspondem aos filtros atuais do Extrato. Não substitui a fatura oficial nem altera os dados do aplicativo.</p><script>window.addEventListener('load',function(){setTimeout(function(){window.focus();window.print();},350);});<\/script></body></html>`);
   w.document.close();
   toast('Fatura aberta para salvar em PDF.','ok');
@@ -5350,53 +5350,7 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
 
 
 <script>
-/* GestCard 3.2.24 — previsão pessoal em cascata e visualizações do menu Ajustes.
-   Leitura isolada: nunca altera db.despesas/db.cartoes nem chama salvarDB/sincronização. */
-(function(){
- const STORE='gc322_lab_regras_v1';
- const PERSONAL_STORE='gc323_lab_previsoes_v1';
- const LAYOUT_STORE='gc323_ajustes_layout_v1';
- const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const pad=n=>String(n).padStart(2,'0');
- const validDay=n=>Number.isFinite(Number(n))&&Number(n)>=1&&Number(n)<=31?Math.floor(Number(n)):null;
- const monthOf=d=>String(d||'').slice(0,7);
- const add=(ym,n)=>{let [y,m]=ym.split('-').map(Number);m+=n;while(m>12){m-=12;y++;}while(m<1){m+=12;y--;}return `${y}-${pad(m)}`;};
- const diff=(a,b)=>{let [ay,am]=a.split('-').map(Number),[by,bm]=b.split('-').map(Number);return (by-ay)*12+bm-am;};
- const label=ym=>/^\d{4}-\d{2}$/.test(ym||'')?new Date(+ym.slice(0,4),+ym.slice(5,7)-1,1).toLocaleDateString('pt-BR',{month:'short',year:'numeric'}):'Sem competência';
- const money=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
- const cards=()=>typeof db!=='undefined'&&Array.isArray(db.cartoes)?db.cartoes.map(c=>typeof c==='string'?{nome:c}:c).filter(c=>c&&c.nome&&!(db.cartoesInativos||[]).includes(c.nome)):[];
- const expenses=()=>{try{const a=typeof obterDespesasPermitidas==='function'?obterDespesasPermitidas():(typeof db!=='undefined'&&Array.isArray(db.despesas)?db.despesas:[]);return Array.isArray(a)?a.filter(d=>d&&d.cartao):[];}catch(e){return [];}};
- const rules=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')||{};}catch(e){return {};}};
- const save=r=>{try{localStorage.setItem(STORE,JSON.stringify(r));}catch(e){}}
- const personalRules=()=>{try{return JSON.parse(localStorage.getItem(PERSONAL_STORE)||'{}')||{};}catch(e){return {};}};
- const savePersonal=r=>{try{localStorage.setItem(PERSONAL_STORE,JSON.stringify(r));}catch(e){}};
- const monthDate=(ym,day)=>{if(!/^\d{4}-\d{2}$/.test(ym||''))return '';const [y,m]=ym.split('-').map(Number),last=new Date(y,m,0).getDate();return `${y}-${pad(m)}-${pad(Math.min(day||1,last))}`;};
- const personalFor=(card,ref,due)=>{const all=personalRules()[card]||{};const anchors=Object.keys(all).filter(k=>k<=ref&&/^\d{4}-\d{2}$/.test(k)&&/^\d{4}-\d{2}-\d{2}$/.test(all[k])).sort();if(!anchors.length)return {month:ref,date:monthDate(ref,due||1)};const anchor=anchors[anchors.length-1],target=all[anchor],shift=diff(anchor,target.slice(0,7)),month=add(ref,shift),day=Number(target.slice(8,10))||due||1;return {month,date:monthDate(month,day)};};
- const purchase=d=>String(d.dataCompra||d.data||'').slice(0,10);
- const baseDesc=d=>String(d.desc||'Compra').replace(/\s*\(\d+\/\d+\)\s*$/,'').trim();
- const groupKey=d=>[d.cartao||'',d.pessoa||'',baseDesc(d),purchase(d),Number(d.valor||0).toFixed(2)].join('|');
- const data=()=>{const all=expenses(),first=new Map();all.forEach(d=>{const ref=monthOf(d.dataRef);if(!/^\d{4}-\d{2}$/.test(ref))return;const k=groupKey(d);if(!first.has(k)||ref<first.get(k))first.set(k,ref);});return all.map(d=>{const ref=monthOf(d.dataRef)||monthOf(purchase(d));const p=purchase(d);const k=groupKey(d);return {...d,_actual:ref,_purchase:p,_group:k,_first:first.get(k)||ref,_value:Number(typeof getValorAjustadoEmprestimo==='function'?getValorAjustadoEmprestimo(d):d.valor)||0};}).filter(d=>/^\d{4}-\d{2}$/.test(d._actual));};
- function model(){const cs=cards(),ds=data(),rs=rules();return cs.map(c=>{const name=c.nome,close=validDay(c.fechamento),due=validDay(c.vencimento),best=validDay(c.melhorDia)||(close?(close<31?close+1:1):1),r=rs[name]||{},cut=validDay(r.corte)||best,after=r.depois||'next';const items=ds.filter(d=>d.cartao===name).map(d=>{let test=d._actual; if(/^\d{4}-\d{2}-\d{2}$/.test(d._purchase)){const pm=monthOf(d._purchase),day=Number(d._purchase.slice(8,10));const origin=day>=cut?(after==='same'?pm:add(pm,1)):pm;const offset=diff(d._first,d._actual);test=add(origin,offset);}const personal=personalFor(name,d._actual,due||13);return {...d,_test:test,_personal:personal.month,_personalDate:personal.date};});return {name,close,due,best,cut,after,items};});}
- function invoiceGroups(items,key){const map=new Map();items.forEach(d=>{const ref=d[key];if(!map.has(ref))map.set(ref,[]);map.get(ref).push(d);});return [...map.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([ref,rows])=>({ref,rows,total:rows.reduce((s,d)=>s+d._value,0)}));}
- function installLayout(root){if(root.querySelector('#gc323-layout-switch'))return;const bar=document.createElement('div');bar.id='gc323-layout-switch';bar.className='gc323-layout-switch';bar.innerHTML=`<button type="button" data-mode="mini" onclick="gc323SetLayout('mini')"><span class="material-icons-outlined">dashboard</span>MINIATURAS</button><button type="button" data-mode="lista" onclick="gc323SetLayout('lista')"><span class="material-icons-outlined">view_list</span>LISTA</button><button type="button" data-mode="detalhe" onclick="gc323SetLayout('detalhe')"><span class="material-icons-outlined">view_agenda</span>DETALHES</button><button type="button" data-mode="icones" onclick="gc323SetLayout('icones')"><span class="material-icons-outlined">apps</span>ÍCONES</button>`;root.insertBefore(bar,root.firstChild);let mode='mini';try{mode=localStorage.getItem(LAYOUT_STORE)||'mini';}catch(e){}applyLayout(root,mode);}
- function applyLayout(root,mode){const valid=['mini','lista','detalhe','icones'].includes(mode)?mode:'mini';root.setAttribute('data-gc323-layout',valid);const bar=root.querySelector('#gc323-layout-switch');if(bar)bar.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===valid));}
- window.gc323SetLayout=function(mode){const root=document.getElementById('tela-config');if(!root)return;applyLayout(root,mode);try{localStorage.setItem(LAYOUT_STORE,mode);}catch(e){}};
- window.gc323SetPersonal=function(card,ref,date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return;const opened=[...document.querySelectorAll('[id$="-body"]')].filter(el=>el.style.display!=='none').map(el=>el.id);const r=personalRules();r[card]=r[card]||{};r[card][ref]=date;savePersonal(r);render();opened.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='block';});};
- window.gc323ClearPersonal=function(card,ref){const opened=[...document.querySelectorAll('[id$="-body"]')].filter(el=>el.style.display!=='none').map(el=>el.id);const r=personalRules();if(r[card]){delete r[card][ref];if(!Object.keys(r[card]).length)delete r[card];savePersonal(r);}render();opened.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='block';});};
- function install(){const root=document.getElementById('tela-config');if(!root)return;installLayout(root);if(root.querySelector('#gc322-lab-card')){render();return;}const labelEl=document.createElement('div');labelEl.className='section-label';labelEl.textContent='🧪 Laboratório experimental';const card=document.createElement('div');card.className='card acc-card';card.id='gc322-lab-card';card.innerHTML=`<div class="acc-head" onclick="gc322LabOpen(this)"><span class="material-icons-outlined">science</span><span class="acc-title">Laboratório de Faturas<small style="display:block;font-size:.68rem;color:var(--text-light);font-weight:600;">Fatura real × simulação · análise por cartão, fatura e compra</small></span><span class="material-icons-outlined acc-chev">expand_more</span></div><div class="acc-body"><p class="helper">O painel abre automaticamente com os lançamentos reais. Expanda um cartão, depois uma fatura, para chegar às compras. Ajuste somente a regra do TESTE e veja as duas colunas mudarem em todos os níveis.</p><div id="gc322-lab-summary"></div><div id="gc322-lab-cards" style="margin-top:10px;"></div><p class="helper" style="margin-top:12px;">ATUAL usa a competência salva (dataRef). TESTE aplica a regra experimental. PESSOAL permite corrigir a previsão de vencimento e desloca as faturas seguintes pelo mesmo ciclo. Os ajustes ficam separados no aparelho e não editam compras, parcelas, faturas oficiais, cartões ou sincronização.</p></div>`;root.append(labelEl,card);render();}
- window.gc322LabSet=function(name,key,value){const opened=[...document.querySelectorAll('[id$="-body"]')].filter(el=>el.style.display!=='none').map(el=>el.id);const r=rules();r[name]=r[name]||{};r[name][key]=value;save(r);render();opened.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='block';});};
- window.gc322LabToggle=function(id){const el=document.getElementById(id);if(el)el.style.display=el.style.display==='none'?'block':'none';};
- window.gc322LabOpen=function(head){if(!head)return;head.parentElement.classList.toggle('open');render();};
- function render(){const host=document.getElementById('gc322-lab-cards'),summary=document.getElementById('gc322-lab-summary');if(!host||!summary)return;const ms=model(),all=ms.flatMap(c=>c.items),actual=all.reduce((s,d)=>s+d._value,0),changed=all.filter(d=>d._actual!==d._test).length,testTotal=actual;
- summary.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;"><div style="border:1px solid var(--border);border-radius:10px;padding:10px;"><small style="font-weight:800;color:var(--primary);">ATUAL · DADOS REAIS</small><div style="font-size:1.12rem;font-weight:900;">${money(actual)}</div><small class="helper">${all.length} lançamentos</small></div><div style="border:1px solid var(--success);border-radius:10px;padding:10px;"><small style="font-weight:800;color:var(--success);">TESTE · SIMULAÇÃO</small><div style="font-size:1.12rem;font-weight:900;">${money(testTotal)}</div><small class="helper">${changed} competências alteradas</small></div></div>`;
- if(!ms.length){host.innerHTML='<p class="helper">Nenhum cartão ativo cadastrado.</p>';return;}
- host.innerHTML=ms.map((c,i)=>{const actualGroups=invoiceGroups(c.items,'_actual'),testGroups=invoiceGroups(c.items,'_test'),personalGroups=invoiceGroups(c.items,'_personal'),refs=[...new Set([...actualGroups.map(x=>x.ref),...testGroups.map(x=>x.ref),...personalGroups.map(x=>x.ref)])].sort();const at=c.items.reduce((s,d)=>s+d._value,0),changedCard=c.items.filter(d=>d._actual!==d._test).length;const id='gc322-card-'+i;const escName=encodeURIComponent(c.name);return `<section style="border:1px solid var(--border);border-radius:12px;margin:9px 0;overflow:hidden;"><div id="${id}" style="padding:11px;background:var(--bg);cursor:pointer;" onclick="gc322LabToggle('${id}-body')"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><strong>💳 ${esc(c.name)}</strong><strong>${money(at)}</strong></div><small style="display:block;color:var(--text-light);margin-top:4px;">Fecha dia ${c.close||'—'} · melhor dia ${c.best||'—'} · vence dia ${c.due||'—'} · ${c.items.length} lançamento(s)</small><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px;"><div style="font-size:.68rem;padding:6px;border-radius:7px;background:var(--surface);">ATUAL<br><strong>${money(at)}</strong><small style="display:block;">${actualGroups.length} faturas</small></div><div style="font-size:.68rem;padding:6px;border-radius:7px;background:rgba(16,185,129,.08);color:var(--success);">TESTE<br><strong>${money(at)}</strong><small style="display:block;">${testGroups.length} faturas</small></div><div style="font-size:.68rem;padding:6px;border-radius:7px;background:rgba(59,130,246,.08);color:var(--primary);">PESSOAL<br><strong>${money(at)}</strong><small style="display:block;">${personalGroups.length} previsões</small></div></div></div><div id="${id}-body" style="display:none;padding:10px;border-top:1px solid var(--border);"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;"><div><label style="font-size:.68rem;font-weight:800;">DIA DE CORTE NO TESTE</label><input class="form-input" type="number" min="1" max="31" value="${c.cut}" onchange="gc322LabSet(decodeURIComponent('${escName}'),'corte',this.value)" style="padding:8px;"></div><div><label style="font-size:.68rem;font-weight:800;">APÓS O CORTE</label><select class="form-input" onchange="gc322LabSet(decodeURIComponent('${escName}'),'depois',this.value)" style="padding:8px;"><option value="next" ${c.after==='next'?'selected':''}>Próxima fatura</option><option value="same" ${c.after==='same'?'selected':''}>Ainda nesta fatura</option></select></div></div><div class="helper" style="margin-bottom:8px;">A regra oficial continua intacta. O TESTE usa o dia de corte escolhido e a opção acima.</div>${refs.map((ref,j)=>{const a=actualGroups.find(x=>x.ref===ref),t=testGroups.find(x=>x.ref===ref),p=personalGroups.find(x=>x.ref===ref),aRows=a?a.rows:[],tRows=t?t.rows:[],pRows=p?p.rows:[],aTotal=a?a.total:0,tTotal=t?t.total:0,pTotal=p?p.total:0;const iid=id+'-inv-'+j;const personalDate=personalFor(c.name,ref,c.due||13).date;const escCard=encodeURIComponent(c.name);const rowKey=d=>String(d.id==null?'':d.id)+'|'+d._purchase+'|'+d.desc+'|'+d.pessoa+'|'+d._value;const rows=[...new Map([...aRows,...tRows].map(d=>[rowKey(d),d])).values()];return `<div style="border:1px solid var(--border);border-radius:9px;margin:7px 0;overflow:hidden;"><div style="padding:9px;cursor:pointer;" onclick="gc322LabToggle('${iid}-body')"><strong>🧾 ${esc(label(ref))}</strong><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px;"><div style="font-size:.7rem;background:var(--bg);padding:7px;border-radius:6px;">ATUAL<br><strong>${money(aTotal)}</strong></div><div style="font-size:.7rem;background:rgba(16,185,129,.08);padding:7px;border-radius:6px;color:var(--success);">TESTE<br><strong>${money(tTotal)}</strong></div><div style="font-size:.7rem;background:rgba(59,130,246,.08);padding:7px;border-radius:6px;color:var(--primary);">PESSOAL<br><strong>${money(pTotal)}</strong></div></div></div><div id="${iid}-body" style="display:none;border-top:1px solid var(--border);padding:8px;"><div style="padding:9px;border:1px solid color-mix(in srgb,var(--primary) 30%,var(--border));border-radius:9px;margin-bottom:9px;background:color-mix(in srgb,var(--primary) 5%,var(--surface));"><strong style="font-size:.78rem;">AJUSTAR PREVISÃO PESSOAL</strong><small style="display:block;color:var(--text-light);margin:3px 0 7px;">Escolha o vencimento correto. Esta fatura e as próximas serão deslocadas pelo mesmo ciclo, sem alterar os dados oficiais.</small><input aria-label="Vencimento previsto pessoal" class="form-input" type="date" value="${personalDate}" onchange="gc323SetPersonal(decodeURIComponent('${escCard}'),'${ref}',this.value)" style="padding:8px;"><button class="btn btn-outline" style="margin-top:6px;padding:6px 9px;font-size:.68rem;" onclick="gc323ClearPersonal(decodeURIComponent('${escCard}'),'${ref}')">DESFAZER AJUSTE DESTA REFERÊNCIA</button></div>${rows.map(d=>{const ar=aRows.find(x=>rowKey(x)===rowKey(d)),tr=tRows.find(x=>rowKey(x)===rowKey(d));return `<div style="padding:8px 2px;border-bottom:1px solid var(--border);"><strong style="font-size:.8rem;">${esc(baseDesc(d))}</strong><small style="display:block;color:var(--text-light);">${esc(d.pessoa||'Sem pessoa')} · compra ${esc(d._purchase.split('-').reverse().join('/'))} · ${money(d._value)}</small><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px;"><div style="font-size:.68rem;background:var(--bg);padding:7px;border-radius:6px;">ATUAL<br><strong>${ar?esc(label(ar._actual)):'—'}</strong></div><div style="font-size:.68rem;background:rgba(16,185,129,.08);color:var(--success);padding:7px;border-radius:6px;font-weight:800;">TESTE<br><strong>${tr?esc(label(tr._test)):'—'}</strong></div><div style="font-size:.68rem;background:rgba(59,130,246,.08);color:var(--primary);padding:7px;border-radius:6px;font-weight:800;">PESSOAL<br><strong>${esc(label(personalFor(c.name,d._actual,c.due||13).month))}</strong></div></div></div>`;}).join('')||'<small class="helper">Sem compras nesta fatura.</small>'}</div></div>`;}).join('')||'<p class="helper">Este cartão ainda não tem compras lançadas.</p>'}</div></section>`;}).join('');
- }
- window.gc322LabRender=render;
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();setTimeout(install,700);
- // Mantém a visão sincronizada quando o usuário volta para Ajustes após editar dados na aplicação.
- const oldAtualizar=window.atualizarTelaAtual;if(typeof oldAtualizar==='function')window.atualizarTelaAtual=function(){const r=oldAtualizar.apply(this,arguments);try{render();}catch(e){}return r;};
-})();
+/* GestCard 3.2.25: código experimental do Laboratório removido. */
 </script>
 
 </body>
