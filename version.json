@@ -1,7 +1,8 @@
 {
-  "versao": "3.2.26",
-  "data": "2026-12-06",
+  "versao": "3.5.0",
+  "data": "2026-12-10",
   "notas": [
+    "GestCard 3.5.0 — consolidação: corrige o ciclo das faturas para vencimentos no início do mês (fecha 26/11, vence 02/12) e após o fechamento (fecha 05/12, vence 13/12), mantendo dataRef e valores; Ajustes recolhido por padrão; Laboratório removido; funções e dados preservados.",
     "GestCard 3.2.24 — previsão pessoal de vencimento em cascata no Laboratório, isolada dos dados oficiais; quatro modos de visualização do menu Ajustes (miniaturas, lista, detalhes e ícones).",
     "GestCard 3.2.23 — corrige a atualização do Laboratório ao abrir após carregar o perfil; usa a mesma fonte de despesas permitidas do app. Mantém a simulação ATUAL × TESTE isolada, sem alterar banco, lançamentos ou sincronização.",
     "GestCard 3.2.22 — Laboratório comparativo hierárquico: abre automaticamente com todos os cartões ativos e dados reais; comparação ATUAL × TESTE em duas colunas por cartão, fatura e compra; permite ajustar dia de corte e regra após o corte; preserva o intervalo mensal das parcelas. Simulação isolada, sem alterar banco, lançamentos, datas reais ou sincronização.",
