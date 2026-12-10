@@ -1792,7 +1792,7 @@
         <div id="tela-config" class="tela" style="display: none;">
             <!-- GestCard 1.5: integridade, auditoria e histórico -->
             <div class="section-label">🛡️ Gestão e integridade</div>
-            <div class="card acc-card open" id="gc15-auditoria-card">
+            <div class="card acc-card" id="gc15-auditoria-card">
                 <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">fact_check</span><span class="acc-title">Central de Auditoria</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
                 <div class="acc-body">
                     <p class="helper">Analisa lançamentos e recebimentos em busca de possíveis duplicidades, campos ausentes e inconsistências. A análise é somente leitura: nenhum dado será corrigido ou apagado automaticamente.</p>
@@ -1811,7 +1811,7 @@
             </div>
             <div class="card" style="padding:12px;"><strong>Proteção de acesso</strong><p class="helper" style="margin:6px 0 0;">O GestCard mantém a autenticação e as permissões já existentes. A versão 1.5 adiciona limitação temporária de tentativas incorretas neste aparelho. A proteção não substitui PIN forte, HTTPS e as regras de acesso da nuvem.</p></div>
             <div class="section-label">🚀 GestCard 2.0 — Gestão avançada</div>
-            <div class="card acc-card open" id="gc20-painel-card">
+            <div class="card acc-card" id="gc20-painel-card">
               <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">insights</span><span class="acc-title">Painel financeiro 2.0</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
               <div class="acc-body">
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
@@ -1851,7 +1851,7 @@
             </div>
             <div class="section-label">🛡️ Segurança, dados e manutenção</div>
             <div class="section-label">👤 Meu perfil</div>
-            <div class="card acc-card open">
+            <div class="card acc-card">
 <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">person</span><span class="acc-title">Meu perfil e acesso</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
 <div class="acc-body"><div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;"><span class="helper" style="margin:0;">Seus dados (pessoas, cartões e lançamentos) são só seus.</span><button class="btn-small" style="color:var(--text-light); white-space:nowrap; padding:5px 9px; font-size:0.72rem;" onclick="fazerLogout()"><span class="material-icons-outlined" style="font-size:0.95rem; vertical-align:middle;">logout</span> Desconectar</button></div><button class="btn btn-outline" style="color:var(--success); border-color:var(--success);" onclick="baixarExcelUsuario()"><span class="material-icons-outlined">table_view</span> BAIXAR MEU EXCEL (CSV)</button></div>
 </div>
@@ -2052,7 +2052,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.2.27'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.5.0'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -4919,13 +4919,17 @@
     }
     function usarMesSugerido(ym) { document.getElementById('data-compra-ref').value = ym; avaliarViradaCompra(); }
 
-    // dataRef identifica a competência da compra. O fechamento e o vencimento pertencem ao ciclo seguinte.
-    // Ex.: referência NOV/26 + fechamento 05 + vencimento 13 => fecha 05/12/26 e vence 13/12/26.
+    // dataRef identifica a competência da compra; o vencimento é no mês seguinte.
+    // Se o vencimento ocorre depois do fechamento (ex.: fecha 05, vence 13),
+    // o fechamento também fica no mês seguinte à referência. Se vence no início
+    // do mês (ex.: fecha 26, vence 02), o fechamento fica no próprio mês da
+    // referência e o vencimento no mês seguinte. Não altera dataRef nem valores.
     function datasFatura(c, ym) {
         const f = diaValido(c && c.fechamento), v = diaValido(c && c.vencimento);
         if (!f || !v || !/^\d{4}-\d{2}$/.test(String(ym || ''))) return null;
-        const mesCiclo = mesMais(ym, 1);
-        return { fecha: dataNoMes(mesCiclo, f), venc: v > f ? dataNoMes(mesCiclo, v) : dataNoMes(mesMais(mesCiclo, 1), v) };
+        const mesFechamento = v > f ? mesMais(ym, 1) : ym;
+        const mesVencimento = mesMais(ym, 1);
+        return { fecha: dataNoMes(mesFechamento, f), venc: dataNoMes(mesVencimento, v) };
     }
     function faturasDoCartao(c, hoje, despesas) {
         const mesAtual = `${hoje.getFullYear()}-${pushPad(hoje.getMonth() + 1)}`, pagas = c.pagas || [], pend = [], jaPagas = [];
@@ -5358,7 +5362,7 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
 
 
 <script>
-/* GestCard 3.2.27 — visualizações do menu Ajustes (sem Laboratório). */
+/* GestCard 3.5.0 — visualizações do menu Ajustes (painéis recolhidos por padrão). */
 (function(){
  const LAYOUT_STORE='gc323_ajustes_layout_v1';
  function installLayout(root){
