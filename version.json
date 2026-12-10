@@ -1,8 +1,8 @@
 {
-  "versao": "3.2.26",
-  "data": "2026-12-06",
+  "versao": "3.2.25",
+  "data": "2026-12-09",
   "notas": [
-    "GestCard 3.2.24 — previsão pessoal de vencimento em cascata no Laboratório, isolada dos dados oficiais; quatro modos de visualização do menu Ajustes (miniaturas, lista, detalhes e ícones).",
+    "GestCard 3.2.25 — consolidação baseada no pacote 3.2.23. dataRef selecionada no lançamento passa a ser soberana: a sugestão automática não a substitui. O vencimento passa a ser configurável por cartão como mesmo mês ou mês seguinte à referência, com vigência e histórico de ciclos; ciclos sem configuração explícita ficam sinalizados para conferência e não entram em indicadores de atraso/próximos vencimentos. Removido o Laboratório experimental de Faturas e seu código. Service Worker atualizado para cache 3.2.25 e pré-cache limitado aos arquivos existentes no pacote. Banco, compras e referências históricas não são migrados ou reclassificados.",
     "GestCard 3.2.23 — corrige a atualização do Laboratório ao abrir após carregar o perfil; usa a mesma fonte de despesas permitidas do app. Mantém a simulação ATUAL × TESTE isolada, sem alterar banco, lançamentos ou sincronização.",
     "GestCard 3.2.22 — Laboratório comparativo hierárquico: abre automaticamente com todos os cartões ativos e dados reais; comparação ATUAL × TESTE em duas colunas por cartão, fatura e compra; permite ajustar dia de corte e regra após o corte; preserva o intervalo mensal das parcelas. Simulação isolada, sem alterar banco, lançamentos, datas reais ou sincronização.",
     "GestCard 3.2.20 — adiciona Laboratório de Faturas em Ajuste para simular, sem persistência ou sincronização, o mês de referência separado das datas de fechamento e vencimento. A regra atual permanece intacta; modo experimental desativado por padrão.",
