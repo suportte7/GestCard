@@ -1361,6 +1361,67 @@
 #tela-analises .gc-month-control .gc-period-toggle{font-size:.72rem}
 #tela-analises .date-custom-grid{margin:0 0 10px}
 </style>
+
+<style id="gc351-visual-refinements">
+/* GestCard 3.5.1 — somente refinamentos visuais solicitados. */
+/* Calendário: mesma escala tipográfica, altura e acabamento dos indicadores da Visão. */
+#tela-calendario .metric-grid {
+  display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important; margin:0 0 2px!important;
+}
+#tela-calendario .metric {
+  min-width:0!important; min-height:66px!important; display:flex!important;
+  flex-direction:column!important; justify-content:center!important; align-items:center!important;
+  gap:4px!important; padding:8px 7px!important;
+  border:1px solid var(--gc216-line,var(--border))!important;
+  border-radius:12px!important;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--surface) 96%,var(--primary)),var(--surface) 72%)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.09)!important; text-align:center!important;
+}
+#tela-calendario .metric:first-child { border-top:2px solid color-mix(in srgb,var(--primary) 75%,transparent)!important; }
+#tela-calendario .metric:nth-child(2) { border-top:2px solid color-mix(in srgb,var(--success) 75%,transparent)!important; }
+#tela-calendario .metric:nth-child(3) { border-top:2px solid color-mix(in srgb,var(--danger) 75%,transparent)!important; }
+#tela-calendario .metric small { font-size:.59rem!important; line-height:1.1!important; letter-spacing:.035em!important; font-weight:850!important; color:var(--text-light)!important; }
+#tela-calendario .metric strong { font-size:clamp(.78rem,3.4vw,.98rem)!important; line-height:1.1!important; font-weight:900!important; letter-spacing:-.035em!important; font-variant-numeric:tabular-nums!important; overflow-wrap:anywhere!important; }
+@media(min-width:700px){#tela-calendario .metric{min-height:72px!important;padding:10px 8px!important}}
+@media(max-width:420px){#tela-calendario .metric{min-height:61px!important;padding:7px 5px!important}#tela-calendario .metric strong{font-size:clamp(.78rem,3.4vw,.98rem)!important}}
+
+/* Visão: o modo ativo fica preenchido, não apenas com a fonte colorida. */
+#tela-dashboard .gc216-people-panel .dash-tabs .dash-tab-btn {
+  border:1px solid color-mix(in srgb,var(--primary) 35%,var(--border))!important;
+  background:var(--surface)!important; color:var(--text-light)!important;
+  box-shadow:none!important;
+}
+#tela-dashboard .gc216-people-panel .dash-tabs .dash-tab-btn.active {
+  background:var(--primary)!important; color:#fff!important;
+  border-color:var(--primary)!important;
+  box-shadow:0 4px 12px color-mix(in srgb,var(--primary) 34%,transparent)!important;
+  transform:translateY(-1px);
+}
+[data-tone="claro"] #tela-dashboard .gc216-people-panel .dash-tabs .dash-tab-btn.active {color:#fff!important}
+
+/* Ajustes: seletor dos quatro modos mais baixo e sem uma moldura grande. */
+#tela-config .gc323-layout-switch {
+  display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:4px!important; padding:3px!important; margin:0 0 7px!important;
+  border:0!important; border-radius:10px!important;
+  background:color-mix(in srgb,var(--bg) 82%,var(--surface))!important;
+}
+#tela-config .gc323-layout-switch button {
+  min-width:0!important; min-height:30px!important; padding:5px 2px!important;
+  flex-direction:row!important; justify-content:center!important; gap:3px!important;
+  border-radius:8px!important; font-size:clamp(.48rem,1.8vw,.59rem)!important;
+  line-height:1!important; white-space:nowrap!important;
+}
+#tela-config .gc323-layout-switch button .material-icons-outlined {font-size:15px!important}
+#tela-config .gc323-layout-switch button.active {
+  background:var(--primary)!important; color:#fff!important; border-color:var(--primary)!important;
+  box-shadow:0 2px 7px color-mix(in srgb,var(--primary) 25%,transparent)!important;
+}
+/* Administração é movida pelo script para logo após o seletor; continua oculta para não-admin. */
+#tela-config > #admin-panel { margin:0 0 8px!important; }
+</style>
+
 </head>
 <body>
 
@@ -2052,7 +2113,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.5.0'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.5.1'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -5366,12 +5427,18 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
 (function(){
  const LAYOUT_STORE='gc323_ajustes_layout_v1';
  function installLayout(root){
-  if(!root || root.querySelector('#gc323-layout-switch')) return;
-  const bar=document.createElement('div');
-  bar.id='gc323-layout-switch';
-  bar.className='gc323-layout-switch';
-  bar.innerHTML=`<button type="button" data-mode="mini" onclick="gc323SetLayout('mini')"><span class="material-icons-outlined">dashboard</span>MINIATURAS</button><button type="button" data-mode="lista" onclick="gc323SetLayout('lista')"><span class="material-icons-outlined">view_list</span>LISTA</button><button type="button" data-mode="detalhe" onclick="gc323SetLayout('detalhe')"><span class="material-icons-outlined">view_agenda</span>DETALHES</button><button type="button" data-mode="icones" onclick="gc323SetLayout('icones')"><span class="material-icons-outlined">apps</span>ÍCONES</button>`;
-  root.insertBefore(bar,root.firstChild);
+  if(!root) return;
+  let bar=root.querySelector('#gc323-layout-switch');
+  if(!bar){
+   bar=document.createElement('div');
+   bar.id='gc323-layout-switch';
+   bar.className='gc323-layout-switch';
+   bar.innerHTML=`<button type="button" data-mode="mini" onclick="gc323SetLayout('mini')"><span class="material-icons-outlined">dashboard</span>MINIATURAS</button><button type="button" data-mode="lista" onclick="gc323SetLayout('lista')"><span class="material-icons-outlined">view_list</span>LISTA</button><button type="button" data-mode="detalhe" onclick="gc323SetLayout('detalhe')"><span class="material-icons-outlined">view_agenda</span>DETALHES</button><button type="button" data-mode="icones" onclick="gc323SetLayout('icones')"><span class="material-icons-outlined">apps</span>ÍCONES</button>`;
+   root.insertBefore(bar,root.firstChild);
+  }
+  /* Mantém o painel de administração no topo do menu para quem tem acesso; o display:none original permanece para os demais. */
+  const admin=root.querySelector('#admin-panel');
+  if(admin && bar.nextElementSibling!==admin) root.insertBefore(admin,bar.nextSibling);
   let mode='mini'; try{mode=localStorage.getItem(LAYOUT_STORE)||'mini';}catch(e){}
   applyLayout(root,mode);
  }
