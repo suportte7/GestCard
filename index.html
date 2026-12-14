@@ -1363,16 +1363,17 @@
 </style>
 
 <style id="gc351-visual-refinements">
-/* GestCard 3.5.1 — somente refinamentos visuais solicitados. */
+/* GestCard 3.5.2 — altura dos cards do Calendário igual à Visão. */
 /* Calendário: mesma escala tipográfica, altura e acabamento dos indicadores da Visão. */
 #tela-calendario .metric-grid {
   display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important;
   gap:8px!important; margin:0 0 2px!important;
 }
 #tela-calendario .metric {
-  min-width:0!important; min-height:66px!important; display:flex!important;
-  flex-direction:column!important; justify-content:center!important; align-items:center!important;
-  gap:4px!important; padding:8px 7px!important;
+  box-sizing:border-box!important; width:100%!important; height:40px!important; min-height:40px!important;
+  min-width:0!important; display:flex!important; flex-direction:column!important;
+  justify-content:center!important; align-items:center!important;
+  gap:2px!important; padding:3px 6px!important;
   border:1px solid var(--gc216-line,var(--border))!important;
   border-radius:12px!important;
   background:linear-gradient(155deg,color-mix(in srgb,var(--surface) 96%,var(--primary)),var(--surface) 72%)!important;
@@ -1381,10 +1382,9 @@
 #tela-calendario .metric:first-child { border-top:2px solid color-mix(in srgb,var(--primary) 75%,transparent)!important; }
 #tela-calendario .metric:nth-child(2) { border-top:2px solid color-mix(in srgb,var(--success) 75%,transparent)!important; }
 #tela-calendario .metric:nth-child(3) { border-top:2px solid color-mix(in srgb,var(--danger) 75%,transparent)!important; }
-#tela-calendario .metric small { font-size:.59rem!important; line-height:1.1!important; letter-spacing:.035em!important; font-weight:850!important; color:var(--text-light)!important; }
-#tela-calendario .metric strong { font-size:clamp(.78rem,3.4vw,.98rem)!important; line-height:1.1!important; font-weight:900!important; letter-spacing:-.035em!important; font-variant-numeric:tabular-nums!important; overflow-wrap:anywhere!important; }
-@media(min-width:700px){#tela-calendario .metric{min-height:72px!important;padding:10px 8px!important}}
-@media(max-width:420px){#tela-calendario .metric{min-height:61px!important;padding:7px 5px!important}#tela-calendario .metric strong{font-size:clamp(.78rem,3.4vw,.98rem)!important}}
+#tela-calendario .metric small { font-size:.52rem!important; line-height:1!important; letter-spacing:.035em!important; font-weight:850!important; color:var(--text-light)!important; margin:0!important; }
+#tela-calendario .metric strong { font-size:clamp(.96rem,4.1vw,1.12rem)!important; line-height:1!important; font-weight:900!important; letter-spacing:-.035em!important; font-variant-numeric:tabular-nums!important; overflow-wrap:anywhere!important; margin:0!important; }
+@media(max-width:390px){#tela-calendario .metric{height:37px!important;min-height:37px!important;padding:2px 4px!important}#tela-calendario .metric strong{font-size:.94rem!important}}
 
 /* Visão: o modo ativo fica preenchido, não apenas com a fonte colorida. */
 #tela-dashboard .gc216-people-panel .dash-tabs .dash-tab-btn {
@@ -2113,7 +2113,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.5.1'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.5.2'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
