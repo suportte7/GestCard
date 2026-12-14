@@ -1400,7 +1400,7 @@
 }
 [data-tone="claro"] #tela-dashboard .gc216-people-panel .dash-tabs .dash-tab-btn.active {color:#fff!important}
 
-/* Ajustes: seletor dos quatro modos mais baixo e sem uma moldura grande. */
+/* Ajustes: seletor compacto; Administração permanece no fim do menu. */
 #tela-config .gc323-layout-switch {
   display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important;
   gap:4px!important; padding:3px!important; margin:0 0 7px!important;
@@ -1418,8 +1418,35 @@
   background:var(--primary)!important; color:#fff!important; border-color:var(--primary)!important;
   box-shadow:0 2px 7px color-mix(in srgb,var(--primary) 25%,transparent)!important;
 }
-/* Administração é movida pelo script para logo após o seletor; continua oculta para não-admin. */
-#tela-config > #admin-panel { margin:0 0 8px!important; }
+/* ADMIN no fim, com ícone no mesmo padrão das demais categorias. */
+#tela-config > #admin-panel { margin:12px 0 8px!important; }
+#tela-config #admin-panel .gc-admin-section-label {
+  display:flex;align-items:center;gap:7px;margin:10px 0 7px;padding:8px 10px;
+  border:1px solid var(--border);border-radius:10px;background:var(--surface);
+  color:var(--danger);font-size:.72rem;font-weight:900;letter-spacing:.035em;
+}
+#tela-config #admin-panel .gc-admin-section-label .material-icons-outlined{font-size:19px;line-height:1}
+/* Miniaturas e Ícones: cards ADMIN lado a lado, sem régua separando cada card. */
+#tela-config[data-gc323-layout="mini"] #admin-panel > .acc-card,
+#tela-config[data-gc323-layout="icones"] #admin-panel > .acc-card {
+  display:inline-block;vertical-align:top;box-sizing:border-box;margin:0 5px 7px 0!important;
+  border:1px solid var(--border)!important;border-right:1px solid var(--border)!important;
+}
+#tela-config[data-gc323-layout="mini"] #admin-panel > .acc-card{width:calc(50% - 5px)}
+#tela-config[data-gc323-layout="icones"] #admin-panel > .acc-card{width:calc(33.333% - 5px)}
+#tela-config[data-gc323-layout="mini"] #admin-panel > .acc-card.open,
+#tela-config[data-gc323-layout="icones"] #admin-panel > .acc-card.open{width:100%}
+#tela-config[data-gc323-layout="mini"] #admin-panel > .acc-card:not(.open) .acc-head,
+#tela-config[data-gc323-layout="icones"] #admin-panel > .acc-card:not(.open) .acc-head{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px!important;padding:9px 5px!important}
+#tela-config[data-gc323-layout="mini"] #admin-panel > .acc-card:not(.open) .acc-head>.material-icons-outlined:first-child,
+#tela-config[data-gc323-layout="icones"] #admin-panel > .acc-card:not(.open) .acc-head>.material-icons-outlined:first-child{font-size:1.65rem!important}
+#tela-config[data-gc323-layout="mini"] #admin-panel > .acc-card:not(.open) .acc-title,
+#tela-config[data-gc323-layout="icones"] #admin-panel > .acc-card:not(.open) .acc-title{text-align:center;font-size:.65rem!important;line-height:1.12!important}
+#tela-config[data-gc323-layout="lista"] #admin-panel > .acc-card,
+#tela-config[data-gc323-layout="detalhe"] #admin-panel > .acc-card{display:block;width:100%;margin:0 0 6px!important;border:0!important;border-bottom:1px solid var(--border)!important;border-radius:0!important}
+#tela-config[data-gc323-layout="lista"] #admin-panel > .acc-card .acc-head{min-height:39px!important;padding:6px 9px!important}
+#tela-config[data-gc323-layout="detalhe"] #admin-panel > .acc-card .acc-head{min-height:58px!important;padding:11px 13px!important}
+@media(max-width:380px){#tela-config[data-gc323-layout="icones"] #admin-panel > .acc-card{width:calc(33.333% - 4px)}#tela-config[data-gc323-layout="mini"] #admin-panel > .acc-card{width:calc(50% - 4px)}}
 </style>
 
 </head>
@@ -2056,7 +2083,7 @@
                 <div id="gc209-analise-content"></div></div></div>
                         <!-- ADMINISTRAÇÃO: só o que mexe com os usuários do sistema -->
             <div id="admin-panel" style="display: none;">
-                <div class="section-label" style="color: var(--danger);">🔑 Administração</div>
+                <div class="section-label gc-admin-section-label"><span class="material-icons-outlined">admin_panel_settings</span><span>ADMINISTRAÇÃO</span></div>
                 <div class="card acc-card">
 <div class="acc-head" onclick="toggleAcc(this)"><span class="material-icons-outlined">build</span><span class="acc-title">Correção Direta (Lado A -> B)</span><span class="material-icons-outlined acc-chev">expand_more</span></div>
 <div class="acc-body">
@@ -5436,9 +5463,7 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
    bar.innerHTML=`<button type="button" data-mode="mini" onclick="gc323SetLayout('mini')"><span class="material-icons-outlined">dashboard</span>MINIATURAS</button><button type="button" data-mode="lista" onclick="gc323SetLayout('lista')"><span class="material-icons-outlined">view_list</span>LISTA</button><button type="button" data-mode="detalhe" onclick="gc323SetLayout('detalhe')"><span class="material-icons-outlined">view_agenda</span>DETALHES</button><button type="button" data-mode="icones" onclick="gc323SetLayout('icones')"><span class="material-icons-outlined">apps</span>ÍCONES</button>`;
    root.insertBefore(bar,root.firstChild);
   }
-  /* Mantém o painel de administração no topo do menu para quem tem acesso; o display:none original permanece para os demais. */
-  const admin=root.querySelector('#admin-panel');
-  if(admin && bar.nextElementSibling!==admin) root.insertBefore(admin,bar.nextSibling);
+  /* O painel ADMIN permanece na posição original, no fim do menu; a permissão original controla sua exibição. */
   let mode='mini'; try{mode=localStorage.getItem(LAYOUT_STORE)||'mini';}catch(e){}
   applyLayout(root,mode);
  }
