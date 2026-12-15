@@ -1449,6 +1449,29 @@
 @media(max-width:380px){#tela-config[data-gc323-layout="icones"] #admin-panel > .acc-card{width:calc(33.333% - 4px)}#tela-config[data-gc323-layout="mini"] #admin-panel > .acc-card{width:calc(50% - 4px)}}
 </style>
 
+
+<style id="gc353-ajustes-categorias-layout">
+/* GestCard 3.5.3 — as faixas de categoria só dividem os modos em lista/detalhes. */
+#tela-config[data-gc323-layout="mini"] > .section-label,
+#tela-config[data-gc323-layout="icones"] > .section-label {
+  display:none!important;
+}
+/* ADMIN continua no rodapé e sua identificação mantém ícone próprio, sem virar régua. */
+#tela-config #admin-panel > .gc-admin-section-label {
+  display:flex!important;align-items:center;gap:7px;
+  margin:10px 0 7px!important;padding:7px 9px!important;
+  border:1px solid var(--border)!important;border-radius:9px!important;
+  background:var(--surface)!important;
+}
+#tela-config[data-gc323-layout="mini"] > .section-label,
+#tela-config[data-gc323-layout="icones"] > .section-label { visibility:hidden; }
+/* Em Lista/Detalhes, as categorias voltam a separar os blocos do menu. */
+#tela-config[data-gc323-layout="lista"] > .section-label,
+#tela-config[data-gc323-layout="detalhe"] > .section-label {
+  display:block!important;
+}
+</style>
+
 </head>
 <body>
 
@@ -2140,7 +2163,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.5.2'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.5.3'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
