@@ -1,8 +1,9 @@
 {
-  "versao": "3.5.2",
+  "versao": "3.5.3",
   "data": "2026-12-14",
   "notas": [
-    "GestCard 3.5.2 — ajuste pontual: cards de indicadores do Calendário passam a ter exatamente a mesma altura responsiva e escala tipográfica dos cards da Visão (40 px; 37 px em telas até 390 px). Nenhuma outra tela, dado ou regra de negócio alterada.",
+    "GestCard 3.5.3 — corrige as faixas de categoria do menu Ajustes: ocultas em Miniaturas/Ícones e exibidas como divisórias em Lista/Detalhes. ADMIN permanece no final, com ícone próprio e controle de acesso preservado. Pacote completo; sem alteração de dados ou regras de negócio.",
+    "GestCard 3.5.2 — Calendário mantém os cards na mesma altura responsiva da Visão; ADMIN volta ao fim do menu Ajustes, recebe ícone próprio e acompanha os modos Miniaturas/Ícones lado a lado, sem divisórias; em Lista/Detalhes os itens ficam em coluna com divisória. Preservadas permissões, funções e dados.",
     "GestCard 3.5.1 — padroniza os cards do Calendário com a Visão; destaca com fundo preenchido os botões POR PESSOA/POR CARTÃO; compacta a barra dos quatro modos de Ajustes e posiciona Administração no topo para administradores. Nenhuma regra de negócio ou dado foi alterado.",
     "GestCard 3.5.0 — consolidação: corrige o ciclo das faturas para vencimentos no início do mês (fecha 26/11, vence 02/12) e após o fechamento (fecha 05/12, vence 13/12), mantendo dataRef e valores; Ajustes recolhido por padrão; Laboratório removido; funções e dados preservados.",
     "GestCard 3.2.24 — previsão pessoal de vencimento em cascata no Laboratório, isolada dos dados oficiais; quatro modos de visualização do menu Ajustes (miniaturas, lista, detalhes e ícones).",
