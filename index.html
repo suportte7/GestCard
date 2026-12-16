@@ -42,6 +42,18 @@
         [data-theme="petroleo"] { --bg: #0b1915; --surface: #142a22; --text: #eaf8ee; --text-light: #91b7a0; --primary: #a3c94b; --danger: #f07167; --success: #55c995; --border: #294638; }
         [data-theme="solar"] { --bg: #fffbe6; --surface: #fffef8; --text: #3f2b06; --text-light: #8b6918; --primary: #b7791f; --danger: #dc2626; --success: #15803d; --border: #e8cf72; }
         [data-theme="sakura"] { --bg: #fdf2f8; --surface: #fff7fb; --text: #501b3b; --text-light: #a66b91; --primary: #9d174d; --danger: #e11d48; --success: #15803d; --border: #e9a8c9; }
+        /* +10 temas novos — GestCard 3.5.4 (total: 30) */
+        [data-theme="aurora"] { --bg:#101b24; --surface:#192d38; --text:#e8fbf7; --text-light:#91c8bf; --primary:#5eead4; --danger:#fb7185; --success:#86efac; --border:#2b4b55; }
+        [data-theme="safira"] { --bg:#08152b; --surface:#102344; --text:#edf4ff; --text-light:#9bb8e8; --primary:#60a5fa; --danger:#fb7185; --success:#34d399; --border:#24416c; }
+        [data-theme="coral"] { --bg:#fff4ef; --surface:#fffaf7; --text:#49251f; --text-light:#a66f63; --primary:#f07862; --danger:#c2413b; --success:#27845d; --border:#f1c9bd; }
+        [data-theme="oliva"] { --bg:#171b10; --surface:#252d19; --text:#f1f5df; --text-light:#b4bf8c; --primary:#c4d66b; --danger:#f07868; --success:#83c98a; --border:#414b2c; }
+        [data-theme="caramelo"] { --bg:#21170f; --surface:#332419; --text:#fff4e6; --text-light:#c7a889; --primary:#e8a85c; --danger:#e36b5d; --success:#7fbd83; --border:#59402d; }
+        [data-theme="gelo"] { --bg:#f1f8fb; --surface:#ffffff; --text:#19313b; --text-light:#68828d; --primary:#328ba5; --danger:#d65b68; --success:#27865e; --border:#c9e0e8; }
+        [data-theme="cosmos"] { --bg:#100d20; --surface:#211a38; --text:#f4efff; --text-light:#b7a9d8; --primary:#b49aff; --danger:#ff718f; --success:#68d6b1; --border:#40345f; }
+        [data-theme="jade"] { --bg:#09231f; --surface:#12352e; --text:#eafff5; --text-light:#91c8b4; --primary:#4adea5; --danger:#fb7185; --success:#86efac; --border:#245448; }
+        [data-theme="cereja"] { --bg:#260e18; --surface:#3b1725; --text:#fff0f4; --text-light:#d5a0b1; --primary:#fb718f; --danger:#ff6b6b; --success:#6bd6a6; --border:#61263e; }
+        [data-theme="champagne"] { --bg:#faf6ed; --surface:#fffdf7; --text:#382f21; --text-light:#88795f; --primary:#b58a43; --danger:#c65d55; --success:#4d8b62; --border:#e7dcc5; }
+
         /* temas claros: textos sobre a cor principal e barra de baixo clara */
         [data-tone="claro"] .parc-badge, [data-tone="claro"] .btn-primary, [data-tone="claro"] .dock-main { color: #fff; }
         [data-tone="claro"] .dock { background: rgba(255, 255, 255, 0.95); border: 1px solid var(--border); }
@@ -1472,6 +1484,24 @@
 }
 </style>
 
+
+<style id="gc354-inteligencia-filtros">
+/* 3.5.4 — filtros de Gestão em Tempo Real: discretos, consistentes e responsivos. */
+#gc215-intel-content .gc215-filter-panel{position:relative;margin:13px 0 2px;padding:10px 11px 11px;border:1px solid color-mix(in srgb,var(--border) 78%,transparent);border-radius:15px;background:color-mix(in srgb,var(--bg) 42%,transparent)}
+#gc215-intel-content .gc215-filter-heading{display:flex;align-items:center;gap:6px;margin:0 1px 9px;color:var(--text-light);font-size:.58rem;letter-spacing:.09em}
+#gc215-intel-content .gc215-filter-heading>.material-icons-outlined{font-size:1rem;color:var(--primary)}
+#gc215-intel-content .gc215-filter-heading strong{font-weight:900;color:var(--text-light)}
+#gc215-intel-content .gc215-filter-heading small{margin-left:auto;font-size:.56rem;letter-spacing:0;color:var(--text-light);opacity:.85}
+#gc215-intel-content .gc215-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#gc215-intel-content .gc215-filters label{display:flex;min-width:0;flex-direction:column;gap:5px;padding:8px;border:1px solid color-mix(in srgb,var(--border) 82%,transparent);border-radius:12px;background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--text-light);font-size:.58rem;font-weight:850;letter-spacing:.055em}
+#gc215-intel-content .gc215-filter-label{display:flex;align-items:center;gap:5px;min-width:0}
+#gc215-intel-content .gc215-filter-label .material-icons-outlined{font-size:.9rem;color:var(--primary)}
+#gc215-intel-content .gc215-filters select{display:block;width:100%;min-width:0;height:56px;min-height:56px;margin:0;padding:5px 7px;border:1px solid color-mix(in srgb,var(--border) 88%,transparent);border-radius:9px;background:var(--bg);color:var(--text);font:600 .68rem/1.3 inherit;outline:none;box-shadow:none;accent-color:var(--primary)}
+#gc215-intel-content .gc215-filters select:focus{border-color:color-mix(in srgb,var(--primary) 65%,var(--border));box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 12%,transparent)}
+#gc215-intel-content .gc215-filters option{padding:4px 5px;background:var(--surface);color:var(--text)}
+@media(max-width:360px){#gc215-intel-content .gc215-filter-panel{padding:8px}#gc215-intel-content .gc215-filters{gap:6px}#gc215-intel-content .gc215-filters label{padding:6px}#gc215-intel-content .gc215-filter-heading small{font-size:.52rem}}
+</style>
+
 </head>
 <body>
 
@@ -1806,7 +1836,13 @@
                     <div class="gc215-head-actions"><button type="button" class="gc215-visibility-btn" id="gc215-toggle" onclick="gc215AlternarVisibilidade()" aria-label="Ocultar gestão em tempo real" title="Ocultar gestão em tempo real"><span class="material-icons-outlined" aria-hidden="true">visibility_off</span></button><button type="button" class="gc215-open-analysis" onclick="gc215AbrirAnalise()" aria-label="Abrir análise financeira"><span class="material-icons-outlined">query_stats</span></button></div>
                 </div>
                 <div id="gc215-intel-content">
-                  <div class="gc215-filters"><label>CATEGORIA<select id="gc215-filter-category" multiple size="2" aria-label="Selecionar várias categorias" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label><label>PESSOA<select id="gc215-filter-person" multiple size="2" aria-label="Selecionar várias pessoas" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label></div>
+                  <div class="gc215-filter-panel">
+                    <div class="gc215-filter-heading"><span class="material-icons-outlined" aria-hidden="true">tune</span><strong>FILTRAR ANÁLISE</strong><small>Escolha uma ou mais opções</small></div>
+                    <div class="gc215-filters">
+                      <label><span class="gc215-filter-label"><span class="material-icons-outlined" aria-hidden="true">category</span>CATEGORIA</span><select id="gc215-filter-category" multiple size="2" aria-label="Selecionar uma ou mais categorias" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label>
+                      <label><span class="gc215-filter-label"><span class="material-icons-outlined" aria-hidden="true">person</span>PESSOA</span><select id="gc215-filter-person" multiple size="2" aria-label="Selecionar uma ou mais pessoas" onchange="gc215RenderInteligencia()"><option value="TODAS">TODAS</option></select></label>
+                    </div>
+                  </div>
                   <div class="gc215-chart-shell"><div class="gc215-chart-meta"><span>EVOLUÇÃO DAS COMPRAS</span><strong id="gc215-total-periodo">R$ 0,00</strong></div><div id="gc215-chart" class="gc215-chart" aria-live="polite"></div></div>
                   <div class="gc215-intel-bottom"><div><span class="gc215-mini-label">MAIOR CATEGORIA</span><strong id="gc215-top-category">Aguardando dados</strong><small id="gc215-top-category-value">—</small></div><div class="gc215-mini-separator"></div><div><span class="gc215-mini-label">MÉDIA MENSAL</span><strong id="gc215-average">R$ 0,00</strong><small>no período exibido</small></div></div>
                   <div id="gc215-insight-note" class="gc215-insight-note"><span class="material-icons-outlined">lightbulb</span><span>Os indicadores serão atualizados conforme seus lançamentos.</span></div>
@@ -2163,7 +2199,7 @@
 </div>
 
 <script>
-    const APP_VERSION = '3.5.3'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.5.4'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -2186,7 +2222,10 @@
         { id: 'ambar', nome: 'Âmbar', tom: 'escuro' }, { id: 'floresta', nome: 'Floresta', tom: 'escuro' }, { id: 'ameixa', nome: 'Ameixa', tom: 'escuro' }, { id: 'cobre', nome: 'Cobre', tom: 'escuro' },
         { id: 'neon', nome: 'Neon', tom: 'escuro' }, { id: 'lagoa', nome: 'Lagoa', tom: 'escuro' }, { id: 'menta', nome: 'Menta', tom: 'claro' }, { id: 'algodao', nome: 'Algodão-doce', tom: 'claro' },
         { id: 'areia', nome: 'Areia', tom: 'claro' }, { id: 'lavanda', nome: 'Lavanda', tom: 'claro' }, { id: 'papel', nome: 'Papel', tom: 'claro' },
-        { id: 'grafite', nome: 'Grafite', tom: 'escuro' }, { id: 'vinho', nome: 'Vinho', tom: 'escuro' }, { id: 'petroleo', nome: 'Petróleo', tom: 'escuro' }, { id: 'solar', nome: 'Solar', tom: 'claro' }, { id: 'sakura', nome: 'Sakura', tom: 'claro' }
+        { id: 'grafite', nome: 'Grafite', tom: 'escuro' }, { id: 'vinho', nome: 'Vinho', tom: 'escuro' }, { id: 'petroleo', nome: 'Petróleo', tom: 'escuro' }, { id: 'solar', nome: 'Solar', tom: 'claro' }, { id: 'sakura', nome: 'Sakura', tom: 'claro' },
+        { id: 'aurora', nome: 'Aurora', tom: 'escuro' }, { id: 'safira', nome: 'Safira', tom: 'escuro' }, { id: 'coral', nome: 'Coral', tom: 'claro' }, { id: 'oliva', nome: 'Oliva', tom: 'escuro' },
+        { id: 'caramelo', nome: 'Caramelo', tom: 'escuro' }, { id: 'gelo', nome: 'Gelo', tom: 'claro' }, { id: 'cosmos', nome: 'Cosmos', tom: 'escuro' }, { id: 'jade', nome: 'Jade', tom: 'escuro' },
+        { id: 'cereja', nome: 'Cereja', tom: 'escuro' }, { id: 'champagne', nome: 'Champagne', tom: 'claro' }
     ];
     const temas = TEMAS.map(t => t.id);
     let temaAtual = localStorage.getItem('gc_tema'); if (!temas.includes(temaAtual)) temaAtual = 'midnight';
