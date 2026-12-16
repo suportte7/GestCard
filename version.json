@@ -1,7 +1,8 @@
 {
-  "versao": "3.5.7",
+  "versao": "3.5.8",
   "data": "2026-12-16",
   "notas": [
+    "3.5.8: demonstrativo de quitação calcula juros de cada parcela de acordo em aberto até a data-base informada, separa principal/juros/total, valida regras incompletas e evita abatimento duplicado de recebimentos; seleção parcial combina filtros de cartão e operação; botões WhatsApp, Fatura A4, Ticket e Quitação reorganizados em grade responsiva. Nenhum dado é alterado.",
     "3.5.7: demonstrativo total identifica automaticamente a primeira e última competência cadastradas da pessoa; opção de incluir recebimentos registrados como crédito, exibindo bruto, recebido e saldo. Preservados os dados e sem baixa automática.",
     "3.5.5: Demonstrativo de Quitação no Extrato, com seleção por pessoa, todos os cartões, cartão ou operação; parcelamentos/acordos consolidados e assinaturas limitadas à data-base.",
     "GestCard 3.5.4 — Central de Inteligência / Gestão em Tempo Real: filtros de Categoria e Pessoa reorganizados em painel discreto, alinhado e responsivo, mantendo IDs, seleção múltipla e lógica de análise. Acrescentados 10 temas visuais novos, totalizando 30. Alterações limitadas à interface e temas; sem alteração intencional de dados, cálculos, faturas, cadastros ou backend.",
