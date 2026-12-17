@@ -1,0 +1,55 @@
+GESTCARD 3.5.9 — GUIA CONSOLIDADO DO PACOTE
+========================================
+
+1. SOBRE ESTE PACOTE
+--------------------
+Este é o pacote completo da versão 3.5.9 do GestCard. Ele reúne os arquivos do aplicativo e mantém uma documentação única, atualizada e cumulativa.
+
+Arquivos principais:
+- index.html: aplicativo.
+- manifest.json: configuração de instalação como aplicativo.
+- sw.js: Service Worker e controle de cache/atualização.
+- version.json: versão publicada e histórico consolidado de alterações.
+- icon-192.png, icon-512.png, icon-maskable-512.png e apple-touch-icon.png: ícones do aplicativo.
+- RELATORIO_TECNICO.md: descrição técnica consolidada, preservação, testes e limitações.
+
+O arquivo config.json, quando utilizado na instalação existente, contém configuração do ambiente/conexão. Ele deve ser preservado e não é substituído por este pacote. Preserve também o backend/serviço remoto já utilizado.
+
+2. DESTAQUES DA VERSÃO 3.5.9
+----------------------------
+DEMONSTRATIVO DE QUITAÇÃO
+- Acordos continuam agrupados no resumo por operação.
+- A memória de cálculo apresenta cada parcela de acordo ainda em aberto individualmente.
+- Para cada parcela, são exibidos vencimento, início dos juros (fim da carência), primeiro acréscimo, dias de atraso, dias decorridos após o início dos juros, taxa/modalidade cadastrada, carência, ciclos completos, juros acumulados e total atualizado.
+- Acordos sem regra de juros cadastrada são identificados explicitamente. O aplicativo não inventa uma taxa.
+- O cálculo utiliza a função de juros já existente no GestCard e a data-base escolhida no relatório.
+- Parcelas pagas não entram no saldo pendente. Recebimentos vinculados à quitação de acordo não são abatidos novamente no crédito geral.
+
+AÇÕES DO EXTRATO
+- WhatsApp, Fatura A4, Ticket e Quitação foram organizados em cartões de ação com ícone, título e descrição.
+- A grade se adapta à tela: quatro ações em telas amplas e duas colunas em telas estreitas.
+
+3. COMO ATUALIZAR COM SEGURANÇA
+--------------------------------
+1. Antes de atualizar, gere e guarde um backup JSON pelo próprio GestCard.
+2. Guarde uma cópia do config.json existente, se houver, e não substitua as configurações do ambiente.
+3. Preserve o backend/serviço remoto e suas credenciais; este pacote não é uma atualização do backend.
+4. Publique/substitua os arquivos do aplicativo pelos arquivos deste pacote, mantendo-os juntos na mesma pasta e preservando a estrutura de hospedagem já utilizada.
+5. Não apague nem recrie o banco de dados para instalar esta versão.
+6. Após publicar, abra/recarregue o aplicativo e confira se a versão apresentada é 3.5.9.
+7. Confira os dados principais e valide um acordo real conhecido no demonstrativo antes de utilizar o documento para cobrança ou conferência formal.
+
+Se o aplicativo instalado continuar exibindo arquivos antigos, feche e abra novamente ou atualize a página para permitir a renovação do cache. Não apague configurações ou dados para tentar corrigir um problema de cache.
+
+4. CUIDADOS COM DADOS E CÁLCULOS
+--------------------------------
+O demonstrativo de quitação é informativo. A emissão do relatório não efetiva pagamento, não dá baixa e não altera pessoas, cartões, compras, lançamentos, faturas, parcelas, acordos, recebimentos ou status. A data-base controla a apuração demonstrativa; não reescreve datas nem competências dos registros.
+
+Os juros apresentados dependem das regras cadastradas no próprio acordo. Confira taxa, modalidade, carência, ciclo, vencimento e data-base. A memória detalhada ajuda a auditar o cálculo, mas não substitui a conferência das condições efetivamente pactuadas.
+
+5. DOCUMENTAÇÃO E HISTÓRICO
+---------------------------
+Este LEIA-ME é o documento único de orientação do pacote e será atualizado de forma cumulativa nas próximas versões, sem criar um novo LEIA-ME para cada versão. O histórico completo das alterações está no version.json. A descrição técnica, os testes e as limitações estão no RELATORIO_TECNICO.md.
+
+Versão deste pacote: 3.5.9
+Data da versão: 16/12/2026
