@@ -139,6 +139,18 @@
         .input-destaque-receita { font-size: 1.4rem !important; color: var(--success) !important; font-weight: 900 !important; padding: 14px 10px !important; border-color: rgba(16,185,129,0.3) !important; background: rgba(16,185,129,0.05) !important; }
         .input-destaque-cartao { font-size: 1.1rem !important; color: var(--primary) !important; border-color: var(--primary) !important; }
 
+        .gc-anexo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+        .gc-anexo-info{font-size:.76rem;color:var(--text-light);margin-top:7px;text-align:center;overflow-wrap:anywhere}
+        .gc-anexo-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:7px;background:rgba(245,158,11,.12);color:var(--primary);font-size:.68rem;font-weight:800;vertical-align:middle}
+        .gc-anexo-viewer{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:10050;display:none;align-items:center;justify-content:center;padding:12px}
+        .gc-anexo-viewer.open{display:flex}
+        .gc-anexo-panel{width:min(100%,920px);height:min(92vh,900px);background:var(--surface);color:var(--text);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.35)}
+        .gc-anexo-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border)}
+        .gc-anexo-head strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+        .gc-anexo-content{flex:1;min-height:0;background:#20242b;display:flex;align-items:center;justify-content:center}
+        .gc-anexo-content iframe{width:100%;height:100%;border:0;background:white}
+        .gc-anexo-content img{max-width:100%;max-height:100%;object-fit:contain}
+        .gc-anexo-fallback{padding:24px;text-align:center;color:white}
         .comprovante-btn { padding: 12px; border: 2px dashed var(--primary); background: rgba(245, 158, 11, 0.05); color: var(--primary); border-radius: 10px; text-align: center; cursor: pointer; font-weight: bold; font-size: 0.85rem; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s;}
         .img-preview { width: 100%; max-height: 200px; object-fit: contain; border-radius: 10px; margin-top: 8px; display: none; border: 2px solid var(--border); background: #000; }
 
@@ -1644,11 +1656,15 @@
             <div id="aviso-virada" style="display:none;"></div>
             
             <div class="form-group" style="margin-top: 15px;">
-                <label>📸 Anexar Foto do Recibo</label>
-                <label for="file-desp" class="comprovante-btn"><span class="material-icons-outlined">add_a_photo</span> Tocar para Fotografar</label>
-                <input type="file" id="file-desp" accept="image/*" capture="environment" style="display:none;" onchange="processarImagem(this, 'preview-desp', 'btn-rm-desp', 'base64Desp')">
-                <img id="preview-desp" class="img-preview">
-                <button class="btn-small" id="btn-rm-desp" style="display:none; margin: 10px auto 0; width: 100%; color: var(--danger); border-color: var(--danger);" onclick="removerImagem('preview-desp', 'file-desp', 'btn-rm-desp', 'base64Desp')">🗑 REMOVER FOTO</button>
+                <label>📎 Comprovante ou documento da compra</label>
+                <label for="file-desp" class="comprovante-btn"><span class="material-icons-outlined">attach_file</span> Escolher arquivo no dispositivo</label>
+                <input type="file" id="file-desp" accept="image/*,.pdf,.txt,.csv,.doc,.docx,.xls,.xlsx,.odt,.ods,.rtf,.zip,.heic,.heif,audio/*,video/*" style="display:none;" onchange="processarAnexo(this, 'desp')">
+                <div id="preview-desp" class="gc-anexo-info" style="display:none;"></div>
+                <div class="gc-anexo-actions" id="acoes-anexo-desp" style="display:none;">
+                    <button type="button" class="btn-small" onclick="visualizarAnexoTemporario('desp')"> <span class="material-icons-outlined">visibility</span> VISUALIZAR </button>
+                    <button type="button" class="btn-small" id="btn-rm-desp" style="color:var(--danger);border-color:var(--danger);" onclick="removerAnexo('desp')"> <span class="material-icons-outlined">delete</span> REMOVER </button>
+                </div>
+                <p class="helper" style="margin-top:6px;">Fotos, PDF e outros documentos disponíveis no aparelho. O arquivo fica vinculado à compra e pode ser consultado depois.</p>
             </div>
             
             <div style="margin: 25px 0 15px; border-top: 2px dashed var(--border); padding-top: 15px;">
@@ -1681,11 +1697,15 @@
             </div>
             
             <div class="form-group" style="margin-top: 15px;">
-                <label>📸 Anexar Comprovante PIX</label>
-                <label for="file-pag" class="comprovante-btn" style="border-color: var(--success); color: var(--success); background: rgba(16,185,129,0.05);"><span class="material-icons-outlined">add_a_photo</span> Tocar para Fotografar</label>
-                <input type="file" id="file-pag" accept="image/*" style="display:none;" onchange="processarImagem(this, 'preview-pag', 'btn-rm-pag', 'base64Pag')">
-                <img id="preview-pag" class="img-preview">
-                <button class="btn-small" id="btn-rm-pag" style="display:none; margin: 10px auto 0; width: 100%; color: var(--danger); border-color: var(--danger);" onclick="removerImagem('preview-pag', 'file-pag', 'btn-rm-pag', 'base64Pag')">🗑 REMOVER FOTO</button>
+                <label>📎 Comprovante do recebimento / PIX</label>
+                <label for="file-pag" class="comprovante-btn" style="border-color: var(--success); color: var(--success); background: rgba(16,185,129,0.05);"><span class="material-icons-outlined">attach_file</span> Escolher arquivo no dispositivo</label>
+                <input type="file" id="file-pag" accept="image/*,.pdf,.txt,.csv,.doc,.docx,.xls,.xlsx,.odt,.ods,.rtf,.zip,.heic,.heif,audio/*,video/*" style="display:none;" onchange="processarAnexo(this, 'pag')">
+                <div id="preview-pag" class="gc-anexo-info" style="display:none;"></div>
+                <div class="gc-anexo-actions" id="acoes-anexo-pag" style="display:none;">
+                    <button type="button" class="btn-small" onclick="visualizarAnexoTemporario('pag')"><span class="material-icons-outlined">visibility</span> VISUALIZAR</button>
+                    <button type="button" class="btn-small" id="btn-rm-pag" style="color:var(--danger);border-color:var(--danger);" onclick="removerAnexo('pag')"><span class="material-icons-outlined">delete</span> REMOVER</button>
+                </div>
+                <p class="helper" style="margin-top:6px;">Anexe imagem, PDF ou outro arquivo do aparelho. O comprovante ficará disponível no histórico do recebimento.</p>
             </div>
             <button class="btn btn-success" style="padding: 16px; font-size: 1.1rem; margin-top: 20px;" onclick="registrarBaixa()"><span class="material-icons-outlined">price_check</span> CONFIRMAR RECEBIMENTO</button>
         </div>
@@ -1766,8 +1786,9 @@
         </div>
 
         <div class="form-group" id="box-edit-comprovante" style="margin-top: 20px; display: none;">
-            <label>📸 COMPROVANTE</label>
-            <img id="edit-preview-comp" class="img-preview" style="display:block; max-height: 250px; margin: 0 auto;">
+            <label>📎 ANEXO VINCULADO</label>
+            <div id="edit-preview-comp" class="gc-anexo-info" style="display:block;"></div>
+            <button type="button" class="btn btn-outline" style="margin-top:8px;width:100%;" onclick="visualizarAnexoEdicao()"><span class="material-icons-outlined">visibility</span> VISUALIZAR ANEXO NO APP</button>
         </div>
 
         <div id="box-edit-acordo" style="display:none; padding:10px; border:1px dashed var(--primary); border-radius:10px; margin-bottom:12px;">
@@ -2243,8 +2264,14 @@
     </div>
 </div>
 
+<div id="gc-anexo-viewer" class="gc-anexo-viewer" role="dialog" aria-modal="true" aria-label="Visualizador de anexo">
+  <div class="gc-anexo-panel">
+    <div class="gc-anexo-head"><span class="material-icons-outlined">description</span><strong id="gc-anexo-title">Anexo</strong><button type="button" class="btn-small" onclick="fecharVisualizadorAnexo()" aria-label="Fechar visualizador"><span class="material-icons-outlined">close</span> FECHAR</button></div>
+    <div id="gc-anexo-content" class="gc-anexo-content"></div>
+  </div>
+</div>
 <script>
-    const APP_VERSION = '3.5.9'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.6.0'; // versão do aplicativo — manter igual a version.json
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -2402,6 +2429,7 @@
     let dataCalendario = new Date(); dataCalendario.setDate(1);
     let visaoDashboardAtual = 'pessoa';
     let base64Desp = null; let base64Pag = null;
+    let metaAnexoDesp = null; let metaAnexoPag = null; let gcAnexoEdicao = null;
     
     /* ================= GESTCARD 1.5: SEGURANÇA, AUDITORIA E HISTÓRICO ================= */
     const GC15_MAX_HIST = 500;
@@ -3348,7 +3376,7 @@
         if (d.isEmprestimo && d.pagoEm) badgeP += `<div class="parc-badge" style="background: var(--success); color:#fff;">✔ PAGO</div>`;
         let txtD = d.dataCompra || d.data;
         let textData = txtD ? txtD.split('-').reverse().join('/') : '--/--/----';
-        let compIcon = obterComprovante(d) ? `<span class="material-icons-outlined" style="font-size:0.8rem; color:var(--primary); margin-left:4px;">image</span>` : '';
+        let compIcon = obterComprovante(d) ? `<button type="button" class="gc-anexo-chip" title="Possui anexo — toque para visualizar" onclick="event.stopPropagation(); visualizarAnexo(${Number(d.id)}, '${isPag ? 'pag' : 'desp'}')"><span class="material-icons-outlined" style="font-size:.9rem;">attach_file</span> ANEXO</button>` : ''; 
         return { descLimp, badgeP, textData, cat, compIcon };
     }
 
@@ -4065,8 +4093,8 @@
         document.getElementById('desc').value = ''; document.getElementById('pag-desc').value = ''; document.getElementById('emp-desc').value = 'Acordo / Dinheiro';
         document.getElementById('pagadores-container').innerHTML = ''; addPagador();
         
-        removerImagem('preview-desp', 'file-desp', 'btn-rm-desp', 'base64Desp');
-        removerImagem('preview-pag', 'file-pag', 'btn-rm-pag', 'base64Pag');
+        removerAnexo('desp');
+        removerAnexo('pag');
         
         document.getElementById('modal-overlay').classList.add('open'); document.getElementById('modal-lancamento').classList.add('open');
     }
@@ -4154,7 +4182,7 @@
             for(let i=1; i<=parc; i++) {
                 let mRef = gerarMesVencimentoBase(dtRef, i);
                 let dShow = (tipo === 'P' && parc > 1) ? `${dFinal} (${i}/${parc})` : dFinal;
-                transacoes.push({ id: idBase + loop, desc: dShow, valor: parseFloat(valorCalculado.toFixed(2)), cartao, pessoa: p, dataCompra: dtReal, dataRef: mRef, categoria: cat, ...(sub ? { subcategoria: sub } : {}), comprovante: null, comprovanteId: cidD, isAssinatura: isAss, assinaturaId: isAss ? `ass_${idBase}_${p}` : null });
+                transacoes.push({ id: idBase + loop, desc: dShow, valor: parseFloat(valorCalculado.toFixed(2)), cartao, pessoa: p, dataCompra: dtReal, dataRef: mRef, categoria: cat, ...(sub ? { subcategoria: sub } : {}), comprovante: null, comprovanteId: cidD, ...(metaAnexoDesp ? { comprovanteNome: metaAnexoDesp.nome, comprovanteTipo: metaAnexoDesp.tipo, comprovanteTamanho: metaAnexoDesp.tamanho } : {}), isAssinatura: isAss, assinaturaId: isAss ? `ass_${idBase}_${p}` : null });
                 loop++;
             }
         });
@@ -4178,7 +4206,7 @@
         let cidP = null; if (base64Pag) { cidP = 'c_' + idB; db.comprovantes = db.comprovantes || {}; db.comprovantes[cidP] = base64Pag; }
         for(let i=1; i<=parc; i++) {
             let mRef = gerarMesVencimentoBase(dtRef, i); let dShow = (tipo === 'P' && parc > 1) ? `${desc} (${i}/${parc})` : desc;
-            tr.push({ id: idB + i, desc: dShow, pessoa: p, valor: parseFloat(valorCalculado.toFixed(2)), data: dtReal, dataRef: mRef, comprovante: null, comprovanteId: cidP, isAssinatura: isAss, assinaturaId: isAss ? `ass_p_${idB}_${p}` : null });
+            tr.push({ id: idB + i, desc: dShow, pessoa: p, valor: parseFloat(valorCalculado.toFixed(2)), data: dtReal, dataRef: mRef, comprovante: null, comprovanteId: cidP, ...(metaAnexoPag ? { comprovanteNome: metaAnexoPag.nome, comprovanteTipo: metaAnexoPag.tipo, comprovanteTamanho: metaAnexoPag.tamanho } : {}), isAssinatura: isAss, assinaturaId: isAss ? `ass_p_${idB}_${p}` : null });
         }
         const aid = parseInt((document.getElementById('pag-acordo') || {}).value) || 0; // quitando um acordo: ele é marcado como pago e os juros param na data
         if (aid && tipo === '1') { const ac = db.despesas.find(x => x.id === aid); if (ac && !ac.pagoEm) { ac.pagoEm = dtReal; const tot = Math.round(getValorAjustadoEmprestimo(ac) * 100) / 100;
@@ -4211,26 +4239,39 @@
         db.despesas.push(...tr); salvarDB(); fecharModais(); atualizarTelaAtual(); sincronizarManual(true); toast('Acordo registrado!');
     }
 
-    /* ================= FOTOS (COMPROVANTES) ================= */
-    function processarImagem(inp, pId, bId, varName) {
-        let f = inp.files[0]; if(!f) return;
-        const r = new FileReader(); r.readAsDataURL(f);
-        r.onload = ev => {
-            const img = new Image(); img.src = ev.target.result;
-            img.onload = () => {
-                const cv = document.createElement('canvas'); let scale = 600/img.width; if(scale>1) scale=1;
-                cv.width = img.width*scale; cv.height = img.height*scale;
-                cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-                let b64 = cv.toDataURL('image/jpeg', 0.4);
-                if(varName==='base64Desp') base64Desp = b64; else base64Pag = b64;
-                document.getElementById(pId).src = b64; document.getElementById(pId).style.display = 'block'; document.getElementById(bId).style.display = 'block';
-            }
-        }
+    /* ================= ANEXOS DE COMPROVANTES ================= */
+    function gcAnexoMeta(tipo){ return tipo==='desp' ? metaAnexoDesp : metaAnexoPag; }
+    function gcSetAnexo(tipo,data,meta){ if(tipo==='desp'){base64Desp=data;metaAnexoDesp=meta;}else{base64Pag=data;metaAnexoPag=meta;} }
+    function gcBytes(n){ if(!Number.isFinite(n))return ''; if(n<1024)return n+' B'; if(n<1048576)return (n/1024).toFixed(1)+' KB'; return (n/1048576).toFixed(2)+' MB'; }
+    function gcIconeArquivo(tipo){ if((tipo||'').startsWith('image/'))return 'image'; if(tipo==='application/pdf')return 'picture_as_pdf'; if((tipo||'').includes('spreadsheet')||(tipo||'').includes('excel'))return 'table_chart'; if((tipo||'').includes('word')||(tipo||'').includes('document'))return 'description'; if((tipo||'').startsWith('audio/'))return 'audio_file'; if((tipo||'').startsWith('video/'))return 'video_file'; return 'attach_file'; }
+    function processarAnexo(inp,tipo){
+        const f=inp.files && inp.files[0]; if(!f)return;
+        const max=2*1024*1024; if(f.size>max){inp.value='';toast('Arquivo muito grande. Escolha um arquivo de até 2 MB. O GestCard guarda anexos junto aos dados e esse limite ajuda a proteger o armazenamento e a sincronização.','erro');return;}
+        const reader=new FileReader(); reader.onerror=()=>toast('Não foi possível ler o arquivo selecionado.','erro');
+        reader.onload=ev=>{ const data=ev.target.result; const meta={nome:f.name,tipo:f.type||'application/octet-stream',tamanho:f.size}; gcSetAnexo(tipo,data,meta);
+            const preview=document.getElementById('preview-'+tipo); preview.innerHTML=`<span class="gc-anexo-chip"><span class="material-icons-outlined">${gcIconeArquivo(meta.tipo)}</span> ANEXO SELECIONADO</span><br><strong>${escHtml(meta.nome)}</strong><br>${gcBytes(meta.tamanho)} · ${escHtml(meta.tipo)}`; preview.style.display='block'; document.getElementById('acoes-anexo-'+tipo).style.display='grid';
+            toast('Anexo selecionado. Ele será salvo junto com o lançamento.');
+        }; reader.readAsDataURL(f);
     }
-    function removerImagem(pId, inpId, bId, varName) {
-        if(varName==='base64Desp') base64Desp = null; else base64Pag = null;
-        document.getElementById(inpId).value = ''; document.getElementById(pId).style.display = 'none'; document.getElementById(bId).style.display = 'none';
+    function removerAnexo(tipo){ const inp=document.getElementById('file-'+tipo), preview=document.getElementById('preview-'+tipo), actions=document.getElementById('acoes-anexo-'+tipo); if(inp)inp.value=''; if(preview){preview.innerHTML='';preview.style.display='none';} if(actions)actions.style.display='none'; gcSetAnexo(tipo,null,null); }
+    function gcAbrirViewer(data,nome,tipo){
+        if(!data)return toast('Este lançamento não possui anexo disponível.','erro');
+        const box=document.getElementById('gc-anexo-viewer'), content=document.getElementById('gc-anexo-content'); document.getElementById('gc-anexo-title').textContent=nome||'Comprovante'; content.innerHTML='';
+        const mime=tipo||((data.match(/^data:([^;,]+)/)||[])[1])||'application/octet-stream';
+        if(mime.startsWith('image/')){const im=document.createElement('img');im.alt=nome||'Comprovante';im.src=data;content.appendChild(im);}
+        else if(mime==='application/pdf'||mime.startsWith('text/')||mime==='image/svg+xml'){const frame=document.createElement('iframe');frame.title=nome||'Documento';frame.src=data;content.appendChild(frame);}
+        else if(mime.startsWith('audio/')){const a=document.createElement('audio');a.controls=true;a.src=data;content.appendChild(a);}
+        else if(mime.startsWith('video/')){const v=document.createElement('video');v.controls=true;v.style.maxWidth='100%';v.style.maxHeight='100%';v.src=data;content.appendChild(v);}
+        else {const wrap=document.createElement('div');wrap.className='gc-anexo-fallback';wrap.innerHTML='<span class="material-icons-outlined" style="font-size:3rem;">download</span><h3>Visualização não disponível neste formato</h3><p>Este tipo de arquivo pode ser aberto pelo aplicativo compatível do dispositivo.</p>';const a=document.createElement('a');a.href=data;a.download=nome||'comprovante';a.textContent='Baixar / abrir arquivo';a.className='btn btn-primary';a.style.display='inline-block';a.style.marginTop='12px';wrap.appendChild(a);content.appendChild(wrap);}
+        box.classList.add('open');
     }
+    function visualizarAnexoTemporario(tipo){const m=gcAnexoMeta(tipo);const data=tipo==='desp'?base64Desp:base64Pag;if(m)gcAbrirViewer(data,m.nome,m.tipo);}
+    function visualizarAnexo(id,tipo){const arr=tipo==='desp'?db.despesas:db.pagamentos;const x=arr.find(a=>Number(a.id)===Number(id));if(!x)return;gcAbrirViewer(obterComprovante(x),x.comprovanteNome||'Comprovante',x.comprovanteTipo);}
+    function mostrarResumoAnexoEdicao(x){const data=obterComprovante(x),el=document.getElementById('edit-preview-comp');const mime=x.comprovanteTipo||((data.match(/^data:([^;,]+)/)||[])[1])||'Arquivo';el.innerHTML=`<span class="gc-anexo-chip"><span class="material-icons-outlined">${gcIconeArquivo(mime)}</span> ANEXO DISPONÍVEL</span><br><strong>${escHtml(x.comprovanteNome||'Comprovante anexado')}</strong><br>${escHtml(mime)}${x.comprovanteTamanho?' · '+gcBytes(x.comprovanteTamanho):''}`;document.getElementById('box-edit-comprovante').style.display='block';}
+    function visualizarAnexoEdicao(){if(gcAnexoEdicao)visualizarAnexo(gcAnexoEdicao.id,gcAnexoEdicao.tipo);}
+    function fecharVisualizadorAnexo(){document.getElementById('gc-anexo-viewer').classList.remove('open');document.getElementById('gc-anexo-content').innerHTML='';}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharVisualizadorAnexo();});
+    document.getElementById('gc-anexo-viewer').addEventListener('click',e=>{if(e.target.id==='gc-anexo-viewer')fecharVisualizadorAnexo();});
 
     /* ================= EDIÇÃO MODAL DIRETA ================= */
     function getGroupKey(d) { if(d.isAssinatura) return d.assinaturaId; if(d.isEmprestimo) return d.emprestimoId; let baseDesc = (d.desc||'').replace(/\(\d+\/\d+\)/, '').trim(); return d.cartao ? `${baseDesc}_${d.cartao}_${d.dataCompra}` : `PAG_${baseDesc}_${d.pessoa}_${d.data}`; }
@@ -4253,7 +4294,7 @@
             document.getElementById('edit-data-real').value = d.dataCompra||''; document.getElementById('edit-data-ref').value = d.dataRef;
             document.getElementById('box-edit-cat').style.display = d.isEmprestimo ? 'none' : 'block'; document.getElementById('box-edit-subcat').style.display = d.isEmprestimo ? 'none' : 'block'; document.getElementById('box-edit-cartao').style.display = d.isEmprestimo ? 'none' : 'block';
             document.getElementById('edit-label-data-real').innerText = "DATA EXATA";
-            if(obterComprovante(d)) { document.getElementById('edit-preview-comp').src = obterComprovante(d); document.getElementById('box-edit-comprovante').style.display = 'block'; }
+            if(obterComprovante(d)) { gcAnexoEdicao = { id:d.id, tipo:'desp' }; mostrarResumoAnexoEdicao(d); }
         } else {
             let pg = db.pagamentos.find(x => x.id === id); if(!pg) return;
             document.getElementById('edit-title').innerText = "EDITAR RECEBIDO";
@@ -4266,7 +4307,7 @@
             document.getElementById('edit-data-real').value = pg.data||''; document.getElementById('edit-data-ref').value = pg.dataRef || pg.data.substring(0,7);
             document.getElementById('box-edit-cat').style.display = 'none'; document.getElementById('box-edit-subcat').style.display = 'none'; document.getElementById('box-edit-cartao').style.display = 'none';
             document.getElementById('edit-label-data-real').innerText = "DATA DE ENTRADA";
-            if(obterComprovante(pg)) { document.getElementById('edit-preview-comp').src = obterComprovante(pg); document.getElementById('box-edit-comprovante').style.display = 'block'; }
+            if(obterComprovante(pg)) { gcAnexoEdicao = { id:pg.id, tipo:'pag' }; mostrarResumoAnexoEdicao(pg); }
         }
         
         document.getElementById('modal-overlay').classList.add('open'); document.getElementById('modal-edicao').classList.add('open');
@@ -5674,6 +5715,7 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
  setTimeout(install,700);
 })();
 </script>
+
 
 </body>
 </html>
