@@ -1,7 +1,8 @@
 {
-  "versao": "3.5.9",
-  "data": "2026-12-16",
+  "versao": "3.6.0",
+  "data": "2026-12-19",
   "notas": [
+    "3.6.0: anexos de compras e recebimentos agora aceitam arquivos escolhidos no dispositivo (imagens, PDF e formatos comuns); identificação ANEXO nas linhas do Extrato; visualizador integrado para imagens, PDF, texto, áudio e vídeo, com opção de abrir/baixar formatos não suportados pelo navegador. Limite de 2 MB por arquivo para reduzir risco de exceder armazenamento local e sincronização. Preservada a estrutura anterior de comprovantes; nenhuma alteração nos valores, datas, pessoas, faturas ou regras financeiras.",
     "3.5.9: memória de cálculo por parcela de acordo em aberto, com vencimento, início dos juros, primeiro acréscimo, dias, taxa, carência, ciclos, juros e total; cartões de ação responsivos no Extrato. Documentação reorganizada em arquivos únicos e cumulativos. Nenhum dado real é alterado.",
     "3.5.8: demonstrativo calcula juros de cada parcela de acordo em aberto até a data-base, separa principal/juros/total, sinaliza regras ausentes ou inválidas e evita abatimento duplicado de recebimentos; filtros parciais de cartão e operação combinados; ações do Extrato em grade responsiva.",
     "3.5.7: demonstrativo total identifica automaticamente a primeira e a última competência cadastradas da pessoa; opção de incluir recebimentos como crédito, exibindo bruto, recebido e saldo; recebimentos vinculados a quitação de acordo não são contados novamente.",
