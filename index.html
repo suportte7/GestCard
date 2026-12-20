@@ -14,6 +14,8 @@
     
     <title>GestCard</title>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <!-- CSS BASE: temas, componentes e ajustes incrementais. A ordem dos blocos style abaixo é intencional; preservar a cascata durante manutenções. -->
+    <!-- CSS 01 — BASE VISUAL: temas, variáveis, tipografia, componentes e layout geral. -->
     <style>
         /* TEMAS COM CORES SUAVES */
         :root {
@@ -1265,7 +1267,8 @@
 #tela-extrato .gc323-extrato-acoes>button span:last-child{display:block!important;max-width:100%;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
 @media(max-width:600px){#tela-extrato .gc323-extrato-acoes{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#tela-extrato .gc323-extrato-acoes>button{height:52px!important;min-height:52px!important;max-height:52px!important;flex-direction:row!important;gap:7px!important;font-size:11px!important}}
 </style>
-<style>
+<!-- CSS 02 — AJUSTES DE INTERFACE: organização da tela Ajustes e seus painéis. -->
+    <style>
 
 /* GestCard 3.1 Executive — organização real do Ajuste + densidade legível */
 #tela-config .gc31-settings-home{margin:0 0 12px;padding:13px;border:1px solid color-mix(in srgb,var(--primary) 24%,var(--border));border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--primary) 7%,var(--surface)),var(--surface) 72%);}
@@ -1308,7 +1311,8 @@
 @media(max-width:380px){#tela-config .gc31-category-grid{gap:6px;}#tela-config .gc31-category{min-height:86px;padding:8px 4px;}#tela-config .gc31-category-icon{width:39px;height:39px;}#tela-config .gc31-category-label{font-size:.62rem;}}
 
 </style>
-<style id="gc32-final-fixes">
+<!-- CSS 03 — CORREÇÕES VISUAIS GERAIS: refinamentos de telas e componentes. -->
+    <style id="gc32-final-fixes">
 /* GESTCARD 3.2.1 — compactação real da Visão: aproximadamente metade da altura anterior. */
 #tela-dashboard .gc216-metrics{gap:4px!important;margin:4px 0 6px!important}
 #tela-dashboard .gc216-metrics .metric{height:40px!important;min-height:40px!important;padding:3px 6px!important;margin:0!important;border-radius:8px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:2px!important}
@@ -1374,7 +1378,8 @@
 @media(max-width:380px){#tela-config[data-gc323-layout="icones"]>.acc-card{width:calc(33.333% - 4px);margin-right:3px!important}#tela-config[data-gc323-layout="mini"]>.acc-card{width:calc(50% - 4px);margin-right:3px!important}}
 </style>
 
-<style id="gc-month-navigation-3218">
+<!-- CSS 04 — NAVEGAÇÃO MENSAL: seletor de mês e controles de período. -->
+    <style id="gc-month-navigation-3218">
 .gc-month-control{display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:3px 0 10px!important}
 .gc-month-picker{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;min-height:44px}
 .gc-month-picker button{height:40px;border:1px solid color-mix(in srgb,var(--primary) 30%,var(--border));border-radius:12px;background:var(--surface);color:var(--primary);font-size:1.75rem;font-weight:800;line-height:1;cursor:pointer}
@@ -1384,7 +1389,8 @@
 #tela-dashboard .gc-month-control{margin:0 0 8px!important}
 </style>
 
-<style id="gc-central-filter-and-visao-labels-32319">
+<!-- CSS 05 — RÓTULOS E FILTROS: refinamentos da Visão e da Central de Inteligência. -->
+    <style id="gc-central-filter-and-visao-labels-32319">
 #tela-dashboard .gc216-people-panel .dash-tab-btn{font-size:clamp(.92rem,3.8vw,1.08rem)!important;font-weight:950!important;text-transform:uppercase!important;letter-spacing:.015em!important;min-height:38px!important;padding:6px 5px!important;line-height:1.05!important}
 #tela-analises .gc-month-control{margin:0 0 10px!important}
 #tela-analises .gc-month-control .gc-month-picker{min-height:44px}
@@ -1392,7 +1398,8 @@
 #tela-analises .date-custom-grid{margin:0 0 10px}
 </style>
 
-<style id="gc351-visual-refinements">
+<!-- CSS 06 — REFINAMENTOS RESPONSIVOS: cartões, calendário e indicadores. -->
+    <style id="gc351-visual-refinements">
 /* GestCard 3.5.2 — altura dos cards do Calendário igual à Visão. */
 /* Calendário: mesma escala tipográfica, altura e acabamento dos indicadores da Visão. */
 #tela-calendario .metric-grid {
@@ -1480,7 +1487,8 @@
 </style>
 
 
-<style id="gc353-ajustes-categorias-layout">
+<!-- CSS 07 — AJUSTES/CATEGORIAS: divisórias e apresentação dos modos de Ajustes. -->
+    <style id="gc353-ajustes-categorias-layout">
 /* GestCard 3.5.3 — as faixas de categoria só dividem os modos em lista/detalhes. */
 #tela-config[data-gc323-layout="mini"] > .section-label,
 #tela-config[data-gc323-layout="icones"] > .section-label {
@@ -1503,7 +1511,8 @@
 </style>
 
 
-<style id="gc354-inteligencia-filtros">
+<!-- CSS 08 — CENTRAL DE INTELIGÊNCIA: painel e filtros responsivos. -->
+    <style id="gc354-inteligencia-filtros">
 /* 3.5.4 — filtros de Gestão em Tempo Real: discretos, consistentes e responsivos. */
 #gc215-intel-content .gc215-filter-panel{position:relative;margin:13px 0 2px;padding:10px 11px 11px;border:1px solid color-mix(in srgb,var(--border) 78%,transparent);border-radius:15px;background:color-mix(in srgb,var(--bg) 42%,transparent)}
 #gc215-intel-content .gc215-filter-heading{display:flex;align-items:center;gap:6px;margin:0 1px 9px;color:var(--text-light);font-size:.58rem;letter-spacing:.09em}
@@ -1520,7 +1529,8 @@
 @media(max-width:360px){#gc215-intel-content .gc215-filter-panel{padding:8px}#gc215-intel-content .gc215-filters{gap:6px}#gc215-intel-content .gc215-filters label{padding:6px}#gc215-intel-content .gc215-filter-heading small{font-size:.52rem}}
 </style>
 
-<style>
+<!-- CSS 09 — EXTRATO: cartões de ação e apresentação dos comandos. -->
+    <style>
 /* GestCard 3.5.9 — ações com hierarquia visual clara e botões em cartões compactos */
 #tela-extrato .gc359-action-head{display:flex;flex-direction:column;gap:3px;margin:10px 2px 8px}
 #tela-extrato .gc359-action-head>span{font-size:.66rem;font-weight:900;letter-spacing:.1em;color:var(--primary)}
@@ -2270,8 +2280,110 @@
     <div id="gc-anexo-content" class="gc-anexo-content"></div>
   </div>
 </div>
+<!-- =====================================================================
+     GUIA DE MANUTENÇÃO DO GESTCARD — ARQUIVO ÚNICO
+     ---------------------------------------------------------------------
+     REGRA PRINCIPAL: o aplicativo é publicado mantendo este index.html
+     como arquivo único de interface, estilos e JavaScript. Não separar
+     CSS ou JavaScript em arquivos externos sem solicitação expressa.
+
+     COMO NAVEGAR NESTE ARQUIVO
+     1) HEAD / METADADOS: título, PWA, fontes e configurações de instalação.
+     2) CSS BASE: temas, variáveis, componentes, formulários e responsividade.
+     3) CSS COMPLEMENTAR: ajustes incrementais; a ordem dos <style> é parte
+        do comportamento visual e deve ser mantida.
+     4) BODY / ESTRUTURA: telas, painéis, modais, campos e botões.
+     5) SCRIPT PRINCIPAL: dados, estado global, persistência, regras e eventos.
+     6) SCRIPTS COMPLEMENTARES: análises, impressão/exportação e extensões.
+
+     COMO FAZER UMA MANUTENÇÃO COM SEGURANÇA
+     - Localize primeiro o ID da tela ou o nome da função usando a busca do
+       editor (Ctrl+F). Leia a função inteira e procure todos os seus usos.
+     - Antes de editar, identifique: quem chama a função, quais elementos HTML
+       ela consulta, quais estados globais utiliza e se grava dados.
+     - Faça mudanças pequenas. Não reescreva blocos inteiros para corrigir
+       detalhes pontuais.
+     - Preserve IDs, names, classes usadas por JavaScript, nomes de funções
+       globais, atributos onclick/onchange e a ordem dos scripts.
+     - Preserve chaves localStorage, estrutura dos registros, schema, rotinas
+       de migração, sincronização e formato dos dados exportados.
+     - Não confunda dataRef (competência da fatura) com data de compra,
+       lançamento, fechamento ou vencimento.
+     - Não altere valores, pessoas, faturas, cartões, pagamentos, recebimentos,
+       acordos ou status como parte de uma simples organização do código.
+     - Ao adicionar CSS, prefira uma seção identificada e escopo específico
+       para a tela/componente. Não remova regras antigas sem comparação visual.
+     - Ao adicionar JavaScript, documente objetivo, parâmetros, retorno,
+       efeitos colaterais e dependências. Evite criar variáveis globais novas.
+     - Depois de editar: valide sintaxe, abra o app, teste desktop e celular,
+       teste os fluxos afetados e confira persistência/sincronização em ambiente
+       controlado. Faça backup antes de qualquer publicação.
+
+     CONTRATO DE COMPATIBILIDADE
+     Este arquivo utiliza funções globais e estados compartilhados. O HTML
+     pode chamar funções diretamente; scripts complementares podem depender
+     de variáveis e funções declaradas antes. Por isso, encapsular, renomear,
+     mover ou converter scripts para módulos pode quebrar o app mesmo quando
+     a sintaxe continua válida. A ordem atual é intencional.
+
+     DOCUMENTAÇÃO DE APOIO
+     LEIA-ME.txt: instalação, publicação, backup e rotina de manutenção.
+     RELATORIO_TECNICO.md: arquitetura, dependências, dados e testes.
+     version.json: identificação da versão publicada.
+     ===================================================================== -->
 <script>
-    const APP_VERSION = '3.6.0'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.6.1'; // versão do aplicativo — manter igual a version.json
+    /*
+     * GESTCARD — MAPA DE MANUTENÇÃO DO CÓDIGO
+     * -----------------------------------------------------------------
+     * Este mapa orienta a leitura do código sem alterar a ordem original
+     * de execução. As funções e os nomes globais são usados pelo HTML
+     * (onclick/onchange), por outros blocos de script e pela sincronização.
+     *
+     * ÍNDICE DO SCRIPT PRINCIPAL — LOCALIZE PELOS TÍTULOS/TERMOS
+     * 01. Configuração, migração de nomes antigos e temas visuais.
+     * 02. Modelo de dados, schema, armazenamento local e normalização.
+     * 03. Auditoria, histórico e verificações de integridade.
+     * 04. Login, sessão, isolamento de dados e permissões.
+     * 05. Backup, restauração, importação e exportação de dados.
+     * 06. Configuração da nuvem e sincronização entre dispositivos.
+     * 07. Navegação, filtros globais e seletores de período.
+     * 08. Cálculos, juros de acordos, saldos e indicadores.
+     * 09. Visão, gráficos, listas por pessoa e por cartão.
+     * 10. Calendário e regras de competência/data de referência.
+     * 11. Extrato, cobranças, quitação e recebimentos.
+     * 12. Modais de compras, recebimentos e acordos.
+     * 13. Comprovantes, anexos e visualizador interno.
+     * 14. Cadastros, cartões, categorias e subcategorias.
+     * 15. Avisos, notificações e backups automáticos.
+     * 16. Ajustes, bloqueio rápido e área administrativa.
+     * 17. Pontos de restauração, manutenção e limpeza de dados.
+     * 18. Central de Inteligência, relatórios e exportações.
+     * 19. Regras de fechamento, faturas e atualizações do PWA.
+     * 20. Extensões evolutivas e compatibilidade com versões anteriores.
+     *
+     * ESTADO COMPARTILHADO
+     * ROOT/db/currentUser e demais estados globais são referências
+     * compartilhadas entre os blocos. Não renomear nem encapsular sem
+     * mapear primeiro todos os consumidores e os atributos inline do HTML.
+     *
+     * COMO RASTREAR UMA ALTERAÇÃO
+     * - Para uma tela: procure o seu id (ex.: tela-dashboard/tela-extrato).
+     * - Para um botão: procure o texto visível e depois o onclick associado.
+     * - Para um dado: procure a chave/campo e identifique leitura e gravação.
+     * - Para sincronização: acompanhe preparação, envio, resposta e mesclagem.
+     * - Para cálculo: identifique entradas, data-base, arredondamento e saída.
+     * - Para um modal: procure sua abertura, confirmação, cancelamento e limpeza.
+     *
+     * CUIDADOS PARA MANUTENÇÃO
+     * - Preservar a ordem dos scripts, inicializações e migrações de schema.
+     * - Preservar IDs HTML, nomes de funções globais e chaves localStorage.
+     * - Não alterar o formato dos registros nem a semântica de dataRef.
+     * - Não mover funções entre scripts sem testes de regressão e integração.
+     * - CSS adicional é aplicado em cascata; a ordem dos blocos <style>
+     *   também deve ser preservada até uma revisão visual completa.
+     * -----------------------------------------------------------------
+     */
     // (Opcional) URL da nuvem direto no código. O normal é usar o config.json (veja o LEIA-ME): ele é enviado uma vez e as novas versões do app não o substituem.
     const URL_NUVEM_APP = '';
     // ===== Troca de nome (ControlCard -> GestCard): copia o que o navegador já guarda para os nomes novos e apaga os antigos. Os DADOS não mudam =====
@@ -2321,7 +2433,7 @@
         toast(`Tema: ${t.nome} (${idx + 1}/${TEMAS.length})`);
     }
 
-    /* ================= BANCO DE DADOS (v4): um banco separado por usuário =================
+    /* ================= [02] BANCO DE DADOS (v4): um banco separado por usuário =================
        ROOT.usuarios       -> quem usa o sistema (nome, PIN, perfil)
        ROOT.dados[userId]  -> banco DESTE usuário: pessoas (a quem empresta o cartão), cartões, categorias, lançamentos
        db                  -> atalho para o banco do usuário logado: todo o app trabalha em db.* */
@@ -2431,7 +2543,7 @@
     let base64Desp = null; let base64Pag = null;
     let metaAnexoDesp = null; let metaAnexoPag = null; let gcAnexoEdicao = null;
     
-    /* ================= GESTCARD 1.5: SEGURANÇA, AUDITORIA E HISTÓRICO ================= */
+    /* ================= [03] GESTCARD 1.5: SEGURANÇA, AUDITORIA E HISTÓRICO ================= */
     const GC15_MAX_HIST = 500;
     let gc15UltimoEstado = null;
     function gc15Chave(sufixo) { return 'gc15_' + sufixo + '_' + (currentUser && currentUser.id ? currentUser.id : 'sem_usuario'); }
@@ -2540,7 +2652,7 @@
         clearTimeout(t._h); t._h = setTimeout(() => t.className = '', 3500);
     }
 
-    /* ================= LOGIN SEGURO (PRIVACIDADE MÁXIMA) ================= */
+    /* ================= [04] LOGIN SEGURO (PRIVACIDADE MÁXIMA) ================= */
     window.onload = () => {
         let savedSession = localStorage.getItem('gc_logged_user') || sessionStorage.getItem('gc_logged_user');
         if (savedSession && db.usuarios) {
@@ -2663,7 +2775,7 @@
         setTimeout(()=> renderizarTelaLogin(), 300); 
     }
 
-    /* ================= ISOLAMENTO DE DADOS ================= */
+    /* ================= [04.1] ISOLAMENTO DE DADOS ================= */
     function obterDespesasPermitidas() { return db.despesas; } // cada usuário só tem o próprio banco
     function obterPagamentosPermitidos() { return db.pagamentos; }
 
@@ -2673,7 +2785,7 @@
     function gcMesFaturaVisual(ref) { return ref && /^\d{4}-\d{2}$/.test(ref) ? mesMais(ref, 1) : ref; }
     function getIniciais(nome) { if(!nome) return '?'; let partes = nome.replace(/[^a-zA-ZÀ-ÿ\s]/g, '').trim().split(' '); if(partes.length === 1) return partes[0].substring(0, 2).toUpperCase(); return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase(); }
 
-    /* ================= IMPORTAÇÃO DE BACKUP PROTEGIDA ================= */
+    /* ================= [05.1] IMPORTAÇÃO DE BACKUP PROTEGIDA ================= */
     function importarBackup(e) {
         const f = e.target.files[0]; if(!f) return;
         if (/\.xlsx?$/i.test(f.name)) return importarPlanilha(e);
@@ -2727,7 +2839,7 @@
     }
     function exportarBackupGeral() { baixarJson(ROOT, `GestCard_GERAL_${new Date().toISOString().substring(0,10)}.json`); toast("Backup geral baixado."); }
 
-    /* ================= IMPORTAÇÃO DE PLANILHA (.xlsx) ================= */
+    /* ================= [05.2] IMPORTAÇÃO DE PLANILHA (.xlsx) ================= */
     // Lê a planilha exportada (abas Despesas / Pagamentos / Usuarios) e reconstrói a base no formato do app.
     const XLSX_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
     const PLAN_MESES = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
@@ -2890,7 +3002,7 @@
         }).catch(err => { limpar(); toast('Erro ao ler planilha: ' + err.message, 'erro'); });
     }
 
-    /* ================= SYNC NUVEM ================= */
+    /* ================= [06] CONFIGURAÇÃO E SINCRONIZAÇÃO DA NUVEM ================= */
     function carregarWebhook() {
         const el = document.getElementById('drive-webhook'); const local = localStorage.getItem('gc_drive_webhook') || ''; if (el) el.value = local;
         const st = document.getElementById('status-config-nuvem'); if (!st) return;
@@ -2906,7 +3018,7 @@
     function salvarWebhook() { localStorage.setItem('gc_drive_webhook', document.getElementById('drive-webhook').value.trim()); carregarWebhook(); toast("URL da nuvem salva!"); sincronizarManual(false, false); }
     
     // Nuvem única (do administrador): cada usuário envia e baixa só a SUA aba; o script confere nome + PIN
-    /* ================= SINCRONIZAÇÃO SEGURA (celular, PC e nuvem sempre iguais) =================
+    /* ================= [06.1] SINCRONIZAÇÃO SEGURA (celular, PC e nuvem sempre iguais) =================
        1) Aparelho novo BAIXA antes de qualquer envio.  2) Nunca troca dados por um banco vazio.
        3) Cada gravação na nuvem tem um número (revisão): se outro aparelho gravou antes, os dois lados são COMBINADOS item a item (nada se perde).
        4) Antes de qualquer troca grande o app guarda um ponto de restauração.
@@ -3143,7 +3255,7 @@
         if (tipo === 'dash') mudouFiltroDash(); else if (tipo === 'extrato') mudouFiltroExtrato(); else mudouFiltroAnalises();
     }
 
-    /* ================= SELECTS GERAIS ================= */
+    /* ================= [07] NAVEGAÇÃO, FILTROS E SELECTS GERAIS ================= */
     function montarFiltrosGlobais() {
         const agora = new Date();
         // Visão: mostra o mês/ano real no seletor, sem os rótulos relativos
@@ -3248,7 +3360,7 @@
         if(id === 'config') { renderizarListaParcelamentos(); renderizarListaTransferencia(); carregarAjusteForm(); carregarPerfilForm(); carregarSnapshotsLista(); atualizarCardVersao(); if (ehAdminEfetivo()) carregarConfigAdmin(); atualizarStatusBackup(); atualizarStatusDados(); }
     }
 
-    /* ================= CÁLCULOS E DASHBOARD ================= */
+    /* ================= [08] CÁLCULOS, SALDOS E DASHBOARD ================= */
     function getFiltroRange(idSelect, idIni, idFim) {
         let val = document.getElementById(idSelect).value;
         let hj = new Date(); let y = hj.getFullYear(); let m = hj.getMonth() + 1; let pad = n => String(n).padStart(2,'0');
@@ -3764,7 +3876,7 @@
         return html;
     }
 
-    /* ================= CALENDÁRIO COM LISTA CORRIGIDA ================= */
+    /* ================= [10] CALENDÁRIO E COMPETÊNCIAS ================= */
     function mudarMesCalendario(d) { dataCalendario.setMonth(dataCalendario.getMonth() + d); document.getElementById('cal-seletor-mes').value = `${dataCalendario.getFullYear()}-${String(dataCalendario.getMonth()+1).padStart(2,'0')}`; renderizarCalendario(); }
     function irParaHoje() { dataCalendario = new Date(); dataCalendario.setDate(1); document.getElementById('cal-seletor-mes').value = `${dataCalendario.getFullYear()}-${String(dataCalendario.getMonth()+1).padStart(2,'0')}`; renderizarCalendario(); }
     function irParaMesCalendario() { let v = document.getElementById('cal-seletor-mes').value; if(v) { let p = v.split('-'); dataCalendario = new Date(p[0], p[1]-1, 1); renderizarCalendario(); } }
@@ -3912,7 +4024,7 @@
     }
     function fecharDetalheDia() { document.querySelectorAll('.cal-day').forEach(el => el.classList.remove('selected')); document.getElementById('cal-dia-detalhe').classList.remove('open'); }
 
-    /* ================= EXTRATO & COBRANÇA ================= */
+    /* ================= [11] EXTRATO, COBRANÇA E QUITAÇÃO ================= */
     let extSelecionados = new Set();
     function mudouFiltroExtrato() { document.getElementById('extrato-custom-dates').style.display = document.getElementById('extrato-filtro-global').value === 'PERSONALIZADO' ? 'grid' : 'none'; renderizarExtrato(); }
     
@@ -4042,7 +4154,7 @@
         const url=URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download='GestCard-ticket.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Ticket gerado. Imagem salva para compartilhar.');
     }
 
-    /* ================= MODAIS DE LANÇAMENTO (MATEMÁTICA CORRIGIDA) ================= */
+    /* ================= [12] MODAIS DE LANÇAMENTO (MATEMÁTICA CORRIGIDA) ================= */
     let calcTargetInput = null; let calcExp = "";
     function abrirCalc(btn) { calcTargetInput = btn.previousElementSibling; calcExp = ""; document.getElementById('calc-display').innerText = "0"; document.getElementById('modal-calc').classList.add('open'); }
     function fecharCalc() { document.getElementById('modal-calc').classList.remove('open'); calcTargetInput = null; }
@@ -4239,7 +4351,7 @@
         db.despesas.push(...tr); salvarDB(); fecharModais(); atualizarTelaAtual(); sincronizarManual(true); toast('Acordo registrado!');
     }
 
-    /* ================= ANEXOS DE COMPROVANTES ================= */
+    /* ================= [13] ANEXOS DE COMPROVANTES E VISUALIZADOR ================= */
     function gcAnexoMeta(tipo){ return tipo==='desp' ? metaAnexoDesp : metaAnexoPag; }
     function gcSetAnexo(tipo,data,meta){ if(tipo==='desp'){base64Desp=data;metaAnexoDesp=meta;}else{base64Pag=data;metaAnexoPag=meta;} }
     function gcBytes(n){ if(!Number.isFinite(n))return ''; if(n<1024)return n+' B'; if(n<1048576)return (n/1024).toFixed(1)+' KB'; return (n/1048576).toFixed(2)+' MB'; }
@@ -4273,7 +4385,7 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharVisualizadorAnexo();});
     document.getElementById('gc-anexo-viewer').addEventListener('click',e=>{if(e.target.id==='gc-anexo-viewer')fecharVisualizadorAnexo();});
 
-    /* ================= EDIÇÃO MODAL DIRETA ================= */
+    /* ================= [12.1] EDIÇÃO MODAL DIRETA ================= */
     function getGroupKey(d) { if(d.isAssinatura) return d.assinaturaId; if(d.isEmprestimo) return d.emprestimoId; let baseDesc = (d.desc||'').replace(/\(\d+\/\d+\)/, '').trim(); return d.cartao ? `${baseDesc}_${d.cartao}_${d.dataCompra}` : `PAG_${baseDesc}_${d.pessoa}_${d.data}`; }
 
     function abrirEdicao(id, tipo) {
@@ -4382,7 +4494,7 @@
         salvarDB(); fecharModais(); atualizarTelaAtual(); sincronizarManual(true);
     }
 
-    /* ================= CADASTRAS GLOBAIS (LIVRES PARA TODOS NA TELA DE AJUSTES) ================= */
+    /* ================= [14] CADASTROS GLOBAIS (LIVRES PARA TODOS NA TELA DE AJUSTES) ================= */
     const emojis = ["💳","💰","🏦","🛍️","🚗","💊","🍕","🏠","💸","👨","👩","🐶","🐱","📱"];
     function inserirEmoji(btn, inputId) {
         let current = btn.innerText;
@@ -4498,8 +4610,8 @@
     function editarCategoria(c) { let n = prompt(`Nova categoria:`, c); if(n && n.trim() && n.toUpperCase() !== c) { let nv = n.toUpperCase(); db.categorias[db.categorias.indexOf(c)] = nv; db.despesas.forEach(d=>{if(d.categoria===c) d.categoria=nv;}); salvarDB(); carregarSelectsGerais(); sincronizarManual(true); } }
     function toggleAtivoCategoria(c) { if(!db.categoriasInativas) db.categoriasInativas = []; if(db.categoriasInativas.includes(c)) db.categoriasInativas = db.categoriasInativas.filter(x => x !== c); else db.categoriasInativas.push(c); salvarDB(); carregarSelectsGerais(); }
 
-    /* ================= PUSH E BACKUP DO PERFIL ================= */
-    /* ================= AVISOS (PUSH) COM O APP ABERTO — cada usuário configura o seu ================= */
+    /* ================= [15] PUSH E BACKUP DO PERFIL ================= */
+    /* ================= [15.1] AVISOS (PUSH) COM O APP ABERTO — cada usuário configura o seu ================= */
     const PUSH_PADRAO = { ativo: true, compras: true, comprasHora: '21:00', soSeNaoLancou: true, cartoes: true, acordos: true, cartoesHora: '09:00', diasAntes: 3, melhorDia: true, listaCartoes: null, bloqueio: '5' };
     const pushPad = n => String(n).padStart(2, '0');
     function pushCfg(user) { try { return Object.assign({}, PUSH_PADRAO, JSON.parse(localStorage.getItem('gc_push_cfg_' + user.id) || '{}')); } catch (e) { return Object.assign({}, PUSH_PADRAO); } }
@@ -4611,7 +4723,7 @@
     }
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pushVerificar(); });
 
-    /* ================= MENU AJUSTE (por usuário) ================= */
+    /* ================= [16] MENU AJUSTE (por usuário) ================= */
     function toggleAcc(head) { head.parentElement.classList.toggle('open'); }
     function abrirAjuste() { if (!currentUser) return; mudarTela('config', 'Ajuste'); window.scrollTo(0, 0); }
     function textoPermissaoAvisos() {
@@ -4653,7 +4765,7 @@
         mostrarAvisoApp(secoes);
     }
 
-    /* ================= TELA DE BLOQUEIO (PIN rápido) ================= */
+    /* ================= [16.1] TELA DE BLOQUEIO (PIN rápido) ================= */
     let bloqPin = '', bloqErros = 0, bloqTimer = null;
     function bloqueado() { const el = document.getElementById('tela-bloqueio'); return !!el && el.style.display === 'flex'; }
     function limiteBloqueioMs() { const v = pushCfg(currentUser).bloqueio; if (v === 'nunca') return null; const m = parseFloat(v); return isNaN(m) ? 300000 : m * 60000; }
@@ -4702,7 +4814,7 @@
         a.download = `Relatorio_${currentUser.nome.replace(/[^a-zA-Z0-9]/g, '')}_${new Date().toISOString().substring(0,10)}.csv`; a.click(); toast("Excel gerado!");
     }
 
-    /* ================= ÁREA DE ADMINISTRAÇÃO ================= */
+    /* ================= [16.2] ÁREA DE ADMINISTRAÇÃO ================= */
     async function carregarConfigAdmin() {
         const el = document.getElementById('admin-lista-usuarios'), st = document.getElementById('status-cadastro-central');
         if (urlNuvem() && navigator.onLine) {
@@ -4767,7 +4879,7 @@
 
     function adminToggleBloqueio(id) { if (id === currentUser.id) return toast('Você não pode bloquear o próprio acesso.', 'erro'); let u = db.usuarios.find(x => x.id === id); if(u) { u.ativo = !u.ativo; salvarDB(); carregarConfigAdmin(); sincronizarManual(true); } }
 
-    /* ================= FERRAMENTAS EM MASSA DO ADMIN ================= */
+    /* ================= [16.3] FERRAMENTAS EM MASSA DO ADMIN ================= */
     function renderizarListaParcelamentos() {
         const p = document.getElementById('parc-pessoa').value;
         let filtradas = [...db.despesas.filter(d => d.pessoa === p && (d.desc.match(/\(\d+\/\d+\)/) || d.isAssinatura || d.isEmprestimo)).map(d => ({...d, _tipo: 'desp'})), ...db.pagamentos.filter(pg => pg.pessoa === p && ((pg.desc||'').match(/\(\d+\/\d+\)/) || pg.isAssinatura)).map(pg => ({...pg, _tipo: 'pag'}))];
@@ -4846,7 +4958,7 @@
         }
     }
 
-    /* ================= MEU PIN, E-MAIL E "ESQUECI MEU PIN" ================= */
+    /* ================= [16.4] MEU PIN, E-MAIL E "ESQUECI MEU PIN" ================= */
     function mascararEmail(e) { const [a, d] = String(e).split('@'); return (a || '?').charAt(0) + '***@' + (d || ''); }
     function carregarPerfilForm() { const el = document.getElementById('pf-email'); if (el && currentUser) el.value = currentUser.email || ''; }
     async function trocarMeuPin() {
@@ -4890,7 +5002,7 @@
         } catch (e) { toast('Não consegui falar com a nuvem.', 'erro'); }
     }
 
-    /* ================= VERSÕES DOS DADOS (pontos de restauração) ================= */
+    /* ================= [17] VERSÕES DOS DADOS (pontos de restauração) ================= */
     const SNAP_MAX = 15;
     let snapMigrado = null;
     function snapMigrarAntigo() { // copia os pontos de restauração do banco antigo (controlcard_versoes) para o novo (gestcard_versoes), uma vez
@@ -4970,7 +5082,7 @@
         } catch (e) { toast('Não foi possível restaurar.', 'erro'); }
     }
 
-    /* ================= GESTCARD 3.0 TURBO — CENTRAL DE INTELIGÊNCIA =================
+    /* ================= [18] GESTCARD 3.0 TURBO — CENTRAL DE INTELIGÊNCIA =================
        Módulo aditivo e somente leitura. Não cria campos, IDs nem grava no banco v4. */
     const gc30BRL = v => brl(Number(v)||0);
     function gc30MesKey(d){ const x=String(d||''); return /^\d{4}-\d{2}/.test(x) ? x.substring(0,7) : ''; }
@@ -5009,7 +5121,7 @@
         document.getElementById('gc30-insights-list').innerHTML=insights.map(([ic,t])=>`<div class="gc30-insight"><span class="material-icons-outlined">${ic==='warning'?'priority_high':ic==='category'?'pie_chart':ic==='person'?'person':'lightbulb'}</span><span>${escHtml(t)}</span></div>`).join('');
     }
 
-    /* ================= ATUALIZAÇÃO AUTOMÁTICA DO APP ================= */
+    /* ================= [19] ATUALIZAÇÃO AUTOMÁTICA DO APP ================= */
     let telaAtualId = 'dashboard', recargaPendente = false, ultimoInfoVersao = null, ultimaChecagemMs = 0;
     const TITULOS_TELA = { dashboard: 'Visão Geral', analises: 'Central de Inteligência', graficos: 'Gráficos', calendario: 'Calendário', extrato: 'Extrato', config: 'Ajuste' };
     function restaurarTelaDepoisDeAtualizar() {
@@ -5075,7 +5187,7 @@
     window.addEventListener('load', () => { setTimeout(() => verificarAtualizacao(), 2500); setInterval(() => { if (document.visibilityState === 'visible') verificarAtualizacao(); }, 600000); });
     document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return; if (recargaPendente) recarregarSuave(); else if (Date.now() - ultimaChecagemMs > 60000) verificarAtualizacao(); });
 
-    /* ================= ACORDOS: juros, quitar pelo recebimento, exemplo na tela ================= */
+    /* ================= [08.1] ACORDOS: juros, quitar pelo recebimento, exemplo na tela ================= */
     let empRefManual = false; // se você escolheu o mês do 1º vencimento à mão, ele não muda mais sozinho
     function empDataMudou() { const g = id => document.getElementById(id); if (!empRefManual && g('emp-data').value) g('emp-data-ref').value = g('emp-data').value.substring(0, 7); atualizarExemploJuros(); }
     function atualizarExemploJuros() {
@@ -5104,7 +5216,7 @@
         g('pag-valor').value = v.toFixed(2); if (!g('pag-desc').value.trim()) g('pag-desc').value = 'Acordo pago: ' + String(d.desc || '').replace(/\s*\(\d+\/\d+\)\s*$/, ''); g('pag-tipo').value = '1'; mudarTipoLancamentoGlobal(g('pag-tipo'), 'box-parcelas-pag');
     }
 
-    /* ================= TELA DE RECEBIDOS (no Extrato) ================= */
+    /* ================= [11.1] TELA DE RECEBIDOS (no Extrato) ================= */
     let extratoModo = 'tudo';
     function mudarModoExtrato(m) {
         extratoModo = m; ['tudo', 'compras', 'receb'].forEach(x => { const b = document.getElementById('ext-modo-' + x); if (b) b.classList.toggle('active', x === m); });
@@ -5124,7 +5236,7 @@
         document.getElementById('lista-transacoes-container').innerHTML = lista.length ? html : '<p style="color:var(--text-light); text-align:center; padding-top:20px;">Nenhum recebimento no período.</p>';
     }
 
-    /* ================= VIRADA DO CARTÃO e FATURAS ================= */
+    /* ================= [19.1] VIRADA DO CARTÃO E FATURAS ================= */
     function dadosCartao(nome) { const c = (db.cartoes || []).find(x => (x.nome || x) === nome); return c && typeof c === 'object' ? c : null; }
     function mesMais(ym, n) { let [a, m] = ym.split('-').map(Number); m += n; while (m > 12) { m -= 12; a++; } while (m < 1) { m += 12; a--; } return `${a}-${pushPad(m)}`; }
     function dataNoMes(ym, dia) { const [a, m] = ym.split('-').map(Number); return new Date(a, m - 1, Math.min(dia, new Date(a, m, 0).getDate())); }
@@ -5199,7 +5311,7 @@
         });
         return out.sort((a, b) => a.venc - b.venc);
     }
-    /* ================= SUBCATEGORIA (opcional) ================= */
+    /* ================= [14.1] SUBCATEGORIA (opcional) ================= */
     // Sugestões: as subcategorias que você já usou (na categoria escolhida); a lista não fica guardada em lugar nenhum, vem dos próprios lançamentos
     function subcategoriasDe(cat) {
         const mapa = new Map(); (db.despesas || []).forEach(d => { const s = (d.subcategoria || '').trim(); if (!s || (cat && d.categoria !== cat)) return; const k = s.toLowerCase(); if (!mapa.has(k)) mapa.set(k, s); });
@@ -5210,7 +5322,7 @@
         const t = String(texto || '').replace(/\s+/g, ' ').trim(); if (!t) return ''; const ja = subcategoriasDe(cat).find(x => x.toLowerCase() === t.toLowerCase()); return ja || t;
     }
 
-    /* ================= PAPEL DO ADMINISTRADOR (confirmado pela nuvem) ================= */
+    /* ================= [16.5] PAPEL DO ADMINISTRADOR (confirmado pela nuvem) ================= */
     let cadastroVazio = null; // null = ainda não consultado
     function ehAdminEfetivo() {
         if (!currentUser || currentUser.role !== 'admin') return false;
@@ -5234,7 +5346,7 @@
         aplicarPainelAdmin();
     }
 
-    /* ================= BACKUP NO GOOGLE DRIVE: automático, com status ================= */
+    /* ================= [15.2] BACKUP NO GOOGLE DRIVE: automático, com status ================= */
     function backupHoras() { const v = localStorage.getItem('gc_bkp_horas_' + currentUser.id); return v === null ? 12 : parseInt(v) || 0; } // 0 = desligado
     function salvarBackupHoras() { localStorage.setItem('gc_bkp_horas_' + currentUser.id, document.getElementById('bkp-horas').value); atualizarStatusBackup(); toast('Backup automático ajustado.'); }
     function registrarResultadoBackup(bk, avisar) {
@@ -5276,7 +5388,7 @@
         } catch (e) { toast('Não consegui falar com a nuvem.', 'erro'); }
     }
 
-    /* ================= LIMPEZA DE DADOS ANTIGOS (administrador) ================= */
+    /* ================= [17.1] LIMPEZA DE DADOS ANTIGOS (administrador) ================= */
     function limiteLimpeza() { const m = document.getElementById('purge-mes').value, a = parseInt(document.getElementById('purge-ano').value); return a >= 2000 && a <= 2100 ? `${a}-${m}` : null; }
     function proximoMes(ym) { let [a, m] = ym.split('-').map(Number); m++; if (m > 12) { m = 1; a++; } return `${a}-${pushPad(m)}`; }
     function calcularLimpeza(lim) {
@@ -5311,7 +5423,7 @@
         document.getElementById('purge-previa').textContent = ''; toast('✅ Dados até ' + formatarMesAno(lim) + ' apagados.');
     }
 
-    /* ================= CADASTRO CENTRAL (nuvem): entrar em QUALQUER aparelho com nome e PIN ================= */
+    /* ================= [04.2] CADASTRO CENTRAL (nuvem): entrar em QUALQUER aparelho com nome e PIN ================= */
     const SHA_K = (() => { const k = [], h = []; let n = 2; while (k.length < 64) { let primo = true; for (let i = 2; i * i <= n; i++) if (n % i === 0) { primo = false; break; } if (primo) { k.push(((Math.cbrt(n) % 1) * 4294967296) | 0); if (h.length < 8) h.push(((Math.sqrt(n) % 1) * 4294967296) | 0); } n++; } return { k, h }; })();
     function sha256hex(txt) { // SHA-256 (o PIN nunca sai do aparelho: só esta "impressão digital" dele)
         const m = unescape(encodeURIComponent(String(txt))), l = m.length, rotr = (x, n) => (x >>> n) | (x << (32 - n)); const w = [];
@@ -5377,7 +5489,7 @@
         carregarConfigAdmin();
     }
 
-    /* ================= PWA: SERVICE WORKER ================= */
+    /* ================= [19.2] PWA: SERVICE WORKER ================= */
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             const tinhaControle = !!navigator.serviceWorker.controller;
@@ -5387,7 +5499,7 @@
         });
     }
 
-/* ================= GESTCARD 2.0 — MÓDULOS EVOLUTIVOS =================
+/* ================= [20] GESTCARD 2.0 — MÓDULOS EVOLUTIVOS =================
    Migração aditiva: não remove nem renomeia campos do formato v4. */
 function gc20MesAtual(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;}
 function gc20Init(){if(!currentUser)return;normalizarDataset(db);if(!document.getElementById('gc20-mes').value)document.getElementById('gc20-mes').value=gc20MesAtual();gc20RenderTudo();}
@@ -5633,6 +5745,7 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
 
     </script>
 
+<!-- EXTENSÃO JS A: Central de Inteligência 2.1.5 (leitura e renderização; depende das funções globais do script principal). -->
 <script>
 /* GestCard 2.1.5 — painel analítico vivo. Somente leitura: usa os registros atuais. */
 (function(){
@@ -5682,6 +5795,7 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
 </script>
 
 
+<!-- EXTENSÃO JS B: comportamento visual do menu Ajustes (usa o DOM e as classes do aplicativo principal). -->
 <script>
 /* GestCard 3.5.0 — visualizações do menu Ajustes (painéis recolhidos por padrão). */
 (function(){
