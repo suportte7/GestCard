@@ -1,0 +1,64 @@
+GESTCARD — GUIA DE INSTALAÇÃO E MANUTENÇÃO
+=========================================
+
+ARQUIVO PRINCIPAL
+-----------------
+O GestCard permanece em um único arquivo index.html. Nele ficam juntos:
+- estrutura HTML das telas, formulários, modais e componentes;
+- estilos CSS, temas e ajustes responsivos;
+- JavaScript, regras, eventos e integrações do aplicativo.
+
+Não é necessário publicar três arquivos separados de HTML, CSS e JavaScript.
+Para atualizar o aplicativo, publique o index.html e os arquivos auxiliares
+incluídos neste pacote, respeitando a hospedagem atual.
+
+ARQUIVOS AUXILIARES
+-------------------
+- index.html: aplicativo completo em arquivo único.
+- manifest.json: identificação e configuração de instalação PWA.
+- sw.js: cache, atualização e funcionamento offline.
+- version.json: identificação da versão publicada.
+- ícones PNG: ícones do aplicativo e instalação.
+- RELATORIO_TECNICO.md: mapa técnico, dependências e cuidados de manutenção.
+
+COMO ENTENDER O index.html
+--------------------------
+O próprio arquivo começa com um guia de manutenção e possui comentários de
+seção. Use Ctrl+F para localizar IDs de telas, nomes de funções ou títulos.
+A ordem dos blocos CSS e JavaScript deve ser preservada.
+
+ROTINA SEGURA DE ATUALIZAÇÃO
+----------------------------
+1. Faça backup JSON pelo GestCard e guarde uma cópia separada.
+2. Preserve o config.json existente, se houver.
+3. Preserve o backend, URLs, credenciais e configurações da hospedagem.
+4. Publique os arquivos do pacote sem apagar o banco ou recriar cadastros.
+5. Recarregue o aplicativo e confira a versão e os fluxos principais.
+6. Teste primeiro em ambiente controlado antes de liberar para todos.
+
+REGRAS PARA QUEM FOR FAZER MANUTENÇÃO
+------------------------------------
+- Não separar HTML, CSS e JavaScript em arquivos externos.
+- Não renomear IDs, classes usadas por scripts ou funções globais sem mapear
+  todos os pontos que as utilizam.
+- Não alterar chaves localStorage, schema, formato de registros ou migrações
+  sem plano de compatibilidade e testes.
+- Não reordenar os blocos <style>: a cascata atual depende dessa ordem.
+- Não mover scripts nem alterar sua ordem de carregamento.
+- Não converter scripts para módulos ES sem mapear funções globais e chamadas
+  inline existentes.
+- Preservar dataRef como competência/referência da fatura; não confundir com
+  data da compra, lançamento, fechamento ou vencimento.
+- Mudanças de organização devem ser comentários e documentação, não mudanças
+  de regras financeiras ou de dados.
+- Antes de publicar, validar sintaxe, interface, celular, persistência e
+  sincronização. Não declarar teste remoto se não foi executado.
+
+PRESERVAÇÃO DE DADOS
+--------------------
+Não apagar nem recriar dados para instalar o pacote. Valores de faturas,
+pessoas, lançamentos, cartões, pagamentos, recebimentos, acordos e status
+precisam permanecer intactos. Qualquer mudança nesses domínios exige pedido
+explícito, backup e plano de migração/testes.
+
+Versão do aplicativo: 3.6.1
