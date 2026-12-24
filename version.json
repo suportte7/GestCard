@@ -1,12 +1,12 @@
 {
-  "versao": "3.6.4",
+  "versao": "3.6.5",
   "data": "2026-12-24",
   "notas": [
-    "3.6.4 — Ação manual de virada agora pergunta “Marcar como já virou?”; a marcação continua individual por cartão e competência, reversível e sem alteração de datas ou lançamentos.",
-    "3.6.4 — Barra de seleção do Extrato reorganizada: resumo e Selecionar tudo em uma linha compacta; título Ações do Extrato centralizado, discreto e sem subtítulo.",
-    "3.6.4 — Quatro ações do Extrato mantidas lado a lado em telas móveis, com altura de 43–46 px, ícones e textos menores para liberar espaço às informações financeiras.",
-    "Preservados os comandos e handlers de WhatsApp, Fatura A4, Ticket e Quitação, bem como dados, cálculos e estrutura do banco."
+    "3.6.5 — Cabeçalho da barra do Extrato unificado em uma única linha: resumo à esquerda, título Ações do Extrato centralizado e Selecionar tudo à direita.",
+    "3.6.5 — Removida a linha exclusiva do título e seu espaço vertical; quatro ações mantidas em grade de quatro colunas, compactas também em telas móveis.",
+    "3.6.5 — Mantidos os handlers e fluxos existentes de WhatsApp, Fatura A4, Ticket e Quitação; sem alterações no modelo de dados, compras, valores ou cálculos.",
+    "Preservada a pergunta “Marcar como já virou?” e a marcação manual reversível por cartão e competência."
   ],
-  "version": "3.6.4",
-  "releaseNotes": "Pergunta explícita na marcação manual de virada e reorganização compacta da área de ações do Extrato para priorizar compras, parcelas e valores."
+  "version": "3.6.5",
+  "releaseNotes": "Cabeçalho do Extrato reorganizado em uma linha única (resumo + Ações do Extrato + Selecionar tudo), eliminando a faixa vazia e reduzindo a altura total da área."
 }
