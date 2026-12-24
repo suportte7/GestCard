@@ -2,7 +2,7 @@
    Troque o número de VERSAO sempre que alterar ESTE arquivo (sw.js) ou os ícones.
    O index.html, o version.json e o config.json NÃO ficam presos no cache: sempre conferem a rede primeiro,
    por isso a atualização do app chega sozinha (o próprio app avisa e recarrega). */
-const VERSAO = 'gestcard-v3.6.2-extrato-4col-ultracompact-20261224';
+const VERSAO = 'gestcard-v3.6.3-extrato-4col-final-20261224';
 const CACHE_APP = VERSAO + '-app';
 const CACHE_EXT = VERSAO + '-ext';
 
