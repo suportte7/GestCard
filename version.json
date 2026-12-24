@@ -1,12 +1,12 @@
 {
-  "versao": "3.6.3",
+  "versao": "3.6.4",
   "data": "2026-12-24",
   "notas": [
-    "3.6.3 — Correção do aviso de divergência: APP_VERSION no index.html sincronizada com version.json.",
-    "3.6.3 — Ações do Extrato corrigidas em quatro colunas também no celular. Removida a interferência de regras CSS antigas por uma regra final única, com botões compactos de aproximadamente 56–60 px, ícones e textos reduzidos.",
-    "Preservados os quatro comandos originais: WhatsApp, Fatura A4, Ticket e Quitação. Nenhuma função, regra financeira, compra, pessoa ou valor foi alterado.",
-    "Inclui as correções anteriores da versão 3.6.2 e mantém a estrutura de dados compatível."
+    "3.6.4 — Ação manual de virada agora pergunta “Marcar como já virou?”; a marcação continua individual por cartão e competência, reversível e sem alteração de datas ou lançamentos.",
+    "3.6.4 — Barra de seleção do Extrato reorganizada: resumo e Selecionar tudo em uma linha compacta; título Ações do Extrato centralizado, discreto e sem subtítulo.",
+    "3.6.4 — Quatro ações do Extrato mantidas lado a lado em telas móveis, com altura de 43–46 px, ícones e textos menores para liberar espaço às informações financeiras.",
+    "Preservados os comandos e handlers de WhatsApp, Fatura A4, Ticket e Quitação, bem como dados, cálculos e estrutura do banco."
   ],
-  "version": "3.6.3",
-  "releaseNotes": "Correção de sincronização da versão e compactação efetiva das quatro ações do Extrato em uma única linha no celular e no desktop."
+  "version": "3.6.4",
+  "releaseNotes": "Pergunta explícita na marcação manual de virada e reorganização compacta da área de ações do Extrato para priorizar compras, parcelas e valores."
 }
