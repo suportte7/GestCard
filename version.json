@@ -1,14 +1,12 @@
 {
-  "versao": "3.6.2",
+  "versao": "3.6.3",
   "data": "2026-12-24",
   "notas": [
-    "3.6.2 — Ações do Extrato fixadas em 4 colunas em qualquer largura, com ícones, títulos, descrições, espaçamentos e altura reduzidos para liberar área útil à lista de lançamentos. Nenhuma função ou dado financeiro foi alterado.",
-    "Ações do Extrato ajustadas: botões compactos em grade, com ícone maior centralizado acima do título e descrição abaixo; duas colunas em telas menores e quatro em telas largas. Mantidos os comandos e suas funções originais.",
-    "Mantida a identidade visual e a estrutura funcional da versão 3.6.1.",
-    "Na Visão por Cartão, cada competência agora permite marcar ou desmarcar manualmente que o cartão já virou naquele ciclo. A marcação fica vinculada somente à referência da fatura e não altera datas cadastradas, compras, valores, pagamentos ou competências.",
-    "Ações do Extrato reorganizadas em cartões responsivos com ícone, título e descrição em linhas hierárquicas, evitando textos emendados ou botões espremidos.",
-    "Dados antigos continuam compatíveis; a nova marcação é opcional e gravada no objeto do cartão, sem migração destrutiva."
+    "3.6.3 — Correção do aviso de divergência: APP_VERSION no index.html sincronizada com version.json.",
+    "3.6.3 — Ações do Extrato corrigidas em quatro colunas também no celular. Removida a interferência de regras CSS antigas por uma regra final única, com botões compactos de aproximadamente 56–60 px, ícones e textos reduzidos.",
+    "Preservados os quatro comandos originais: WhatsApp, Fatura A4, Ticket e Quitação. Nenhuma função, regra financeira, compra, pessoa ou valor foi alterado.",
+    "Inclui as correções anteriores da versão 3.6.2 e mantém a estrutura de dados compatível."
   ],
-  "version": "3.6.2",
-  "releaseNotes": "Ações do Extrato agora ficam em quatro colunas também em telas de celular, com cartões ultracompactos de aproximadamente 49–52 px. Mantidos os quatro comandos e suas funções originais; ajuste exclusivamente visual."
+  "version": "3.6.3",
+  "releaseNotes": "Correção de sincronização da versão e compactação efetiva das quatro ações do Extrato em uma única linha no celular e no desktop."
 }
