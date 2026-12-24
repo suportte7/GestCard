@@ -2173,9 +2173,9 @@
             <div id="extrato-barra-sel" class="gc323-extrato-barra" style="display:flex; flex-direction:column; align-items:stretch; margin-bottom:10px; border:1px solid var(--border); padding:10px; border-radius:10px; background:var(--surface);">
                 <div class="gc323-extrato-resumo">
                     <div class="gc323-extrato-total"><strong id="contagem-selecionados">0 itens</strong><span id="total-selecionados">R$ 0,00</span></div>
+                    <div class="gc359-action-head"><span>AÇÕES DO EXTRATO</span></div>
                     <button class="btn-outline gc323-selecionar" onclick="selecionarTodasExtrato()">SELECIONAR TUDO</button>
                 </div>
-                <div class="gc359-action-head"><span>AÇÕES DO EXTRATO</span><small>Escolha como deseja compartilhar ou emitir</small></div>
                 <div class="gc323-extrato-acoes gc359-actions">
                     <button type="button" class="gc359-action gc359-whats" onclick="enviarZapSelecionados()"><span class="material-icons-outlined">chat</span><span class="gc359-action-copy"><b>WhatsApp</b><small>Enviar resumo</small></span></button>
                     <button type="button" class="gc359-action" onclick="gc32GerarFaturaA4()"><span class="material-icons-outlined">picture_as_pdf</span><span class="gc359-action-copy"><b>Fatura A4</b><small>Imprimir / PDF</small></span></button>
@@ -2524,7 +2524,7 @@
      version.json: identificação da versão publicada.
      ===================================================================== -->
 <script>
-    const APP_VERSION = '3.6.4'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.6.5'; // versão do aplicativo — manter igual a version.json
     /*
      * GESTCARD — MAPA DE MANUTENÇÃO DO CÓDIGO
      * -----------------------------------------------------------------
@@ -6223,7 +6223,7 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
 
 
 
-<!-- GestCard 3.6.4 — hierarquia compacta do Extrato e pergunta explícita da virada. -->
+<!-- GestCard 3.6.5 — cabeçalho unificado e quatro ações compactas do Extrato. -->
 <style id="gc364-extrato-hierarquia-final">
 /* Barra superior: resumo e seleção ocupam uma linha compacta. */
 #tela-extrato #extrato-barra-sel.gc323-extrato-barra{
@@ -6297,5 +6297,60 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
 .gc361-virada-btn:not(.ativo)::after{content:none!important}
 </style>
 
+
+<!-- GestCard 3.6.5 — composição horizontal: resumo + título + selecionar tudo. -->
+<style id="gc365-extrato-cabecalho-unificado">
+#tela-extrato #extrato-barra-sel.gc323-extrato-barra{
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;gap:5px!important;padding:6px 7px!important;
+  margin:0 0 6px!important;border:1px solid color-mix(in srgb,var(--border) 72%,transparent)!important;
+  border-radius:9px!important;box-shadow:none!important;
+}
+#tela-extrato .gc323-extrato-resumo{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;justify-content:initial!important;gap:5px!important;
+  width:100%!important;min-height:31px!important;
+}
+#tela-extrato .gc323-extrato-total{grid-column:1;justify-self:start;min-width:0!important;display:flex!important;flex-direction:column!important;gap:1px!important}
+#tela-extrato .gc323-extrato-total strong{font-size:.62rem!important;line-height:1!important}
+#tela-extrato .gc323-extrato-total span{font-size:.86rem!important;line-height:1!important;font-weight:900!important}
+#tela-extrato .gc359-action-head{grid-column:2;grid-row:1;display:flex!important;align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:0!important;min-width:0!important;white-space:nowrap!important;text-align:center!important}
+#tela-extrato .gc359-action-head>span{font-size:clamp(7px,2.2vw,10px)!important;line-height:1!important;
+  font-weight:850!important;letter-spacing:.045em!important;color:var(--primary)!important;opacity:.82!important}
+#tela-extrato .gc359-action-head>small{display:none!important}
+#tela-extrato .gc323-selecionar{grid-column:3;justify-self:end;min-width:0!important;min-height:27px!important;
+  padding:4px 7px!important;font-size:clamp(7px,2vw,9px)!important;line-height:1!important;
+  border-radius:6px!important;white-space:nowrap!important}
+#tela-extrato .gc359-actions,#tela-extrato .gc323-extrato-acoes.gc359-actions{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-rows:48px!important;gap:4px!important;width:100%!important;margin:0!important;
+  padding:0!important;align-items:stretch!important}
+#tela-extrato .gc359-actions>button.gc359-action,#tela-extrato .gc323-extrato-acoes.gc359-actions>button.gc359-action{
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:1px!important;width:100%!important;min-width:0!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;margin:0!important;
+  padding:2px 1px!important;border-radius:7px!important;text-align:center!important;
+  overflow:hidden!important;white-space:normal!important;box-shadow:none!important}
+#tela-extrato .gc359-action>.material-icons-outlined{display:block!important;flex:0 0 auto!important;
+  width:auto!important;height:17px!important;font-size:17px!important;line-height:17px!important;margin:0!important}
+#tela-extrato .gc359-action .gc359-action-copy{display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:1px!important;width:100%!important;
+  min-width:0!important;overflow:hidden!important;text-align:center!important;line-height:1!important}
+#tela-extrato .gc359-action-copy b{display:block!important;width:100%!important;font-size:clamp(7px,2.3vw,9px)!important;
+  line-height:1.05!important;font-weight:850!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#tela-extrato .gc359-action-copy small{display:block!important;width:100%!important;max-width:100%!important;
+  font-size:clamp(5px,1.7vw,7px)!important;line-height:1!important;white-space:nowrap!important;
+  overflow:hidden!important;text-overflow:ellipsis!important}
+@media(max-width:360px){
+ #tela-extrato #extrato-barra-sel.gc323-extrato-barra{padding:5px!important;gap:4px!important}
+ #tela-extrato .gc323-extrato-resumo{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;gap:3px!important}
+ #tela-extrato .gc359-action-head>span{font-size:7px!important;letter-spacing:.02em!important}
+ #tela-extrato .gc323-selecionar{padding:4px 5px!important;font-size:7px!important}
+ #tela-extrato .gc359-actions,#tela-extrato .gc323-extrato-acoes.gc359-actions{grid-auto-rows:45px!important;gap:3px!important}
+ #tela-extrato .gc359-actions>button.gc359-action,#tela-extrato .gc323-extrato-acoes.gc359-actions>button.gc359-action{height:45px!important;min-height:45px!important;max-height:45px!important}
+ #tela-extrato .gc359-action>.material-icons-outlined{height:15px!important;font-size:15px!important;line-height:15px!important}
+}
+</style>
 </body>
 </html>
