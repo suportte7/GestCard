@@ -2524,7 +2524,7 @@
      version.json: identificação da versão publicada.
      ===================================================================== -->
 <script>
-    const APP_VERSION = '3.6.3'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.6.4'; // versão do aplicativo — manter igual a version.json
     /*
      * GESTCARD — MAPA DE MANUTENÇÃO DO CÓDIGO
      * -----------------------------------------------------------------
@@ -4015,7 +4015,7 @@
                     ? `Fechamento previsto: ${fmtDM(f.fecha)} · Melhor dia: ${cartaoMelhorDia(c)} · Vencimento: ${String(c.vencimento).padStart(2,'0')}/${String(gcMesFaturaVisual(f.ref)).slice(5,7)}`
                     : 'Fechamento e vencimento não configurados neste cartão';
                 const cicloJaVirou = gc361CicloJaVirou(nome, f.ref);
-                const acaoVirada = `<div class="gc361-virada-row"><span class="gc361-virada-status" style="${cicloJaVirou ? '' : 'display:none;'}">✓ JÁ VIROU NESTE CICLO</span><button type="button" class="gc361-virada-btn${cicloJaVirou ? ' ativo' : ''}" data-n="${escHtml(nome)}" data-r="${f.ref}" onclick="gc361AlternarVirada(this.dataset.n,this.dataset.r)">${cicloJaVirou ? '↩ Desfazer marcação' : '✓ Marcar como já virou'}</button></div>`;
+                const acaoVirada = `<div class="gc361-virada-row"><span class="gc361-virada-status" style="${cicloJaVirou ? '' : 'display:none;'}">✓ JÁ VIROU NESTE CICLO</span><button type="button" class="gc361-virada-btn${cicloJaVirou ? ' ativo' : ''}" data-n="${escHtml(nome)}" data-r="${f.ref}" onclick="gc361AlternarVirada(this.dataset.n,this.dataset.r)">${cicloJaVirou ? '↩ Desfazer marcação' : '✓ Marcar como já virou?'}</button></div>`;
                 const status = f.paga
                     ? '<span style="color:var(--success);">· PAGA</span>'
                     : (f.vencida ? '<span style="color:var(--danger);">· VENCIDA</span>' : '<span style="color:#f5b324;">· EM ABERTO</span>');
@@ -6223,16 +6223,78 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
 
 
 
-<!-- GestCard 3.6.3 — correção definitiva: quatro ações compactas também em telas móveis.
-     Este bloco fica por último para neutralizar regras antigas conflitantes do Extrato. -->
-<style id="gc363-extrato-4-colunas-final">
-#tela-extrato .gc359-actions,#tela-extrato .gc323-extrato-acoes.gc359-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:60px!important;gap:5px!important;width:100%!important;align-items:stretch!important;align-content:start!important;margin:6px 0 8px!important}
-#tela-extrato .gc359-actions>button.gc359-action,#tela-extrato .gc323-extrato-acoes.gc359-actions>button.gc359-action{box-sizing:border-box!important;display:flex!important;flex:0 0 60px!important;width:100%!important;min-width:0!important;height:60px!important;min-height:60px!important;max-height:60px!important;margin:0!important;padding:4px 2px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border-radius:9px!important;text-align:center!important;white-space:normal!important;overflow:hidden!important}
-#tela-extrato .gc359-action>.material-icons-outlined{display:block!important;flex:0 0 auto!important;width:auto!important;height:19px!important;font-size:18px!important;line-height:19px!important;margin:0!important}
-#tela-extrato .gc359-action .gc359-action-copy{display:flex!important;flex:0 1 auto!important;min-width:0!important;width:100%!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;line-height:1.05!important;overflow:hidden!important;text-align:center!important}
-#tela-extrato .gc359-action .gc359-action-copy b{display:block!important;width:100%!important;font-size:9px!important;line-height:1.05!important;font-weight:850!important;white-space:nowrap!important;overflow:hidden!important}
-#tela-extrato .gc359-action .gc359-action-copy small{display:block!important;width:100%!important;max-width:100%!important;font-size:6.5px!important;line-height:1.05!important;font-weight:500!important;white-space:normal!important;overflow-wrap:anywhere!important;overflow:hidden!important}
-@media(max-width:360px){#tela-extrato .gc359-actions,#tela-extrato .gc323-extrato-acoes.gc359-actions{gap:3px!important;grid-auto-rows:56px!important}#tela-extrato .gc359-actions>button.gc359-action,#tela-extrato .gc323-extrato-acoes.gc359-actions>button.gc359-action{height:56px!important;min-height:56px!important;max-height:56px!important;flex-basis:56px!important;padding:3px 1px!important}#tela-extrato .gc359-action>.material-icons-outlined{font-size:16px!important;height:17px!important;line-height:17px!important}#tela-extrato .gc359-action .gc359-action-copy b{font-size:8px!important}#tela-extrato .gc359-action .gc359-action-copy small{font-size:5.8px!important}}
+<!-- GestCard 3.6.4 — hierarquia compacta do Extrato e pergunta explícita da virada. -->
+<style id="gc364-extrato-hierarquia-final">
+/* Barra superior: resumo e seleção ocupam uma linha compacta. */
+#tela-extrato #extrato-barra-sel.gc323-extrato-barra{
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;gap:4px!important;padding:6px 7px!important;
+  margin:0 0 6px!important;border-radius:10px!important;
+}
+#tela-extrato .gc323-extrato-resumo{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:space-between!important;gap:8px!important;width:100%!important;
+  min-height:29px!important;
+}
+#tela-extrato .gc323-extrato-total{display:flex!important;flex-direction:column!important;gap:1px!important}
+#tela-extrato .gc323-extrato-total strong{font-size:.64rem!important;line-height:1!important}
+#tela-extrato .gc323-extrato-total span{font-size:.88rem!important;line-height:1!important}
+#tela-extrato .gc323-selecionar{min-height:27px!important;padding:4px 8px!important;font-size:.58rem!important;border-radius:6px!important}
+/* Título central, discreto e sem subtítulo que consome altura. */
+#tela-extrato .gc359-action-head{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  margin:1px 0 2px!important;padding:0!important;min-height:12px!important;
+  line-height:1!important;text-align:center!important;
+}
+#tela-extrato .gc359-action-head>span{
+  font-size:.57rem!important;line-height:1!important;font-weight:750!important;
+  letter-spacing:.075em!important;opacity:.72!important;
+}
+#tela-extrato .gc359-action-head>small{display:none!important}
+/* Quatro ações sempre lado a lado, com dimensões realmente compactas. */
+#tela-extrato .gc359-actions,#tela-extrato .gc323-extrato-acoes.gc359-actions{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-rows:46px!important;gap:4px!important;width:100%!important;
+  margin:0!important;padding:0!important;align-items:stretch!important;
+}
+#tela-extrato .gc359-actions>button.gc359-action,
+#tela-extrato .gc323-extrato-acoes.gc359-actions>button.gc359-action{
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:1px!important;
+  width:100%!important;min-width:0!important;height:46px!important;
+  min-height:46px!important;max-height:46px!important;margin:0!important;
+  padding:2px 1px!important;border-radius:7px!important;text-align:center!important;
+  overflow:hidden!important;white-space:normal!important;box-shadow:none!important;
+}
+#tela-extrato .gc359-action>.material-icons-outlined{
+  display:block!important;flex:0 0 auto!important;width:auto!important;height:15px!important;
+  font-size:15px!important;line-height:15px!important;margin:0!important;
+}
+#tela-extrato .gc359-action .gc359-action-copy{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:1px!important;width:100%!important;
+  min-width:0!important;overflow:hidden!important;text-align:center!important;line-height:1!important;
+}
+#tela-extrato .gc359-action-copy b{
+  display:block!important;width:100%!important;font-size:8px!important;line-height:1.05!important;
+  font-weight:850!important;white-space:nowrap!important;overflow:hidden!important;
+}
+#tela-extrato .gc359-action-copy small{
+  display:block!important;width:100%!important;max-width:100%!important;font-size:6px!important;
+  line-height:1!important;white-space:nowrap!important;overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+@media(max-width:360px){
+  #tela-extrato #extrato-barra-sel.gc323-extrato-barra{padding:5px!important;gap:3px!important}
+  #tela-extrato .gc359-actions,#tela-extrato .gc323-extrato-acoes.gc359-actions{gap:3px!important;grid-auto-rows:43px!important}
+  #tela-extrato .gc359-actions>button.gc359-action,
+  #tela-extrato .gc323-extrato-acoes.gc359-actions>button.gc359-action{height:43px!important;min-height:43px!important;max-height:43px!important}
+  #tela-extrato .gc359-action>.material-icons-outlined{font-size:14px!important;height:14px!important;line-height:14px!important}
+  #tela-extrato .gc359-action-copy b{font-size:7.3px!important}
+  #tela-extrato .gc359-action-copy small{font-size:5.5px!important}
+}
+/* A pergunta só registra uma marcação manual quando o usuário toca no botão. */
+.gc361-virada-btn:not(.ativo)::after{content:none!important}
 </style>
 
 </body>
