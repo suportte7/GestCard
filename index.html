@@ -2524,7 +2524,7 @@
      version.json: identificação da versão publicada.
      ===================================================================== -->
 <script>
-    const APP_VERSION = '3.6.5'; // versão do aplicativo — manter igual a version.json
+    const APP_VERSION = '3.6.6'; // versão do aplicativo — manter igual a version.json
     /*
      * GESTCARD — MAPA DE MANUTENÇÃO DO CÓDIGO
      * -----------------------------------------------------------------
@@ -4393,6 +4393,9 @@
     function abrirModalLancamento() {
         { const sc = document.getElementById('subcategoria-compra'); if (sc) sc.value = ''; atualizarListaSubcat(''); }
         let hj = getLocalToday(); atualizarDicaPag();
+        // Cada novo lançamento começa sem avisos residuais do formulário anterior.
+        const avisoVirada = document.getElementById('aviso-virada');
+        if (avisoVirada) { avisoVirada.style.display = 'none'; avisoVirada.innerHTML = ''; avisoVirada.removeAttribute('style'); avisoVirada.style.display = 'none'; }
         document.getElementById('data-compra-exata').value = hj; document.getElementById('data-compra-ref').value = hj.substring(0,7);
         document.getElementById('pag-data').value = hj; document.getElementById('pag-data-ref').value = hj.substring(0,7);
         document.getElementById('emp-data').value = hj; document.getElementById('emp-data-ref').value = hj.substring(0,7); empRefManual = false;
@@ -4404,6 +4407,7 @@
         removerAnexo('pag');
         
         document.getElementById('modal-overlay').classList.add('open'); document.getElementById('modal-lancamento').classList.add('open');
+        avaliarViradaCompra();
     }
     
     function fecharModais() { document.getElementById('modal-overlay').classList.remove('open'); document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); fecharCalc(); if (recargaPendente) setTimeout(recarregarSuave, 300); }
@@ -5442,8 +5446,11 @@
     function viradaDaCompra(nomeCartao, dataISO) {
         const c = dadosCartao(nomeCartao); if (!c || !dataISO || !diaValido(c.fechamento)) return null;
         const f = diaValido(c.fechamento), md = cartaoMelhorDia(c), dia = parseInt(dataISO.substring(8, 10)), padrao = dataISO.substring(0, 7);
-        const virou = md >= f ? dia >= md : false; // se o melhor dia vem antes do fechamento (ex.: fecha dia 31), não há virada dentro do mês
-        return { cartao: nomeCartao, f, md, padrao, virou, sugerido: padrao, semConferir: cartaoSemConferir(c), divergente: false };
+        // Após o melhor dia (quando ele coincide ou vem depois do fechamento), a compra entra no ciclo seguinte.
+        // Ex.: fechamento/melhor dia 26; compra em 30/12 -> referência sugerida 01/2027.
+        const virou = md >= f ? dia >= md : false; // cartões com melhor dia anterior ao fechamento não usam esta sugestão automática
+        const sugerido = virou ? mesMais(padrao, 1) : padrao;
+        return { cartao: nomeCartao, f, md, padrao, virou, sugerido, semConferir: cartaoSemConferir(c), divergente: false };
     }
     function avaliarViradaCompra() {
         const box = document.getElementById('aviso-virada'); if (!box) return null;
@@ -6223,7 +6230,7 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
 
 
 
-<!-- GestCard 3.6.5 — cabeçalho unificado e quatro ações compactas do Extrato. -->
+<!-- GestCard 3.6.6 — cabeçalho unificado e quatro ações compactas do Extrato. -->
 <style id="gc364-extrato-hierarquia-final">
 /* Barra superior: resumo e seleção ocupam uma linha compacta. */
 #tela-extrato #extrato-barra-sel.gc323-extrato-barra{
@@ -6298,7 +6305,7 @@ const gc20MudarTelaOriginal=mudarTela;mudarTela=function(id,titulo){const r=gc20
 </style>
 
 
-<!-- GestCard 3.6.5 — composição horizontal: resumo + título + selecionar tudo. -->
+<!-- GestCard 3.6.6 — composição horizontal: resumo + título + selecionar tudo. -->
 <style id="gc365-extrato-cabecalho-unificado">
 #tela-extrato #extrato-barra-sel.gc323-extrato-barra{
   box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
