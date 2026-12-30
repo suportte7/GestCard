@@ -1,12 +1,15 @@
 {
-  "versao": "3.6.6",
+  "versao": "3.6.7",
   "data": "2026-12-30",
   "notas": [
     "3.6.6 — Corrigido o cálculo da competência sugerida quando a compra ocorre no/ após o melhor dia: a sugestão avança para o mês seguinte.",
     "3.6.6 — O aviso de virada anterior é limpo ao iniciar um novo lançamento e reavaliado somente com os dados atuais do formulário.",
     "3.6.6 — A competência escolhida pelo usuário continua preservada; a sugestão nunca altera o campo automaticamente.",
-    "Preservadas as compras, valores, parcelas, registros e demais fluxos financeiros."
+    "Preservadas as compras, valores, parcelas, registros e demais fluxos financeiros.",
+    "3.6.7 — Tela de lançamentos reorganizada em Dados da compra, Comprovante e Divisão da compra.",
+    "3.6.7 — Campos gerais organizados em duas colunas; divisão com ação Adicionar pessoa no cabeçalho e finalização compacta.",
+    "3.6.7 — Mantidos os IDs, handlers, campos, anexos, cálculos, parcelamento, mensalidades e regras de competência anteriores."
   ],
-  "version": "3.6.6",
-  "releaseNotes": "Correção do mês sugerido após a virada do cartão e limpeza de avisos residuais entre lançamentos."
+  "version": "3.6.7",
+  "releaseNotes": "Reorganização visual da tela de lançamentos em seções compactas, mantendo campos, IDs, eventos, cálculos e fluxos existentes."
 }
